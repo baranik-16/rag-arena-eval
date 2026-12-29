@@ -1,0 +1,152 @@
+[
+  {
+    "dataset": "scifact",
+    "rerank_depth": 20,
+    "dev_ndcg@10": 0.74362,
+    "ndcg@10": 0.69543,
+    "recall@10": 0.83678,
+    "rerank_p50_ms": 49.479,
+    "rerank_p95_ms": 58.823,
+    "latency_p95_ms": 106.243
+  },
+  {
+    "dataset": "scifact",
+    "rerank_depth": 50,
+    "dev_ndcg@10": 0.73112,
+    "ndcg@10": 0.68981,
+    "recall@10": 0.81722,
+    "rerank_p50_ms": 105.756,
+    "rerank_p95_ms": 125.684,
+    "latency_p95_ms": 173.104
+  },
+  {
+    "dataset": "scifact",
+    "rerank_depth": 100,
+    "dev_ndcg@10": 0.72863,
+    "ndcg@10": 0.68702,
+    "recall@10": 0.81722,
+    "rerank_p50_ms": 158.265,
+    "rerank_p95_ms": 167.185,
+    "latency_p95_ms": 214.605
+  },
+  {
+    "dataset": "fiqa",
+    "rerank_depth": 20,
+    "dev_ndcg@10": 0.38403,
+    "ndcg@10": 0.38193,
+    "recall@10": 0.46154,
+    "rerank_p50_ms": 26.085,
+    "rerank_p95_ms": 29.213,
+    "latency_p95_ms": 103.743
+  },
+  {
+    "dataset": "fiqa",
+    "rerank_depth": 50,
+    "dev_ndcg@10": 0.37421,
+    "ndcg@10": 0.37357,
+    "recall@10": 0.45445,
+    "rerank_p50_ms": 67.705,
+    "rerank_p95_ms": 78.487,
+    "latency_p95_ms": 153.017
+  },
+  {
+    "dataset": "fiqa",
+    "rerank_depth": 100,
+    "dev_ndcg@10": 0.37011,
+    "ndcg@10": 0.36941,
+    "recall@10": 0.44703,
+    "rerank_p50_ms": 146.594,
+    "rerank_p95_ms": 168.815,
+    "latency_p95_ms": 243.345
+  },
+  {
+    "dataset": "nfcorpus",
+    "rerank_depth": 20,
+    "dev_ndcg@10": 0.33517,
+    "ndcg@10": 0.3677,
+    "recall@10": 0.17285,
+    "rerank_p50_ms": 32.362,
+    "rerank_p95_ms": 35.09,
+    "latency_p95_ms": 70.641
+  },
+  {
+    "dataset": "nfcorpus",
+    "rerank_depth": 50,
+    "dev_ndcg@10": 0.33324,
+    "ndcg@10": 0.35788,
+    "recall@10": 0.16592,
+    "rerank_p50_ms": 81.703,
+    "rerank_p95_ms": 85.228,
+    "latency_p95_ms": 120.779
+  },
+  {
+    "dataset": "nfcorpus",
+    "rerank_depth": 100,
+    "dev_ndcg@10": 0.33258,
+    "ndcg@10": 0.356,
+    "recall@10": 0.1637,
+    "rerank_p50_ms": 163.489,
+    "rerank_p95_ms": 168.72,
+    "latency_p95_ms": 204.271
+  },
+  {
+    "dataset": "hotpotqa",
+    "rerank_depth": 20,
+    "dev_ndcg@10": 0.8362,
+    "ndcg@10": 0.84518,
+    "recall@10": 0.887,
+    "rerank_p50_ms": 16.698,
+    "rerank_p95_ms": 25.477,
+    "latency_p95_ms": 101.549
+  },
+  {
+    "dataset": "hotpotqa",
+    "rerank_depth": 50,
+    "dev_ndcg@10": 0.83592,
+    "ndcg@10": 0.84679,
+    "recall@10": 0.892,
+    "rerank_p50_ms": 39.877,
+    "rerank_p95_ms": 69.446,
+    "latency_p95_ms": 145.518
+  },
+  {
+    "dataset": "hotpotqa",
+    "rerank_depth": 100,
+    "dev_ndcg@10": 0.83567,
+    "ndcg@10": 0.84552,
+    "recall@10": 0.891,
+    "rerank_p50_ms": 92.354,
+    "rerank_p95_ms": 143.082,
+    "latency_p95_ms": 219.154
+  },
+  {
+    "dataset": "qasper",
+    "rerank_depth": 20,
+    "dev_ndcg@10": 0.34743,
+    "ndcg@10": 0.32535,
+    "recall@10": 0.40962,
+    "rerank_p50_ms": 29.798,
+    "rerank_p95_ms": 36.697,
+    "latency_p95_ms": 91.346
+  },
+  {
+    "dataset": "qasper",
+    "rerank_depth": 50,
+    "dev_ndcg@10": 0.35398,
+    "ndcg@10": 0.33831,
+    "recall@10": 0.43878,
+    "rerank_p50_ms": 77.044,
+    "rerank_p95_ms": 82.688,
+    "latency_p95_ms": 137.337
+  },
+  {
+    "dataset": "qasper",
+    "rerank_depth": 100,
+    "dev_ndcg@10": 0.35531,
+    "ndcg@10": 0.33999,
+    "recall@10": 0.44023,
+    "rerank_p50_ms": 154.641,
+    "rerank_p95_ms": 170.023,
+    "latency_p95_ms": 224.672
+  }
+]

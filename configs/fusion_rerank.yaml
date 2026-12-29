@@ -1,0 +1,27 @@
+# Phase 4: Fusion, Cross-Encoder Reranking & Query Transformation Configuration
+experiment: phase4_fusion_rerank
+seed: 42
+datasets:
+  - scifact
+  - fiqa
+  - nfcorpus
+  - hotpotqa
+  - qasper
+
+rrf:
+  k_grid: [10, 30, 60, 100]
+
+weighted_fusion:
+  alpha_grid: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  norms: [minmax, zscore]
+
+reranker:
+  model_name: cross-encoder/ms-marco-MiniLM-L-6-v2
+  max_length: 512
+  max_doc_chars: 1800
+  batch_size: 128
+  depth_grid: [20, 50, 100]
+
+rm3:
+  fb_docs: 3
+  fb_terms: 6

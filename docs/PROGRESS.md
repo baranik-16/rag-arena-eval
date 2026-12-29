@@ -9,9 +9,9 @@
 | 0 | Scaffold, tooling & Git | Done | `9a9c26f` | Repo tree, `.venv` (Py 3.12.10, PyTorch 2.14.1+cu126 on RTX 4050 6 GB), utils, LLM cache, `decisions.md`, `ruff` + 4 tests passing |
 | 1 | Data acquisition & corpus audit | Done | `4264226` | All 5 real datasets acquired & audited: SciFact (5,183 docs / 300 test), FiQA (57,638 / 648), NFCorpus (3,633 / 323), HotpotQA (37,426 / 1,000), Qasper (1,585 papers / 1,372 test, 15,353 evidence spans) |
 | 2 | Evaluation library & `ranx` parity | Done | `eb3a773` | From-scratch retrieval/RAG/stats library, `docs/metrics_explained.md`, exact `ranx` parity (`<= 1e-6`) on synthetic & real runs |
-| 3 | Retrieval baselines | Done | *(this commit)* | Own BM25 (exact `rank-bm25` parity), TF-IDF, 4 dense bi-encoders on all 5 datasets + FiQA FAISS HNSW ablation |
-| 4 | Fusion, reranking & query transform | In Progress | — | RRF, weighted fusion, cross-encoder reranking |
-| 5 | Chunking study | Pending | — | Fixed, sentence, recursive, semantic, parent-doc on Qasper |
+| 3 | Retrieval baselines | Done | `71bfcc8` | Own BM25 (exact `rank-bm25` parity), TF-IDF, 4 dense bi-encoders on all 5 datasets + FiQA FAISS HNSW ablation |
+| 4 | Fusion, reranking & query transform | Done | *(this commit)* | RRF, min-max/z-score fusion, RM3 expansion, cross-encoder reranking & depth ablation (`M=20,50,100`) across all 5 datasets |
+| 5 | Chunking study | In Progress | — | Fixed, sentence, recursive, semantic, parent-doc on Qasper |
 | 6 | Fine-tuning bi- & cross-encoder | Pending | — | Contrastive + hard negatives, 3 seeds, in/cross-domain |
 | 7 | Generation, faithfulness & judge validation | Pending | — | Extractive + optional Gemini, NLI judge perturbation AUC |
 | 8 | Optuna tuning, grid, trade-offs & selection | Pending | — | Pareto frontier, ANOVA config importance, selection report |
@@ -24,6 +24,9 @@
 | 15 | Screenshots, README, Report & v1.0.0 | Pending | — | Playwright captures + GIFs, README, REPORT, MODEL_CARD, tag |
 
 ## Latest Key Results
+- **Phase 4 Fusion, Reranking & Query Transformation (`results/fusion_rerank.csv`, `results/rerank_depth_ablation.json`)**:
+  - Top macro-avg Test nDCG@10 (5 datasets): `hybrid_zscore_bge` **0.5293** (57.9 ms p95), `hybrid_minmax_bge` **0.5270** (57.8 ms), `hybrid_rrf_gte_rerank` **0.5265** (115.2 ms), `hybrid_rrf_bge_rerank` **0.5260** (119.0 ms), `hybrid_rrf_bge` **0.5072** (57.7 ms), `bm25_rm3` **0.4431** (10.5 ms).
+  - Key finding: Dev-tuned weighted score fusion (`hybrid_zscore_bge`) beats unweighted RRF by +0.0221 macro nDCG@10 AND matches/edges out off-the-shelf MS-MARCO cross-encoder reranking at half the latency (58 ms vs 119 ms). Reranking delivers huge lifts on BM25 (+0.1165 on HotpotQA, +0.0556 on Qasper, +0.0653 on FiQA) but slightly hurts strong BGE rankings on specialized SciFact/FiQA domains.
 - **Phase 3 Retrieval Baselines (`results/baselines.csv`, `results/faiss_ablation.json`)**:
   - Macro-avg Test nDCG@10 across 5 datasets: `dense_bge_small` **0.4917**, `dense_gte_small` **0.4855**, `dense_e5_small` **0.4807**, `bm25_tuned` **0.4423**, `bm25_default` **0.4399**, `dense_minilm` **0.4374**, `tfidf` **0.4155**.
   - Key finding: On long-doc **Qasper** (3,723 tok avg), `bm25_tuned` (**0.2953**) crushes all dense models (`0.173–0.197`) due to 512-token truncation; on **FiQA** (57.6k docs), `dense_bge_small` (**0.4030**) beats BM25 (**0.2337**) by +72% relative.
@@ -45,4 +48,4 @@
 - None.
 
 ## Next Step
-- Phase 4: Implement Reciprocal Rank Fusion (RRF), min-max and z-score weighted score fusion (weights tuned on `dev`), cross-encoder reranking (`ms-marco-MiniLM-L-6-v2` with dev-tuned rerank depth $M$), and offline RM3 lexical query expansion (+ optional cached Gemini HyDE/multi-query if key set). Evaluate across all 5 datasets.
+- Phase 5: Build the Chunking Study (fixed 128/256/512 × {0%, 20%} overlap, sentence-based, recursive structure-aware, semantic embedding-breakpoint, and parent-document retrieval) on Qasper full-text papers + long-doc FiQA slice; measure retrieval quality, evidence-split rate, index size, and latency.

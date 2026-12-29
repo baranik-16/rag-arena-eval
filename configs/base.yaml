@@ -1,0 +1,28 @@
+# Base experiment configuration for RAG Arena
+project:
+  name: rag-arena-eval
+  seed: 42
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  results_dir: results
+  artifacts_dir: artifacts
+  llm_cache_dir: llm_cache
+  mlflow_uri: file:./mlruns
+
+evaluation:
+  ks: [1, 3, 5, 10, 20, 100]
+  primary_metric: ndcg@10
+  bootstrap_resamples: 2000
+  confidence_level: 0.95
+  latency_budget_ms_p95: 150.0
+  cheap_latency_budget_ms_p95: 20.0
+
+llm:
+  provider: gemini
+  model: gemini-2.5-flash-lite
+  temperature: 0.0
+  max_output_tokens: 256
+  max_calls_per_experiment: 1500
+  requests_per_minute: 12

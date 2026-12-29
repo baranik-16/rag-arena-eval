@@ -1,0 +1,55 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Raw & Processed Data (NEVER commit raw corpora or large caches)
+data/raw/
+data/processed/
+llm_cache/
+
+# Experiment Tracking, Databases & Logs
+mlruns/
+mlartifacts/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+logs/
+*.log
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Large Model Checkpoints (>50 MB must never be committed)
+checkpoints/
+models/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.faiss
+
+# Frontend (created in Phase 12)
+node_modules/
+web/node_modules/
+web/dist/
+web/.vite/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

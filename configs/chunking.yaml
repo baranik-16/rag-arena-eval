@@ -1,0 +1,20 @@
+# Phase 5: Chunking Study Configuration
+experiment: phase5_chunking
+seed: 42
+primary_dataset: qasper
+long_doc_slice:
+  dataset: fiqa
+  min_tokens: 300
+strategies:
+  - fixed_128_o0
+  - fixed_128_o20
+  - fixed_256_o0
+  - fixed_256_o20
+  - fixed_512_o0
+  - fixed_512_o20
+  - sentence_256
+  - recursive_256
+  - semantic_bge
+  - parent_child_128_512
+dense_model: dense_bge_small
+batch_size: 256

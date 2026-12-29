@@ -10,9 +10,9 @@
 | 1 | Data acquisition & corpus audit | Done | `4264226` | All 5 real datasets acquired & audited: SciFact (5,183 docs / 300 test), FiQA (57,638 / 648), NFCorpus (3,633 / 323), HotpotQA (37,426 / 1,000), Qasper (1,585 papers / 1,372 test, 15,353 evidence spans) |
 | 2 | Evaluation library & `ranx` parity | Done | `eb3a773` | From-scratch retrieval/RAG/stats library, `docs/metrics_explained.md`, exact `ranx` parity (`<= 1e-6`) on synthetic & real runs |
 | 3 | Retrieval baselines | Done | `71bfcc8` | Own BM25 (exact `rank-bm25` parity), TF-IDF, 4 dense bi-encoders on all 5 datasets + FiQA FAISS HNSW ablation |
-| 4 | Fusion, reranking & query transform | Done | *(this commit)* | RRF, min-max/z-score fusion, RM3 expansion, cross-encoder reranking & depth ablation (`M=20,50,100`) across all 5 datasets |
-| 5 | Chunking study | In Progress | — | Fixed, sentence, recursive, semantic, parent-doc on Qasper |
-| 6 | Fine-tuning bi- & cross-encoder | Pending | — | Contrastive + hard negatives, 3 seeds, in/cross-domain |
+| 4 | Fusion, reranking & query transform | Done | `dc7fc8b` | RRF, min-max/z-score fusion, RM3 expansion, cross-encoder reranking & depth ablation (`M=20,50,100`) across all 5 datasets |
+| 5 | Chunking study | Done | *(this commit)* | 10 chunking strategies × 3 retrievers on Qasper + FiQA long-doc slice; evidence-split rate (`39.2%` -> `0.02%`), 12 Qasper UI previews exported |
+| 6 | Fine-tuning bi- & cross-encoder | In Progress | — | Contrastive + hard negatives, 3 seeds, in/cross-domain |
 | 7 | Generation, faithfulness & judge validation | Pending | — | Extractive + optional Gemini, NLI judge perturbation AUC |
 | 8 | Optuna tuning, grid, trade-offs & selection | Pending | — | Pareto frontier, ANOVA config importance, selection report |
 | 9 | Learned query router | Pending | — | LR / LightGBM / MLP vs best single vs oracle + UMAP |
@@ -24,6 +24,10 @@
 | 15 | Screenshots, README, Report & v1.0.0 | Pending | — | Playwright captures + GIFs, README, REPORT, MODEL_CARD, tag |
 
 ## Latest Key Results
+- **Phase 5 Chunking Study (`results/chunking/chunking_results.csv`, `chunk_previews.json`)**:
+  - Chunking rescues Qasper `dense_bge_small` from unchunked `0.1751` → **`0.2221`** (`semantic_bge`, +26.8% relative) and `0.2197` (`fixed_128_o20`); `recursive_256` achieves top BM25 (`0.3002`, only 2.1% split rate).
+  - Evidence-split rate drops from **39.24%** (`fixed_128_o0`) → **26.41%** (`fixed_128_o20`) → **8.08%** (`fixed_256_o20`) → **2.10%** (`recursive_256`) → **1.41%** (`fixed_512_o20`) → **0.02%** (`parent_child_128_512`, Hybrid SpanR@10 = `0.2687`).
+  - On FiQA long-doc slice (>=300 tok), `fixed_512_o20` strongly beats `fixed_128_o20` for both BM25 (`0.4035` vs `0.3314`) and BGE (`0.5811` vs `0.5198`).
 - **Phase 4 Fusion, Reranking & Query Transformation (`results/fusion_rerank.csv`, `results/rerank_depth_ablation.json`)**:
   - Top macro-avg Test nDCG@10 (5 datasets): `hybrid_zscore_bge` **0.5293** (57.9 ms p95), `hybrid_minmax_bge` **0.5270** (57.8 ms), `hybrid_rrf_gte_rerank` **0.5265** (115.2 ms), `hybrid_rrf_bge_rerank` **0.5260** (119.0 ms), `hybrid_rrf_bge` **0.5072** (57.7 ms), `bm25_rm3` **0.4431** (10.5 ms).
   - Key finding: Dev-tuned weighted score fusion (`hybrid_zscore_bge`) beats unweighted RRF by +0.0221 macro nDCG@10 AND matches/edges out off-the-shelf MS-MARCO cross-encoder reranking at half the latency (58 ms vs 119 ms). Reranking delivers huge lifts on BM25 (+0.1165 on HotpotQA, +0.0556 on Qasper, +0.0653 on FiQA) but slightly hurts strong BGE rankings on specialized SciFact/FiQA domains.
@@ -48,4 +52,4 @@
 - None.
 
 ## Next Step
-- Phase 5: Build the Chunking Study (fixed 128/256/512 × {0%, 20%} overlap, sentence-based, recursive structure-aware, semantic embedding-breakpoint, and parent-document retrieval) on Qasper full-text papers + long-doc FiQA slice; measure retrieval quality, evidence-split rate, index size, and latency.
+- Phase 6: Fine-tune bi-encoder (`bge-small-en-v1.5`, contrastive MNRL + mined hard negatives with false-negative filtering) and cross-encoder (`ms-marco-MiniLM-L-6-v2`) across 3 random seeds on train qrels only; assert zero test leakage (`tests/test_leakage.py`); evaluate in-domain & cross-domain (adaptation vs forgetting).

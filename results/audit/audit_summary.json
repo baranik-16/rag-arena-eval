@@ -1,0 +1,218 @@
+[
+  {
+    "dataset": "scifact",
+    "display_name": "BEIR SciFact",
+    "domain": "Biomedical / Scientific Claims",
+    "licence": "CC BY-NC 2.0 (Wadden et al., 2020; BEIR wrapper Apache-2.0)",
+    "allow_text_redistribution": false,
+    "n_docs": 5183,
+    "duplicate_docs": 0,
+    "doc_tokens_mean": 214.6,
+    "doc_tokens_median": 204.0,
+    "doc_tokens_p95": 356.0,
+    "doc_tokens_max": 1541,
+    "splits": {
+      "train": {
+        "n_queries": 688,
+        "n_qrels": 791,
+        "avg_rel_per_query": 1.15,
+        "frac_multi_relevant": 0.1047,
+        "avg_query_tokens": 12.4
+      },
+      "dev": {
+        "n_queries": 121,
+        "n_qrels": 128,
+        "avg_rel_per_query": 1.058,
+        "frac_multi_relevant": 0.0413,
+        "avg_query_tokens": 11.95
+      },
+      "test": {
+        "n_queries": 300,
+        "n_qrels": 339,
+        "avg_rel_per_query": 1.13,
+        "frac_multi_relevant": 0.0767,
+        "avg_query_tokens": 12.51
+      }
+    },
+    "query_text_overlap": {
+      "train_test": 1,
+      "dev_test": 1,
+      "train_dev": 0
+    },
+    "notes": "Official BEIR scifact has no dev.tsv; carved 121 queries (15%, seed=42) from train for dev tuning."
+  },
+  {
+    "dataset": "fiqa",
+    "display_name": "BEIR FiQA-2018",
+    "domain": "Personal Finance QA",
+    "licence": "FiQA-2018 / mixed StackExchange source terms (verify per BEIR)",
+    "allow_text_redistribution": false,
+    "n_docs": 57638,
+    "duplicate_docs": 39,
+    "doc_tokens_mean": 132.9,
+    "doc_tokens_median": 90.0,
+    "doc_tokens_p95": 368.0,
+    "doc_tokens_max": 2973,
+    "splits": {
+      "train": {
+        "n_queries": 5500,
+        "n_qrels": 14166,
+        "avg_rel_per_query": 2.576,
+        "frac_multi_relevant": 0.6329,
+        "avg_query_tokens": 10.8
+      },
+      "dev": {
+        "n_queries": 500,
+        "n_qrels": 1238,
+        "avg_rel_per_query": 2.476,
+        "frac_multi_relevant": 0.6,
+        "avg_query_tokens": 10.97
+      },
+      "test": {
+        "n_queries": 648,
+        "n_qrels": 1706,
+        "avg_rel_per_query": 2.633,
+        "frac_multi_relevant": 0.6605,
+        "avg_query_tokens": 10.94
+      }
+    },
+    "query_text_overlap": {
+      "train_test": 0,
+      "dev_test": 0,
+      "train_dev": 0
+    },
+    "notes": ""
+  },
+  {
+    "dataset": "nfcorpus",
+    "display_name": "BEIR NFCorpus",
+    "domain": "Nutrition / Medical IR",
+    "licence": "Academic research only (NutritionFacts.org / PubMed, Boteva et al., 2016)",
+    "allow_text_redistribution": false,
+    "n_docs": 3633,
+    "duplicate_docs": 40,
+    "doc_tokens_mean": 233.8,
+    "doc_tokens_median": 237.0,
+    "doc_tokens_p95": 348.0,
+    "doc_tokens_max": 1481,
+    "splits": {
+      "train": {
+        "n_queries": 2590,
+        "n_qrels": 110575,
+        "avg_rel_per_query": 42.693,
+        "frac_multi_relevant": 0.9274,
+        "avg_query_tokens": 3.31
+      },
+      "dev": {
+        "n_queries": 324,
+        "n_qrels": 11385,
+        "avg_rel_per_query": 35.139,
+        "frac_multi_relevant": 0.9414,
+        "avg_query_tokens": 3.39
+      },
+      "test": {
+        "n_queries": 323,
+        "n_qrels": 12334,
+        "avg_rel_per_query": 38.186,
+        "frac_multi_relevant": 0.9288,
+        "avg_query_tokens": 3.29
+      }
+    },
+    "query_text_overlap": {
+      "train_test": 4,
+      "dev_test": 1,
+      "train_dev": 4
+    },
+    "notes": ""
+  },
+  {
+    "dataset": "hotpotqa",
+    "display_name": "HotpotQA (Distractor)",
+    "domain": "Wikipedia Multi-Hop QA",
+    "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+    "allow_text_redistribution": true,
+    "n_docs": 37426,
+    "duplicate_docs": 21,
+    "doc_tokens_mean": 89.6,
+    "doc_tokens_median": 80.0,
+    "doc_tokens_p95": 181.0,
+    "doc_tokens_max": 1381,
+    "splits": {
+      "train": {
+        "n_queries": 2000,
+        "n_qrels": 4000,
+        "avg_rel_per_query": 2.0,
+        "frac_multi_relevant": 1.0,
+        "avg_query_tokens": 18.0
+      },
+      "dev": {
+        "n_queries": 1000,
+        "n_qrels": 2000,
+        "avg_rel_per_query": 2.0,
+        "frac_multi_relevant": 1.0,
+        "avg_query_tokens": 15.97
+      },
+      "test": {
+        "n_queries": 1000,
+        "n_qrels": 2000,
+        "avg_rel_per_query": 2.0,
+        "frac_multi_relevant": 1.0,
+        "avg_query_tokens": 15.64
+      }
+    },
+    "query_text_overlap": {
+      "train_test": 0,
+      "dev_test": 0,
+      "train_dev": 0
+    },
+    "notes": "Paragraph corpus built from union of context paragraphs of 2000 train, 1000 dev, and 1000 test questions (seed=42); dev/test stratified 50/50 from official hotpot_dev_distractor_v1.json."
+  },
+  {
+    "dataset": "qasper",
+    "display_name": "Qasper v0.3",
+    "domain": "Full-Text NLP Papers",
+    "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+    "allow_text_redistribution": true,
+    "n_docs": 1585,
+    "duplicate_docs": 0,
+    "doc_tokens_mean": 3722.8,
+    "doc_tokens_median": 3538.0,
+    "doc_tokens_p95": 6878.4,
+    "doc_tokens_max": 26092,
+    "splits": {
+      "train": {
+        "n_queries": 2322,
+        "n_qrels": 2322,
+        "avg_rel_per_query": 1.0,
+        "frac_multi_relevant": 0.0,
+        "avg_query_tokens": 8.37
+      },
+      "dev": {
+        "n_queries": 945,
+        "n_qrels": 945,
+        "avg_rel_per_query": 1.0,
+        "frac_multi_relevant": 0.0,
+        "avg_query_tokens": 7.93
+      },
+      "test": {
+        "n_queries": 1372,
+        "n_qrels": 1372,
+        "avg_rel_per_query": 1.0,
+        "frac_multi_relevant": 0.0,
+        "avg_query_tokens": 7.82
+      }
+    },
+    "query_text_overlap": {
+      "train_test": 67,
+      "dev_test": 47,
+      "train_dev": 61
+    },
+    "notes": "Official Qasper v0.3 train/dev/test papers preserved with zero cross-split paper overlap.",
+    "qasper_evidence_stats": {
+      "queries_with_matched_spans": 4294,
+      "total_matched_spans": 15353,
+      "mean_rel_position": 0.5194,
+      "median_rel_position": 0.5347
+    }
+  }
+]

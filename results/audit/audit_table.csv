@@ -1,0 +1,6 @@
+dataset,display_name,n_docs,dup_docs,doc_tok_mean,doc_tok_median,doc_tok_p95,train_q,dev_q,test_q,test_qrels,test_avg_rel,test_frac_multi_rel,allow_text_redistribution
+scifact,BEIR SciFact,5183,0,214.6,204.0,356.0,688,121,300,339,1.13,0.0767,False
+fiqa,BEIR FiQA-2018,57638,39,132.9,90.0,368.0,5500,500,648,1706,2.633,0.6605,False
+nfcorpus,BEIR NFCorpus,3633,40,233.8,237.0,348.0,2590,324,323,12334,38.186,0.9288,False
+hotpotqa,HotpotQA (Distractor),37426,21,89.6,80.0,181.0,2000,1000,1000,2000,2.0,1.0,True
+qasper,Qasper v0.3,1585,0,3722.8,3538.0,6878.4,2322,945,1372,1372,1.0,0.0,True

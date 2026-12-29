@@ -53,12 +53,15 @@ def mlflow_run(
     experiment_name: str,
     run_name: str,
     params: dict[str, Any] | None = None,
-    tracking_uri: str = "file:./mlruns",
+    tracking_uri: str = "sqlite:///mlflow.db",
 ) -> Iterator[Any]:
     """Context manager wrapping an MLflow run; degrades gracefully if MLflow is unavailable."""
     try:
+        import os
+
         import mlflow
 
+        os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")
         mlflow.set_tracking_uri(tracking_uri)
         mlflow.set_experiment(experiment_name)
         with mlflow.start_run(run_name=run_name) as run:
@@ -67,5 +70,5 @@ def mlflow_run(
                 mlflow.log_params(flat)
             yield mlflow
             _ = run
-    except ImportError:
+    except Exception:  # noqa: BLE001
         yield None

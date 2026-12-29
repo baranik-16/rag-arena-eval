@@ -1,0 +1,48 @@
+# Phase 3: Retrieval Baselines Configuration
+experiment: phase3_baselines
+seed: 42
+datasets:
+  - scifact
+  - fiqa
+  - nfcorpus
+  - hotpotqa
+  - qasper
+
+bm25:
+  default:
+    k1: 1.5
+    b: 0.75
+    idf_mode: lucene
+  dev_grid:
+    k1: [0.6, 0.9, 1.2, 1.5, 2.0]
+    b: [0.3, 0.5, 0.65, 0.75, 0.9]
+
+tfidf:
+  sublinear_tf: true
+  ngram_range: [1, 1]
+
+dense_models:
+  - key: dense_minilm
+    model_name: sentence-transformers/all-MiniLM-L6-v2
+    max_seq_length: 256
+  - key: dense_bge_small
+    model_name: BAAI/bge-small-en-v1.5
+    query_prefix: "Represent this sentence for searching relevant passages: "
+    max_seq_length: 512
+  - key: dense_e5_small
+    model_name: intfloat/e5-small-v2
+    query_prefix: "query: "
+    passage_prefix: "passage: "
+    max_seq_length: 512
+  - key: dense_gte_small
+    model_name: thenlper/gte-small
+    max_seq_length: 512
+
+top_k: 100
+batch_size: 128
+faiss_ablation:
+  dataset: fiqa
+  model_key: dense_bge_small
+  hnsw_m: 32
+  ef_construction: 128
+  ef_search_values: [32, 64, 128]

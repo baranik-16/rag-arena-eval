@@ -11,9 +11,9 @@
 | 2 | Evaluation library & `ranx` parity | Done | `eb3a773` | From-scratch retrieval/RAG/stats library, `docs/metrics_explained.md`, exact `ranx` parity (`<= 1e-6`) on synthetic & real runs |
 | 3 | Retrieval baselines | Done | `71bfcc8` | Own BM25 (exact `rank-bm25` parity), TF-IDF, 4 dense bi-encoders on all 5 datasets + FiQA FAISS HNSW ablation |
 | 4 | Fusion, reranking & query transform | Done | `dc7fc8b` | RRF, min-max/z-score fusion, RM3 expansion, cross-encoder reranking & depth ablation (`M=20,50,100`) across all 5 datasets |
-| 5 | Chunking study | Done | *(this commit)* | 10 chunking strategies × 3 retrievers on Qasper + FiQA long-doc slice; evidence-split rate (`39.2%` -> `0.02%`), 12 Qasper UI previews exported |
-| 6 | Fine-tuning bi- & cross-encoder | In Progress | — | Contrastive + hard negatives, 3 seeds, in/cross-domain |
-| 7 | Generation, faithfulness & judge validation | Pending | — | Extractive + optional Gemini, NLI judge perturbation AUC |
+| 5 | Chunking study | Done | `146e783` | 10 chunking strategies × 3 retrievers on Qasper + FiQA long-doc slice; evidence-split rate (`39.2%` -> `0.02%`), 12 Qasper UI previews exported |
+| 6 | Fine-tuning bi- & cross-encoder | Done | *(this commit)* | 3-seed fine-tuned MiniLM-L6 (`+0.0211` in-domain FiQA) & listwise CE (`+0.0101` FiQA, `0.8534` HotpotQA) + BM25-neg collapse ablation + 3 zero-leakage tests |
+| 7 | Generation, faithfulness & judge validation | In Progress | — | Extractive + optional Gemini, NLI judge perturbation AUC |
 | 8 | Optuna tuning, grid, trade-offs & selection | Pending | — | Pareto frontier, ANOVA config importance, selection report |
 | 9 | Learned query router | Pending | — | LR / LightGBM / MLP vs best single vs oracle + UMAP |
 | 10 | Failure analysis | Pending | — | 6-category failure atlas & error analysis report |
@@ -24,6 +24,10 @@
 | 15 | Screenshots, README, Report & v1.0.0 | Pending | — | Playwright captures + GIFs, README, REPORT, MODEL_CARD, tag |
 
 ## Latest Key Results
+- **Phase 6 Fine-Tuning (`results/finetune.csv`, `finetune_bm25_neg_ablation.csv`)**:
+  - **Bi-Encoder (`all-MiniLM-L6-v2`, 3 seeds, dense-mined hard negs + InfoNCE)**: In-domain FiQA `0.3686` → **`0.3897 ± 0.0028`** (`+0.0211`, R@10 `0.4413 → 0.4660`); cross-domain forgetting: SciFact `-0.0037`, NFCorpus `-0.0082`, HotpotQA `-0.0113`.
+  - **Cross-Encoder (`ms-marco-MiniLM-L-6-v2`, 3 seeds, listwise InfoNCE)**: In-domain FiQA `0.3901` → **`0.4002 ± 0.0035`** (`+0.0101`, R@10 `0.4677 → 0.4796`); cross-domain positive transfer on HotpotQA `0.8492` → **`0.8534`** (new best!), mild drift on SciFact (`-0.0150`) and NFCorpus (`-0.0067`).
+  - **Negative-mining ablation**: BM25-only hard negatives + BCE collapsed CE on FiQA (`0.3901 → 0.2016`) due to lexical-overlap shortcut bias; dense-mined hard negatives (top-5 skipped) + listwise loss recovered `+0.1986` nDCG@10.
 - **Phase 5 Chunking Study (`results/chunking/chunking_results.csv`, `chunk_previews.json`)**:
   - Chunking rescues Qasper `dense_bge_small` from unchunked `0.1751` → **`0.2221`** (`semantic_bge`, +26.8% relative) and `0.2197` (`fixed_128_o20`); `recursive_256` achieves top BM25 (`0.3002`, only 2.1% split rate).
   - Evidence-split rate drops from **39.24%** (`fixed_128_o0`) → **26.41%** (`fixed_128_o20`) → **8.08%** (`fixed_256_o20`) → **2.10%** (`recursive_256`) → **1.41%** (`fixed_512_o20`) → **0.02%** (`parent_child_128_512`, Hybrid SpanR@10 = `0.2687`).
@@ -52,4 +56,4 @@
 - None.
 
 ## Next Step
-- Phase 6: Fine-tune bi-encoder (`bge-small-en-v1.5`, contrastive MNRL + mined hard negatives with false-negative filtering) and cross-encoder (`ms-marco-MiniLM-L-6-v2`) across 3 random seeds on train qrels only; assert zero test leakage (`tests/test_leakage.py`); evaluate in-domain & cross-domain (adaptation vs forgetting).
+- Phase 7: Build extractive QA reader (`deepset/roberta-base-squad2`), optional cached Gemini generative reader (check `GEMINI_API_KEY`), NLI faithfulness judge (`cross-encoder/nli-deberta-v3-small`), and the 400-example perturbation judge-validation suite (AUC & bias per perturbation type). Evaluate top pipelines on fixed HotpotQA + Qasper samples.

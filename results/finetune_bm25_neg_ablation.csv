@@ -1,0 +1,17 @@
+component,variant,dataset,regime,ndcg@10,seed_std,ndcg@10_ci_low,ndcg@10_ci_high,recall@10,mrr@10
+bi_encoder,off_the_shelf,fiqa,in_domain,0.40301,0.0,0.3743,0.43113,0.46291,0.48756
+bi_encoder,finetuned_mean,fiqa,in_domain,0.38433,0.00356,0.35695,0.4123,0.45108,0.46203
+bi_encoder,off_the_shelf,scifact,cross_domain,0.71253,0.0,0.66836,0.75489,0.83622,0.68204
+bi_encoder,finetuned_mean,scifact,cross_domain,0.69777,0.00024,0.65327,0.74305,0.81278,0.66925
+bi_encoder,off_the_shelf,nfcorpus,cross_domain,0.34519,0.0,0.31085,0.37987,0.162,0.53017
+bi_encoder,finetuned_mean,nfcorpus,cross_domain,0.34177,0.00101,0.30709,0.37689,0.16434,0.5229
+bi_encoder,off_the_shelf,hotpotqa,cross_domain,0.82283,0.0,0.80906,0.83599,0.863,0.93265
+bi_encoder,finetuned_mean,hotpotqa,cross_domain,0.81316,0.00045,0.79869,0.82668,0.85,0.92573
+cross_encoder,off_the_shelf,fiqa,in_domain,0.39014,0.0,0.36319,0.41761,0.46765,0.46007
+cross_encoder,finetuned_mean,fiqa,in_domain,0.20163,0.00509,0.18207,0.22073,0.32055,0.21619
+cross_encoder,off_the_shelf,scifact,cross_domain,0.70009,0.0,0.65782,0.74095,0.84344,0.66337
+cross_encoder,finetuned_mean,scifact,cross_domain,0.55305,0.01266,0.50719,0.60025,0.75356,0.50132
+cross_encoder,off_the_shelf,nfcorpus,cross_domain,0.3609,0.0,0.32652,0.39701,0.1637,0.58099
+cross_encoder,finetuned_mean,nfcorpus,cross_domain,0.31575,0.00352,0.28419,0.35015,0.15997,0.48903
+cross_encoder,off_the_shelf,hotpotqa,cross_domain,0.84917,0.0,0.83772,0.86042,0.8925,0.95358
+cross_encoder,finetuned_mean,hotpotqa,cross_domain,0.83799,0.00059,0.82605,0.84959,0.88283,0.94703

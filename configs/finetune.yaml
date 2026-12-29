@@ -1,0 +1,28 @@
+# Phase 6: Bi-Encoder & Cross-Encoder Fine-Tuning Configuration
+experiment: phase6_finetune
+train_dataset: fiqa
+eval_datasets:
+  in_domain: [fiqa]
+  cross_domain: [scifact, nfcorpus, hotpotqa]
+
+mining:
+  miner_model_key: dense_bge_small
+  max_queries: 3500
+  n_hard: 2
+  n_random: 1
+  skip_top_n: 5
+
+bi_encoder:
+  base_key: dense_minilm
+  dev_lr_grid: [1.0e-5, 2.0e-5, 4.0e-5]
+  epochs: 2
+  batch_size: 32
+
+cross_encoder:
+  base_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  dev_lr_grid: [5.0e-6, 1.0e-5, 2.0e-5]
+  epochs: 2
+  groups_per_batch: 8
+  rerank_depth: 20
+
+seeds: [42, 1337, 2025]

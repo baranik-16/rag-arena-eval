@@ -1,0 +1,254 @@
+[
+  {
+    "case": "synthetic_graded_100q",
+    "n_queries": 100,
+    "max_abs_diff": 2.7755575615628914e-17,
+    "passed_1e-6": true,
+    "metrics": {
+      "ndcg_burges@10 (exponential)": {
+        "ragarena": 0.10428246,
+        "ranx": 0.10428246,
+        "abs_diff": 2.7755575615628914e-17
+      },
+      "ndcg@10 (linear)": {
+        "ragarena": 0.11262496,
+        "ranx": 0.11262496,
+        "abs_diff": 2.7755575615628914e-17
+      },
+      "mrr@10": {
+        "ragarena": 0.17417063,
+        "ranx": 0.17417063,
+        "abs_diff": 0.0
+      },
+      "map@10": {
+        "ragarena": 0.06044484,
+        "ranx": 0.06044484,
+        "abs_diff": 1.3877787807814457e-17
+      },
+      "map@100": {
+        "ragarena": 0.08511585,
+        "ranx": 0.08511585,
+        "abs_diff": 0.0
+      },
+      "recall@1": {
+        "ragarena": 0.01483333,
+        "ranx": 0.01483333,
+        "abs_diff": 0.0
+      },
+      "recall@5": {
+        "ragarena": 0.087,
+        "ranx": 0.087,
+        "abs_diff": 0.0
+      },
+      "recall@10": {
+        "ragarena": 0.19916667,
+        "ranx": 0.19916667,
+        "abs_diff": 0.0
+      },
+      "recall@20": {
+        "ragarena": 0.34216667,
+        "ranx": 0.34216667,
+        "abs_diff": 0.0
+      },
+      "success@5 (hit_rate@5)": {
+        "ragarena": 0.31,
+        "ranx": 0.31,
+        "abs_diff": 0.0
+      },
+      "success@10 (hit_rate@10)": {
+        "ragarena": 0.52,
+        "ranx": 0.52,
+        "abs_diff": 0.0
+      }
+    }
+  },
+  {
+    "case": "synthetic_binary_100q",
+    "n_queries": 100,
+    "max_abs_diff": 5.551115123125783e-17,
+    "passed_1e-6": true,
+    "metrics": {
+      "ndcg_burges@10 (exponential)": {
+        "ragarena": 0.13137868,
+        "ranx": 0.13137868,
+        "abs_diff": 0.0
+      },
+      "ndcg@10 (linear)": {
+        "ragarena": 0.13137868,
+        "ranx": 0.13137868,
+        "abs_diff": 0.0
+      },
+      "mrr@10": {
+        "ragarena": 0.19513889,
+        "ranx": 0.19513889,
+        "abs_diff": 0.0
+      },
+      "map@10": {
+        "ragarena": 0.06109034,
+        "ranx": 0.06109034,
+        "abs_diff": 6.938893903907228e-18
+      },
+      "map@100": {
+        "ragarena": 0.08205519,
+        "ranx": 0.08205519,
+        "abs_diff": 2.7755575615628914e-17
+      },
+      "recall@1": {
+        "ragarena": 0.022,
+        "ranx": 0.022,
+        "abs_diff": 3.469446951953614e-18
+      },
+      "recall@5": {
+        "ragarena": 0.0835,
+        "ranx": 0.0835,
+        "abs_diff": 0.0
+      },
+      "recall@10": {
+        "ragarena": 0.19916667,
+        "ranx": 0.19916667,
+        "abs_diff": 5.551115123125783e-17
+      },
+      "recall@20": {
+        "ragarena": 0.3465,
+        "ranx": 0.3465,
+        "abs_diff": 0.0
+      },
+      "success@5 (hit_rate@5)": {
+        "ragarena": 0.28,
+        "ranx": 0.28,
+        "abs_diff": 0.0
+      },
+      "success@10 (hit_rate@10)": {
+        "ragarena": 0.57,
+        "ranx": 0.57,
+        "abs_diff": 0.0
+      }
+    }
+  },
+  {
+    "case": "real_scifact_test_300q",
+    "n_queries": 300,
+    "max_abs_diff": 1.3877787807814457e-17,
+    "passed_1e-6": true,
+    "metrics": {
+      "ndcg_burges@10 (exponential)": {
+        "ragarena": 0.08626313,
+        "ranx": 0.08626313,
+        "abs_diff": 1.3877787807814457e-17
+      },
+      "ndcg@10 (linear)": {
+        "ragarena": 0.08626313,
+        "ranx": 0.08626313,
+        "abs_diff": 1.3877787807814457e-17
+      },
+      "mrr@10": {
+        "ragarena": 0.06559127,
+        "ranx": 0.06559127,
+        "abs_diff": 1.3877787807814457e-17
+      },
+      "map@10": {
+        "ragarena": 0.05828175,
+        "ranx": 0.05828175,
+        "abs_diff": 0.0
+      },
+      "map@100": {
+        "ragarena": 0.08479375,
+        "ranx": 0.08479375,
+        "abs_diff": 0.0
+      },
+      "recall@1": {
+        "ragarena": 0.02444444,
+        "ranx": 0.02444444,
+        "abs_diff": 0.0
+      },
+      "recall@5": {
+        "ragarena": 0.09427778,
+        "ranx": 0.09427778,
+        "abs_diff": 1.3877787807814457e-17
+      },
+      "recall@10": {
+        "ragarena": 0.17077778,
+        "ranx": 0.17077778,
+        "abs_diff": 0.0
+      },
+      "recall@20": {
+        "ragarena": 0.37227778,
+        "ranx": 0.37227778,
+        "abs_diff": 0.0
+      },
+      "success@5 (hit_rate@5)": {
+        "ragarena": 0.10666667,
+        "ranx": 0.10666667,
+        "abs_diff": 0.0
+      },
+      "success@10 (hit_rate@10)": {
+        "ragarena": 0.19333333,
+        "ranx": 0.19333333,
+        "abs_diff": 0.0
+      }
+    }
+  },
+  {
+    "case": "real_nfcorpus_test_323q_graded",
+    "n_queries": 323,
+    "max_abs_diff": 0.0,
+    "passed_1e-6": true,
+    "metrics": {
+      "ndcg_burges@10 (exponential)": {
+        "ragarena": 0.31127135,
+        "ranx": 0.31127135,
+        "abs_diff": 0.0
+      },
+      "ndcg@10 (linear)": {
+        "ragarena": 0.32770869,
+        "ranx": 0.32770869,
+        "abs_diff": 0.0
+      },
+      "mrr@10": {
+        "ragarena": 0.47563025,
+        "ranx": 0.47563025,
+        "abs_diff": 0.0
+      },
+      "map@10": {
+        "ragarena": 0.06856717,
+        "ranx": 0.06856717,
+        "abs_diff": 0.0
+      },
+      "map@100": {
+        "ragarena": 0.24407707,
+        "ranx": 0.24407707,
+        "abs_diff": 0.0
+      },
+      "recall@1": {
+        "ragarena": 0.01170497,
+        "ranx": 0.01170497,
+        "abs_diff": 0.0
+      },
+      "recall@5": {
+        "ragarena": 0.06430311,
+        "ranx": 0.06430311,
+        "abs_diff": 0.0
+      },
+      "recall@10": {
+        "ragarena": 0.13628284,
+        "ranx": 0.13628284,
+        "abs_diff": 0.0
+      },
+      "recall@20": {
+        "ragarena": 0.28851289,
+        "ranx": 0.28851289,
+        "abs_diff": 0.0
+      },
+      "success@5 (hit_rate@5)": {
+        "ragarena": 0.64086687,
+        "ranx": 0.64086687,
+        "abs_diff": 0.0
+      },
+      "success@10 (hit_rate@10)": {
+        "ragarena": 0.74613003,
+        "ranx": 0.74613003,
+        "abs_diff": 0.0
+      }
+    }
+  }
+]

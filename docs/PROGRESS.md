@@ -7,9 +7,9 @@
 | Phase | Title | Status | Commit | Key Output / Notes |
 |---|---|---|---|---|
 | 0 | Scaffold, tooling & Git | Done | `9a9c26f` | Repo tree, `.venv` (Py 3.12.10, PyTorch 2.14.1+cu126 on RTX 4050 6 GB), utils, LLM cache, `decisions.md`, `ruff` + 4 tests passing |
-| 1 | Data acquisition & corpus audit | Done | *(this commit)* | All 5 real datasets acquired & audited: SciFact (5,183 docs / 300 test), FiQA (57,638 / 648), NFCorpus (3,633 / 323), HotpotQA (37,426 / 1,000), Qasper (1,585 papers / 1,372 test, 15,353 evidence spans) |
-| 2 | Evaluation library & `ranx` parity | In Progress | — | Retrieval + RAG metrics + bootstrap CIs + Holm tests |
-| 3 | Retrieval baselines | Pending | — | Own BM25 (with parity), TF-IDF, 4 dense bi-encoders |
+| 1 | Data acquisition & corpus audit | Done | `4264226` | All 5 real datasets acquired & audited: SciFact (5,183 docs / 300 test), FiQA (57,638 / 648), NFCorpus (3,633 / 323), HotpotQA (37,426 / 1,000), Qasper (1,585 papers / 1,372 test, 15,353 evidence spans) |
+| 2 | Evaluation library & `ranx` parity | Done | *(this commit)* | From-scratch retrieval/RAG/stats library, `docs/metrics_explained.md`, exact `ranx` parity (`<= 1e-6`) on synthetic & real runs |
+| 3 | Retrieval baselines | In Progress | — | Own BM25 (with parity), TF-IDF, 4 dense bi-encoders |
 | 4 | Fusion, reranking & query transform | Pending | — | RRF, weighted fusion, cross-encoder reranking |
 | 5 | Chunking study | Pending | — | Fixed, sentence, recursive, semantic, parent-doc on Qasper |
 | 6 | Fine-tuning bi- & cross-encoder | Pending | — | Contrastive + hard negatives, 3 seeds, in/cross-domain |
@@ -24,6 +24,12 @@
 | 15 | Screenshots, README, Report & v1.0.0 | Pending | — | Playwright captures + GIFs, README, REPORT, MODEL_CARD, tag |
 
 ## Latest Key Results
+- **Phase 2 Evaluation Library (`results/eval_parity_report.json`)**:
+  - Verified exact parity against `ranx==0.3.21` across 11 metrics (`ndcg_burges@10`, `ndcg@10`, `mrr@10`, `map@10`, `map@100`, `recall@1/5/10/20`, `hit_rate@5/10`):
+    - `synthetic_graded_100q`: max abs diff `2.78e-17`
+    - `synthetic_binary_100q`: max abs diff `5.55e-17`
+    - `real_scifact_test_300q`: max abs diff `1.39e-17`
+    - `real_nfcorpus_test_323q_graded`: max abs diff `0.00e+00`
 - **Phase 1 Corpus Audit (`results/audit/audit_summary.json`)**:
   - **BEIR SciFact**: 5,183 docs (mean 214.6 tok), 688 train / 121 dev (15% carved) / 300 test queries, 339 test qrels (7.67% multi-rel). Licence: CC BY-NC 2.0 (IDs/scores only in demo pack).
   - **BEIR FiQA-2018**: 57,638 docs (mean 132.9 tok), 5,500 train / 500 dev / 648 test queries, 1,706 test qrels (66.05% multi-rel). Licence: mixed/challenge terms (IDs/scores only).
@@ -35,4 +41,4 @@
 - None.
 
 ## Next Step
-- Phase 2: Build the from-scratch evaluation library (`src/ragarena/evaluation/`) with retrieval metrics, RAG metrics, bootstrap 95% CIs, paired tests with Holm correction, `ranx` parity tests (≤ 1e-6), and `docs/metrics_explained.md`.
+- Phase 3: Implement from-scratch BM25 (with parity against `rank-bm25`/`bm25s`), TF-IDF, and 4 dense bi-encoders (`all-MiniLM-L6-v2`, `bge-small-en-v1.5`, `e5-small-v2`, `gte-small`) with GPU embedding caching and full 5-dataset evaluation + optional FAISS HNSW ablation.

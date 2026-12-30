@@ -9,9 +9,9 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          motion: ['framer-motion'],
-          icons: ['lucide-react'],
+          phosphor: ['@phosphor-icons/react'],
           query: ['@tanstack/react-query', '@tanstack/react-virtual', 'zustand'],
+          d3kit: ['d3', 'd3-contour'],
         },
       },
     },

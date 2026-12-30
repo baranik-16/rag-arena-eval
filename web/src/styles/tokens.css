@@ -1,300 +1,201 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   RAG ARENA — OKLCH DESIGN SYSTEM TOKENS & MANDATORY DARK MODE WIPE
-   - Warm neutral surface ramp (light & dark, WCAG AA >= 4.5:1 text contrast)
-   - Six strategy-family OKLCH hues (lexical, dense, hybrid, reranked, finetuned, routed)
-   - OKLCH trust-heat scale for faithfulness
-   - Alpha-border utilities (ZERO solid grey borders)
-   - OKLCH gradient interpolation ("in oklch")
-   - Masked-edge scroll fades
-   - View Transitions circular clip-path wipe from toggle center
+   RAG ARENA UI v2 — LABORATORY-INSTRUMENT / TECHNICAL SCHEMATIC TOKENS
+   - Paper (dimmer = 0) to Slate (dimmer = 1) continuous OKLCH variables
+   - Solid 1px hairline rules (zero alpha borders, zero glass/blur, zero gradients)
+   - Procedural fine drafting-paper grain
+   - Six restrained pen colours + one evidence-found signal colour
+   - Variable Roboto Flex numerals for uncertainty typography (F7)
+   - Global Stop-Motion & prefers-reduced-motion contract
    ========================================================================== */
 
-:root,
-[data-theme="light"] {
-  /* Warm neutral surfaces */
-  --bg-canvas: oklch(0.985 0.005 85);
-  --bg-surface: oklch(0.996 0.003 85);
-  --bg-surface-2: oklch(0.962 0.007 82);
-  --bg-surface-3: oklch(0.935 0.009 80);
-  --bg-elevated: oklch(1 0 0);
+:root {
+  /* Dynamically driven by dimmer.ts (defaults = Paper light theme) */
+  --bg-paper: oklch(0.975 0.008 86);
+  --bg-panel: oklch(0.992 0.004 86);
+  --bg-well: oklch(0.948 0.009 84);
+  --bg-hover: oklch(0.924 0.011 82);
 
-  /* Ink & hierarchy (WCAG AA+ on light surfaces) */
-  --ink-1: oklch(0.19 0.012 75);
-  --ink-2: oklch(0.38 0.012 75);
-  --ink-3: oklch(0.49 0.010 75);
+  --ink-1: oklch(0.175 0.012 245);
+  --ink-2: oklch(0.355 0.012 245);
+  --ink-3: oklch(0.455 0.010 245);
 
-  /* Alpha borders & focus rings — never solid grey */
-  --border-subtle: oklch(0.22 0.012 75 / 0.08);
-  --border-default: oklch(0.22 0.012 75 / 0.14);
-  --border-strong: oklch(0.22 0.012 75 / 0.24);
-  --focus-ring: oklch(0.55 0.18 258 / 0.45);
-  --inner-glow: oklch(1 0 0 / 0.65);
+  /* Solid 1px hairline rules (no translucent alpha borders) */
+  --rule: oklch(0.815 0.010 82);
+  --rule-strong: oklch(0.560 0.014 245);
+  --focus-outline: oklch(0.45 0.16 250);
 
-  /* Soft layered shadows (light theme) */
-  --shadow-sm: 0 1px 2px oklch(0.18 0.01 75 / 0.05), 0 1px 1px oklch(0.18 0.01 75 / 0.03);
-  --shadow-md: 0 6px 20px -4px oklch(0.18 0.015 75 / 0.08), 0 2px 6px -2px oklch(0.18 0.01 75 / 0.05);
-  --shadow-lg: 0 18px 42px -10px oklch(0.18 0.02 75 / 0.14), 0 4px 12px -4px oklch(0.18 0.01 75 / 0.06);
+  /* Signal colours (evidence found vs dropped/missed) */
+  --signal-found: oklch(0.45 0.14 156);
+  --signal-found-tint: oklch(0.93 0.03 156);
+  --signal-lost: oklch(0.48 0.17 24);
+  --signal-lost-tint: oklch(0.94 0.03 24);
+  --signal-warn: oklch(0.50 0.14 70);
+  --signal-warn-tint: oklch(0.94 0.03 75);
 
-  /* Strategy-family OKLCH palette (distinct hue + AA contrast text/bg pairs) */
-  --strat-lexical: oklch(0.56 0.15 58);
-  --strat-lexical-soft: oklch(0.56 0.15 58 / 0.12);
-  --strat-lexical-ink: oklch(0.41 0.13 55);
+  /* Six restrained technical pen colours (AA contrast on Paper) */
+  --pen-lexical: oklch(0.47 0.13 56);
+  --pen-dense: oklch(0.44 0.15 256);
+  --pen-hybrid: oklch(0.44 0.13 162);
+  --pen-reranked: oklch(0.45 0.15 304);
+  --pen-finetuned: oklch(0.46 0.16 18);
+  --pen-routed: oklch(0.44 0.12 212);
 
-  --strat-dense: oklch(0.53 0.18 258);
-  --strat-dense-soft: oklch(0.53 0.18 258 / 0.12);
-  --strat-dense-ink: oklch(0.39 0.16 258);
+  /* Grain opacity */
+  --grain-opacity: 0.032;
 
-  --strat-hybrid: oklch(0.51 0.15 168);
-  --strat-hybrid-soft: oklch(0.51 0.15 168 / 0.12);
-  --strat-hybrid-ink: oklch(0.36 0.12 168);
-
-  --strat-reranked: oklch(0.53 0.19 306);
-  --strat-reranked-soft: oklch(0.53 0.19 306 / 0.12);
-  --strat-reranked-ink: oklch(0.39 0.17 306);
-
-  --strat-finetuned: oklch(0.54 0.19 18);
-  --strat-finetuned-soft: oklch(0.54 0.19 18 / 0.12);
-  --strat-finetuned-ink: oklch(0.40 0.17 18);
-
-  --strat-routed: oklch(0.52 0.14 210);
-  --strat-routed-soft: oklch(0.52 0.14 210 / 0.12);
-  --strat-routed-ink: oklch(0.37 0.12 210);
-
-  /* Evidence Found vs Missed (colour-blind-safe + hatch pattern) */
-  --ev-found: oklch(0.52 0.16 155);
-  --ev-found-bg: oklch(0.52 0.16 155 / 0.14);
-  --ev-found-border: oklch(0.52 0.16 155 / 0.42);
-  --ev-missed: oklch(0.54 0.19 25);
-  --ev-missed-bg: oklch(0.54 0.19 25 / 0.10);
-  --ev-missed-border: oklch(0.54 0.19 25 / 0.34);
-
-  /* Trust heat scale (OKLCH) */
-  --trust-low: oklch(0.55 0.20 26);
-  --trust-mid: oklch(0.68 0.16 80);
-  --trust-high: oklch(0.55 0.16 155);
-
-  /* Accent */
-  --accent: oklch(0.51 0.15 168);
-  --accent-ink: oklch(0.99 0.004 168);
-  --accent-soft: oklch(0.51 0.15 168 / 0.12);
-
-  /* Typography */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Typography stack (all SIL OFL) */
+  --font-display: "Bricolage Grotesque", "Public Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-metric: "Roboto Flex", "IBM Plex Mono", system-ui, sans-serif;
 }
 
-[data-theme="dark"] {
-  /* Warm obsidian surfaces with luminous inner borders */
-  --bg-canvas: oklch(0.145 0.010 70);
-  --bg-surface: oklch(0.185 0.011 70);
-  --bg-surface-2: oklch(0.222 0.012 72);
-  --bg-surface-3: oklch(0.262 0.013 72);
-  --bg-elevated: oklch(0.208 0.012 72);
-
-  /* High-contrast warm ink (WCAG AA+) */
-  --ink-1: oklch(0.955 0.007 85);
-  --ink-2: oklch(0.77 0.010 82);
-  --ink-3: oklch(0.62 0.010 80);
-
-  /* Luminous alpha borders in dark mode */
-  --border-subtle: oklch(0.96 0.008 85 / 0.08);
-  --border-default: oklch(0.96 0.008 85 / 0.14);
-  --border-strong: oklch(0.96 0.008 85 / 0.24);
-  --focus-ring: oklch(0.72 0.16 168 / 0.55);
-  --inner-glow: oklch(0.98 0.01 85 / 0.07);
-
-  --shadow-sm: 0 1px 2px oklch(0.05 0.005 70 / 0.45), inset 0 1px 0 var(--inner-glow);
-  --shadow-md: 0 10px 28px -6px oklch(0.04 0.005 70 / 0.55), inset 0 1px 0 var(--inner-glow);
-  --shadow-lg: 0 24px 52px -12px oklch(0.02 0.005 70 / 0.7), inset 0 1px 0 var(--inner-glow);
-
-  /* Strategy hues lifted for dark backgrounds */
-  --strat-lexical: oklch(0.76 0.15 65);
-  --strat-lexical-soft: oklch(0.76 0.15 65 / 0.16);
-  --strat-lexical-ink: oklch(0.86 0.12 70);
-
-  --strat-dense: oklch(0.73 0.16 258);
-  --strat-dense-soft: oklch(0.73 0.16 258 / 0.16);
-  --strat-dense-ink: oklch(0.84 0.12 255);
-
-  --strat-hybrid: oklch(0.74 0.15 168);
-  --strat-hybrid-soft: oklch(0.74 0.15 168 / 0.16);
-  --strat-hybrid-ink: oklch(0.85 0.11 168);
-
-  --strat-reranked: oklch(0.75 0.17 306);
-  --strat-reranked-soft: oklch(0.75 0.17 306 / 0.16);
-  --strat-reranked-ink: oklch(0.86 0.13 306);
-
-  --strat-finetuned: oklch(0.74 0.18 22);
-  --strat-finetuned-soft: oklch(0.74 0.18 22 / 0.16);
-  --strat-finetuned-ink: oklch(0.86 0.13 24);
-
-  --strat-routed: oklch(0.74 0.13 210);
-  --strat-routed-soft: oklch(0.74 0.13 210 / 0.16);
-  --strat-routed-ink: oklch(0.85 0.10 210);
-
-  --ev-found: oklch(0.74 0.16 155);
-  --ev-found-bg: oklch(0.74 0.16 155 / 0.18);
-  --ev-found-border: oklch(0.74 0.16 155 / 0.45);
-  --ev-missed: oklch(0.72 0.18 25);
-  --ev-missed-bg: oklch(0.72 0.18 25 / 0.14);
-  --ev-missed-border: oklch(0.72 0.18 25 / 0.38);
-
-  --trust-low: oklch(0.68 0.20 26);
-  --trust-mid: oklch(0.78 0.16 82);
-  --trust-high: oklch(0.74 0.16 155);
-
-  --accent: oklch(0.74 0.15 168);
-  --accent-ink: oklch(0.14 0.02 168);
-  --accent-soft: oklch(0.74 0.15 168 / 0.16);
-}
-
-/* Base element rules */
 * {
-  border-color: var(--border-default);
+  border-color: var(--rule);
 }
 
 html,
 body {
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-paper);
   color: var(--ink-1);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Tabular numerals for metrics & tables */
+/* Subtle procedural drafting-paper grain layer (pointer-events-none) */
+.paper-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-metric-var {
+  font-family: var(--font-metric);
+  font-variant-numeric: tabular-nums;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-.font-serif-italic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+/* Hairline border utilities (solid 1px rules) */
+.rule-box {
+  border: 1px solid var(--rule);
+  background-color: var(--bg-panel);
 }
 
-.font-mono-code {
-  font-family: var(--font-mono);
+.rule-box-strong {
+  border: 1px solid var(--rule-strong);
+  background-color: var(--bg-panel);
 }
 
-/* Alpha border & focus ring utilities */
-.alpha-border {
-  border: 1px solid var(--border-default);
-}
-.alpha-border-subtle {
-  border: 1px solid var(--border-subtle);
-}
-.alpha-border-strong {
-  border: 1px solid var(--border-strong);
+.rule-top {
+  border-top: 1px solid var(--rule);
 }
 
-:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+.rule-bottom {
+  border-bottom: 1px solid var(--rule);
 }
 
-/* OKLCH interpolated gradients */
-.bg-hero-glow {
-  background: radial-gradient(
-    ellipse 80% 60% at 50% -10%,
-    in oklch,
-    var(--strat-hybrid-soft),
-    var(--strat-dense-soft) 45%,
-    transparent 75%
-  );
+.rule-dashed {
+  border: 1px dashed var(--rule-strong);
 }
 
-.bg-trust-gradient {
-  background: linear-gradient(
-    90deg in oklch,
-    var(--trust-low) 0%,
-    var(--trust-mid) 50%,
-    var(--trust-high) 100%
-  );
-}
-
-/* Missed evidence diagonal hatch pattern (colour-blind-safe) */
-.evidence-missed-hatch {
+/* Colour-blind-safe diagonal hatch for missed / dropped / split evidence */
+.hatch-lost {
   background-image: repeating-linear-gradient(
     -45deg,
     transparent,
+    transparent 4px,
+    var(--signal-lost-tint) 4px,
+    var(--signal-lost-tint) 8px
+  );
+}
+
+.hatch-estimate {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
     transparent 5px,
-    var(--ev-missed-bg) 5px,
-    var(--ev-missed-bg) 10px
+    var(--bg-well) 5px,
+    var(--bg-well) 9px
   );
 }
 
-/* Masked scroll edges */
-.masked-scroll-y {
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 18px,
-    black calc(100% - 18px),
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 18px,
-    black calc(100% - 18px),
-    transparent 100%
-  );
+/* Direct manipulation scrubbable number affordance */
+.scrub-token {
+  border-bottom: 1.5px dotted var(--pen-dense);
+  color: var(--pen-dense);
+  cursor: ew-resize;
+  user-select: none;
+  padding: 0 2px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-.masked-scroll-x {
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 14px,
-    black calc(100% - 14px),
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 14px,
-    black calc(100% - 14px),
-    transparent 100%
-  );
+.scrub-token:hover,
+.scrub-token:focus-visible {
+  background-color: var(--bg-hover);
+  border-bottom-style: solid;
 }
 
-/* ==========================================================================
-   MANDATORY DARK MODE WIPE (View Transitions API circular clip-path)
-   ========================================================================== */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 2px;
 }
 
-::view-transition-old(root) {
-  z-index: 1;
-}
-::view-transition-new(root) {
-  z-index: 9999;
+/* Keycap shortcut badge */
+.kbd-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--ink-2);
+  background-color: var(--bg-well);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
 }
 
-/* Fallback 150ms fade when View Transitions is unavailable or reduced motion is active */
-.theme-fade-transition,
-.theme-fade-transition * {
-  transition:
-    background-color 150ms ease,
-    color 150ms ease,
-    border-color 150ms ease !important;
+/* Stop-motion & reduced-motion contract: freeze all transitions/animations */
+[data-stop-motion="true"] *,
+[data-stop-motion="true"] *::before,
+[data-stop-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
 }
 
-/* Reduced motion compliance */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
 }

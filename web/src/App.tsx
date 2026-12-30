@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { AppShell } from './components/layout/AppShell';
-import { ToastViewport } from './components/ui/Primitives';
+import { SchematicShell } from './components/layout/SchematicShell';
+import { UndoToastViewport } from './components/schematic/UndoToastViewport';
 import { AboutScreen } from './screens/AboutScreen';
 import { ArenaScreen } from './screens/ArenaScreen';
 import { ChunkingLabScreen } from './screens/ChunkingLabScreen';
@@ -24,6 +24,20 @@ const queryClient = new QueryClient({
   },
 });
 
+const VALID_SCREENS: ScreenId[] = [
+  'overview',
+  'arena',
+  'inspector',
+  'chunking',
+  'tradeoffs',
+  'router',
+  'failures',
+  'faithfulness',
+  'notebook',
+  'about',
+  'design',
+];
+
 const ScreenRouter: React.FC = () => {
   const screen = useArenaStore((s) => s.screen);
   const setScreen = useArenaStore((s) => s.setScreen);
@@ -31,20 +45,11 @@ const ScreenRouter: React.FC = () => {
   useEffect(() => {
     const onPop = () => {
       const p = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-      const valid: ScreenId[] = [
-        'overview',
-        'arena',
-        'inspector',
-        'chunking',
-        'tradeoffs',
-        'router',
-        'failures',
-        'faithfulness',
-        'notebook',
-        'about',
-        'design',
-      ];
-      setScreen((valid.includes(p as ScreenId) ? p : 'overview') as ScreenId);
+      if (p === 'board') {
+        setScreen('notebook');
+        return;
+      }
+      setScreen((VALID_SCREENS.includes(p as ScreenId) ? p : 'overview') as ScreenId);
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -79,10 +84,10 @@ const ScreenRouter: React.FC = () => {
 
 export const App: React.FC = () => (
   <QueryClientProvider client={queryClient}>
-    <AppShell>
+    <SchematicShell>
       <ScreenRouter />
-    </AppShell>
-    <ToastViewport />
+    </SchematicShell>
+    <UndoToastViewport />
   </QueryClientProvider>
 );
 

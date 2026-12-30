@@ -6,25 +6,45 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310b981'/%3E%3Cpath d='M9 22V10h7a4 4 0 0 1 0 8h-3v4H9zm4-7h3a1.5 1.5 0 0 0 0-3h-3v3z' fill='white'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b212c'/%3E%3Cpath d='M6 24V8h20v16H6zm2-2h16V10H8v12zm3-3l4-5 3 3 3-4' fill='none' stroke='%2329a366' stroke-width='2'/%3E%3C/svg%3E"
     />
-    <title>RAG Arena — Evaluation-First Observatory for Retrieval Pipelines</title>
+    <title>RAG Arena — Evaluation Bench for Retrieval-Augmented Generation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600&family=Roboto+Flex:opsz,wdth,wght@8..144,75..125,300..800&display=swap"
       rel="stylesheet"
     />
-    <!-- Zero-FOUC theme boot script: respects saved preference, then prefers-color-scheme -->
+    <!-- Zero-FOUC dimmer & stop-motion boot script -->
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('ragarena-theme');
+          var raw = localStorage.getItem('ragarena-dimmer');
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
-          document.documentElement.dataset.theme = theme;
-          document.documentElement.classList.toggle('dark', theme === 'dark');
-          document.documentElement.style.colorScheme = theme;
+          var d = raw !== null && !isNaN(Number(raw)) ? Math.max(0, Math.min(1, Number(raw))) : (prefersDark ? 1 : 0);
+          var isDark = d >= 0.5;
+          document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+          document.documentElement.dataset.dimmer = d.toFixed(2);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+          // Set immediate surface/ink to prevent any flash before React mounts
+          if (isDark) {
+            var k = (d - 0.52) / 0.48;
+            if (k < 0) k = 0;
+            var bgL = 0.255 - k * 0.095;
+            document.documentElement.style.setProperty('--bg-paper', 'oklch(' + bgL.toFixed(3) + ' 0.015 245)');
+            document.documentElement.style.setProperty('--ink-1', 'oklch(0.955 0.008 240)');
+          } else {
+            var p = d / 0.48;
+            if (p > 1) p = 1;
+            var bgLp = 0.975 - p * 0.085;
+            document.documentElement.style.setProperty('--bg-paper', 'oklch(' + bgLp.toFixed(3) + ' 0.010 86)');
+            document.documentElement.style.setProperty('--ink-1', 'oklch(0.175 0.012 245)');
+          }
+          var savedStop = localStorage.getItem('ragarena-stop-motion');
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (savedStop === 'true' || (savedStop === null && reduced)) {
+            document.documentElement.dataset.stopMotion = 'true';
+          }
         } catch (_) {
           document.documentElement.dataset.theme = 'light';
         }

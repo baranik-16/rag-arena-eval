@@ -27,9 +27,9 @@
 
 | Phase | Title | Status | Commit | Key Output / Notes |
 |---|---|---|---|---|
-| R0 | Audit, research & direction | Done | *(this commit)* | Baseline checks green (44/44 pytest, ruff, eslint, vite build); browser research of 5 references; `docs/design_direction.md`, `docs/decisions.md` §7, `ui-v2` branch |
-| R1 | Design system overhaul & dimmer | In Progress | — | Paper/slate tokens, OFL fonts + variable `Roboto Flex`, Phosphor icons, hairline primitives, Theme Dimmer (F5), Stop-motion control, `/design` route |
-| R2 | Interaction infrastructure | Pending | — | `<Scrub />` (F1), Command palette & keyboard nav (F2), Crossfilter store & scope strip (F13), chart kit, Vitest unit tests |
+| R0 | Audit, research & direction | Done | `be60bf5` | Baseline checks green (44/44 pytest, ruff, eslint, vite build); browser research of 5 references; `docs/design_direction.md`, `docs/decisions.md` §7, `ui-v2` branch |
+| R1 | Design system overhaul & dimmer | Done | *(this commit)* | Paper/slate tokens, OFL fonts + variable `Roboto Flex`, Phosphor icons (`framer-motion` & `lucide-react` removed), hairline primitives, AA-verified Theme Dimmer (F5), Stop-Motion toggle, UndoToast, `/design` route |
+| R2 | Interaction infrastructure | In Progress | — | `<Scrub />` (F1), Command palette & keyboard nav (F2), Crossfilter store & scope strip (F13), chart kit, Vitest unit tests |
 | R3 | Data artefacts & FastAPI endpoints | Pending | — | `/story`, `/landscape`, `/constellation`, `/rank-flow`, `/latency`, `/rail-grid` + results-parity tests |
 | R4 | Screens, Part 1 | Pending | — | Scrollytelling Overview (F6), Arena + Constellation (F9) + Rail (F10), Chunking Lab (F1, F4) |
 | R5 | Screens, Part 2 | Pending | — | Query Inspector (Rank River F3, Loupe F11, Flame F12), Trade-offs (F4, F13), Router/Failure/Faithfulness/About, Investigation Board (F8) |
@@ -93,4 +93,4 @@
 - None.
 
 ## Next Step
-- Phase R1 (Design System Overhaul on `ui-v2`): Install `@phosphor-icons/react`, `d3-contour`, `@types/d3-contour`, and `vitest`; remove `framer-motion` and `lucide-react`; load `Bricolage Grotesque`, `Public Sans`, `IBM Plex Mono`, and variable `Roboto Flex`; implement paper/slate hairline tokens, continuous AA-clamped Theme Dimmer (F5), Stop-Motion control, Uncertainty Typography (`MetricValue`, F7), schematic layout primitives, and rebuilt `/design` route.
+- Phase R2 (Interaction Infrastructure): Build `<Scrub />` (F1), Command Palette + keyboard shortcuts (`Ctrl+K`, `/`, `j/k`, `Space` peek, `1-9`, `?`) (F2), Crossfilter store & top Scope Strip (F13), shared schematic chart kit (tick axes, estimate styling, static table toggle), and Vitest unit tests.

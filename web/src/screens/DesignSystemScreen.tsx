@@ -1,199 +1,184 @@
 import React, { useState } from 'react';
-import { Bookmark, BookmarkCheck, Sparkles } from 'lucide-react';
 import type { StrategyFamily } from '../lib/api';
-import { DecodeText } from '../components/ui/DecodeText';
-import { SwapIcon } from '../components/ui/Icon';
-import {
-  HoldButton,
-  OriginPopover,
-  ProgressButton,
-  PulseConfirm,
-  RubberSlider,
-} from '../components/ui/InteractivePrimitives';
-import { MaskReveal } from '../components/ui/MaskReveal';
+import { computeDimmerTokens } from '../lib/dimmer';
+import { useArenaStore } from '../store/useArenaStore';
 import {
   Button,
-  Card,
-  EvidenceBadge,
-  PillGroup,
-  StrategyChip,
-  TrustBadge,
-} from '../components/ui/Primitives';
-import { useArenaStore } from '../store/useArenaStore';
+  EstimateBadge,
+  EvidenceTag,
+  FigureFrame,
+  MetricValue,
+  Rule,
+  SegmentedControl,
+  Sidenote,
+  StrategyGlyph,
+  TrustReadout,
+  UncertaintyLegend,
+} from '../components/schematic/SchematicPrimitives';
 
 const FAMILIES: StrategyFamily[] = ['lexical', 'dense', 'hybrid', 'reranked', 'finetuned', 'routed'];
+const DIMMER_SAMPLES = [0, 0.25, 0.48, 0.52, 0.75, 1.0];
 
 export const DesignSystemScreen: React.FC = () => {
+  const dimmer = useArenaStore((s) => s.dimmer);
+  const setDimmer = useArenaStore((s) => s.setDimmer);
   const pushToast = useArenaStore((s) => s.pushToast);
-  const [pillVal, setPillVal] = useState<'a' | 'b' | 'c'>('a');
-  const [sliderVal, setSliderVal] = useState(256);
-  const [saved, setSaved] = useState(false);
-  const [pulseKey, setPulseKey] = useState(0);
-  const [progStatus, setProgStatus] = useState<'idle' | 'running' | 'done'>('idle');
-  const [prog, setProg] = useState(0);
+  const [seg, setSeg] = useState<'paper' | 'metrics' | 'pens'>('paper');
 
-  const runProgress = () => {
-    setProgStatus('running');
-    setProg(0);
-    let step = 0;
-    const id = window.setInterval(() => {
-      step += 1;
-      setProg(step / 10);
-      if (step >= 10) {
-        window.clearInterval(id);
-        setProgStatus('done');
-        window.setTimeout(() => setProgStatus('idle'), 1400);
-      }
-    }, 110);
-  };
+  const liveTokens = computeDimmerTokens(dimmer);
 
   return (
     <div className="space-y-6 pb-10">
-      <MaskReveal>
-        <div className="rounded-3xl bg-hero-glow p-6 alpha-border">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-3)]">
-            Hidden Route · /design
-          </p>
-          <DecodeText
-            as="h1"
-            text="Which RAG pipeline deserves your trust?"
-            italicWord="trust"
-            className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl"
-          />
-          <p className="mt-2 max-w-2xl text-sm text-[var(--ink-2)]">
-            OKLCH token palette, alpha borders, matched stroke-1.75 icons, blurred icon swaps,
-            rubber-band sliders, origin-aware menus, hold/pulse confirmations, and View Transitions wipe.
-          </p>
-        </div>
-      </MaskReveal>
+      <header className="border-b border-[var(--rule-strong)] pb-4">
+        <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--ink-3)]">
+          Hidden Specimen Route · /design · UI v2 Laboratory Schematic System
+        </p>
+        <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--ink-1)] md:text-3xl">
+          RAG Arena Instrument Specification
+        </h1>
+        <p className="mt-1 max-w-3xl text-sm text-[var(--ink-2)]">
+          Solid 1px hairline rules, drafting-paper and slate surfaces, continuous contrast-clamped theme dimmer,
+          SIL OFL typography with variable Roboto Flex uncertainty numerals, and Phosphor schematic icons.
+        </p>
+      </header>
 
-      {/* Strategy Hues & Evidence Treatment */}
-      <div className="grid gap-4 md:grid-cols-2">
-        <Card>
-          <h2 className="text-sm font-semibold">Strategy-Family OKLCH Palette</h2>
-          <p className="mt-1 text-xs text-[var(--ink-3)]">
-            Every strategy family pairs an OKLCH hue with a unique Lucide icon (colour-blind safe).
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {FAMILIES.map((f) => (
-              <StrategyChip key={f} family={f} />
-            ))}
+      {/* Fig 0.1 — Continuous Dimmer Contrast Verification */}
+      <FigureFrame
+        figNumber="FIG. S1"
+        title="Theme Dimmer Contrast Matrix (F5)"
+        caption="Surface lightness interpolates continuously across Paper (0.00–0.48) and Slate (0.52–1.00) with a calibrated polarity crossover at 0.50."
+        sidenote={
+          <Sidenote index="1" title="WCAG AA Gate">
+            Body ink maintains &ge; 4.5:1 contrast across every dimmer stop. Click any row below to jump the live dimmer.
+          </Sidenote>
+        }
+        actions={
+          <div className="flex flex-wrap items-center gap-2 font-mono-tech text-xs">
+            <span>
+              Live position: <strong>{liveTokens.label}</strong>
+            </span>
+            <span>·</span>
+            <span>
+              Body contrast: <strong>{liveTokens.approxLuminance.bodyContrast}:1</strong>
+            </span>
+            <span>·</span>
+            <span>
+              Secondary: <strong>{liveTokens.approxLuminance.secondaryContrast}:1</strong>
+            </span>
           </div>
-          <div className="mt-5">
-            <p className="text-xs font-medium text-[var(--ink-2)]">OKLCH Trust-Heat Scale (in oklch)</p>
-            <div className="mt-2 h-3 w-full rounded-full bg-trust-gradient alpha-border-subtle" />
-            <div className="mt-2 flex flex-wrap gap-2">
-              <TrustBadge score={0.22} />
-              <TrustBadge score={0.64} />
-              <TrustBadge score={0.96} />
+        }
+      >
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left font-mono-tech text-xs tabular-nums">
+            <thead>
+              <tr className="border-b border-[var(--rule-strong)] text-[var(--ink-3)]">
+                <th className="py-2 pr-3">Dimmer</th>
+                <th className="py-2 pr-3">Polarity</th>
+                <th className="py-2 pr-3">Surface OKLCH</th>
+                <th className="py-2 pr-3">Body Ink CR</th>
+                <th className="py-2 pr-3">Secondary CR</th>
+                <th className="py-2">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {DIMMER_SAMPLES.map((val) => {
+                const tok = computeDimmerTokens(val);
+                const pass = tok.approxLuminance.bodyContrast >= 4.5 && tok.approxLuminance.secondaryContrast >= 4.5;
+                return (
+                  <tr key={val} className="border-b border-[var(--rule)]">
+                    <td className="py-2 pr-3 font-semibold">{val.toFixed(2)}</td>
+                    <td className="py-2 pr-3 uppercase">{tok.polarity}</td>
+                    <td className="py-2 pr-3 text-[var(--ink-2)]">{tok.vars['--bg-paper']}</td>
+                    <td className="py-2 pr-3 font-semibold text-[var(--signal-found)]">
+                      {tok.approxLuminance.bodyContrast}:1
+                    </td>
+                    <td className="py-2 pr-3 font-semibold text-[var(--signal-found)]">
+                      {tok.approxLuminance.secondaryContrast}:1 ({pass ? 'AA' : 'FAIL'})
+                    </td>
+                    <td className="py-2">
+                      <Button size="sm" variant="secondary" onClick={() => setDimmer(val)}>
+                        Set {Math.round(val * 100)}%
+                      </Button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </FigureFrame>
+
+      {/* Fig 0.2 — Uncertainty Typography & Strategy Pens */}
+      <FigureFrame
+        figNumber="FIG. S2"
+        title="Uncertainty Numerals (F7) & Strategy Pens"
+        caption="Variable Roboto Flex maps narrower 95% confidence intervals to heavier, tighter glyphs and wider CIs to lighter, more open glyphs."
+        sidenote={
+          <Sidenote index="2" title="Redundant Encoding">
+            Each strategy family pairs a pen colour with a geometric marker and a Phosphor icon so colour is never the sole channel.
+          </Sidenote>
+        }
+      >
+        <div className="space-y-5">
+          <UncertaintyLegend />
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="border border-[var(--rule)] bg-[var(--bg-well)] p-3">
+              <p className="font-mono-tech text-[10px] uppercase text-[var(--ink-3)]">Narrow CI (width 0.012)</p>
+              <MetricValue value={0.5293} ciLow={0.5233} ciHigh={0.5353} className="mt-2" />
+            </div>
+            <div className="border border-[var(--rule)] bg-[var(--bg-well)] p-3">
+              <p className="font-mono-tech text-[10px] uppercase text-[var(--ink-3)]">Moderate CI (width 0.042)</p>
+              <MetricValue value={0.4431} ciLow={0.4221} ciHigh={0.4641} className="mt-2" />
+            </div>
+            <div className="border border-[var(--rule)] bg-[var(--bg-well)] p-3">
+              <p className="font-mono-tech text-[10px] uppercase text-[var(--ink-3)]">Wide CI (width 0.078)</p>
+              <MetricValue value={0.3486} ciLow={0.3096} ciHigh={0.3876} className="mt-2" />
             </div>
           </div>
-        </Card>
 
-        <Card>
-          <h2 className="text-sm font-semibold">Evidence Found vs. Missed & Alpha Borders</h2>
-          <p className="mt-1 text-xs text-[var(--ink-3)]">
-            Found evidence is bright & solid; missed evidence uses a diagonal hatch + icon.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <EvidenceBadge found={true} />
-            <EvidenceBadge found={false} />
+          <Rule label="Strategy Pens & Status Tags" />
+
+          <div className="flex flex-wrap items-center gap-2">
+            {FAMILIES.map((f) => (
+              <StrategyGlyph key={f} family={f} />
+            ))}
           </div>
-          <div className="mt-5 grid grid-cols-3 gap-2 text-center text-xs">
-            <div className="rounded-xl bg-[var(--bg-surface-2)] p-3 alpha-border-subtle">subtle</div>
-            <div className="rounded-xl bg-[var(--bg-surface-2)] p-3 alpha-border">default</div>
-            <div className="rounded-xl bg-[var(--bg-surface-2)] p-3 alpha-border-strong">strong</div>
+          <div className="flex flex-wrap items-center gap-2">
+            <EvidenceTag found={true} />
+            <EvidenceTag found={false} label="Dropped at rank 14" />
+            <EstimateBadge />
+            <TrustReadout score={0.963} label="96.3% NLI" />
+            <TrustReadout score={0.42} label="42.0% NLI" />
           </div>
-        </Card>
-      </div>
 
-      {/* Interactive Motion Primitives */}
-      <div className="grid gap-4 md:grid-cols-2">
-        <Card className="space-y-4">
-          <h2 className="text-sm font-semibold">Rubber-Band Slider & Sliding Pills</h2>
-          <RubberSlider
-            label="Chunk Size (tokens) — drag past ends to feel elastic return"
-            min={128}
-            max={512}
-            step={128}
-            value={sliderVal}
-            onChange={setSliderVal}
-            ticks={[128, 256, 384, 512]}
-            formatValue={(v) => `${v} tok`}
-          />
-          <PillGroup
-            layoutId="design-pill-demo"
-            ariaLabel="Demo tabs"
-            value={pillVal}
-            onChange={setPillVal}
-            options={[
-              { value: 'a', label: 'nDCG@10', badge: '0.529' },
-              { value: 'b', label: 'Recall@10', badge: '0.559' },
-              { value: 'c', label: 'Latency', badge: '58ms' },
-            ]}
-          />
-        </Card>
+          <Rule label="Controls & Undo Toast Confirmation" />
 
-        <Card className="space-y-4">
-          <h2 className="text-sm font-semibold">Confirmations, Progress & Origin Menu</h2>
           <div className="flex flex-wrap items-center gap-3">
-            <PulseConfirm pulseKey={pulseKey}>
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  const next = !saved;
-                  setSaved(next);
-                  if (next) setPulseKey((k) => k + 1);
-                  pushToast(next ? 'Bookmarked (Pulse confirm)' : 'Removed bookmark', 'success');
-                }}
-              >
-                <SwapIcon icon={saved ? BookmarkCheck : Bookmark} iconKey={String(saved)} size={16} />
-                <span>{saved ? 'Bookmarked' : 'Pulse Bookmark'}</span>
-              </Button>
-            </PulseConfirm>
-
-            <ProgressButton
-              label="Replay Tournament"
-              runningLabel="Replaying"
-              doneLabel="Revealed"
-              status={progStatus}
-              progress={prog}
-              onClick={runProgress}
+            <SegmentedControl
+              ariaLabel="Specimen segment"
+              value={seg}
+              onChange={setSeg}
+              options={[
+                { value: 'paper', label: 'Paper' },
+                { value: 'metrics', label: 'Metrics', badge: '7' },
+                { value: 'pens', label: 'Pens', badge: '6' },
+              ]}
             />
-
-            <HoldButton
-              label="Hold to Clear"
-              onConfirm={() => pushToast('Hold action confirmed!', 'warning')}
-            />
-
-            <OriginPopover
-              align="left"
-              trigger={({ onClick, ref }) => (
-                <Button ref={ref} variant="ghost" onClick={onClick}>
-                  <SwapIcon icon={Sparkles} iconKey="menu" size={16} />
-                  <span>Origin Menu</span>
-                </Button>
-              )}
+            <Button
+              variant="danger"
+              onClick={() =>
+                pushToast('Demo destructive action triggered', {
+                  tone: 'lost',
+                  durationMs: 5000,
+                  onUndo: () => pushToast('State restored via Undo', { tone: 'found' }),
+                })
+              }
             >
-              {(close) => (
-                <div className="space-y-1 text-xs">
-                  <p className="px-2 py-1 font-medium text-[var(--ink-3)]">Scales from trigger center</p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      pushToast('Copied link', 'success');
-                      close();
-                    }}
-                    className="w-full rounded-lg px-2.5 py-2 text-left hover:bg-[var(--bg-surface-2)] cursor-pointer"
-                  >
-                    Copy shareable link
-                  </button>
-                </div>
-              )}
-            </OriginPopover>
+              Test Undo Toast
+            </Button>
           </div>
-        </Card>
-      </div>
+        </div>
+      </FigureFrame>
     </div>
   );
 };

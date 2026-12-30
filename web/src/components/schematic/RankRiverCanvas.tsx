@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pause, Play } from '@phosphor-icons/react';
 import { useArenaStore } from '../../store/useArenaStore';
 import { ChartWithTableToggle } from './ChartKit';
@@ -44,10 +44,15 @@ export const RankRiverCanvas: React.FC<RankRiverCanvasProps> = ({
   const [progress, setProgress] = useState(1.0);
   const [playing, setPlaying] = useState(false);
 
-  const W = CANVAS_W;
-  const H = CANVAS_H;
-  const pad = CANVAS_PAD;
-  const stageXs = stageLabels.map((_, i) => pad.left + (i * (W - pad.left - pad.right)) / Math.max(1, stageLabels.length - 1));
+  const stageXs = useMemo(
+    () =>
+      stageLabels.map(
+        (_, i) =>
+          CANVAS_PAD.left +
+          (i * (CANVAS_W - CANVAS_PAD.left - CANVAS_PAD.right)) / Math.max(1, stageLabels.length - 1),
+      ),
+    [stageLabels],
+  );
 
   // Playback loop (honours Stop Motion)
   useEffect(() => {
@@ -79,8 +84,8 @@ export const RankRiverCanvas: React.FC<RankRiverCanvasProps> = ({
     if (!ctx) return;
 
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
+    canvas.width = CANVAS_W * dpr;
+    canvas.height = CANVAS_H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const styles = getComputedStyle(document.documentElement);
@@ -92,7 +97,7 @@ export const RankRiverCanvas: React.FC<RankRiverCanvasProps> = ({
     const lostCol = styles.getPropertyValue('--signal-lost').trim() || '#c23b2b';
 
     ctx.fillStyle = bgPaper;
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
     // Vertical stage rules & headers
     ctx.font = '600 10px "IBM Plex Mono", monospace';
@@ -103,8 +108,8 @@ export const RankRiverCanvas: React.FC<RankRiverCanvasProps> = ({
       ctx.lineWidth = 1;
       ctx.setLineDash([2, 3]);
       ctx.beginPath();
-      ctx.moveTo(x, pad.top - 8);
-      ctx.lineTo(x, H - 14);
+      ctx.moveTo(x, CANVAS_PAD.top - 8);
+      ctx.lineTo(x, CANVAS_H - 14);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = ink1;
@@ -117,15 +122,15 @@ export const RankRiverCanvas: React.FC<RankRiverCanvasProps> = ({
     ctx.globalAlpha = 0.5;
     ctx.setLineDash([5, 4]);
     ctx.beginPath();
-    ctx.moveTo(pad.left - 24, yCut);
-    ctx.lineTo(W - pad.right + 24, yCut);
+    ctx.moveTo(CANVAS_PAD.left - 24, yCut);
+    ctx.lineTo(CANVAS_W - CANVAS_PAD.right + 24, yCut);
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.globalAlpha = 1;
     ctx.fillStyle = lostCol;
     ctx.textAlign = 'right';
     ctx.font = '500 9px "IBM Plex Mono", monospace';
-    ctx.fillText('TOP-10 CUTOFF', W - pad.right + 20, yCut - 4);
+    ctx.fillText('TOP-10 CUTOFF', CANVAS_W - CANVAS_PAD.right + 20, yCut - 4);
 
     // Draw non-gold first, then gold strands on top
     const ordered = [...strands.slice(0, 10)].sort((a, b) => Number(a.is_gold) - Number(b.is_gold));
@@ -199,8 +204,8 @@ export const RankRiverCanvas: React.FC<RankRiverCanvasProps> = ({
   // Hit-test click on canvas to select nearest strand
   const onCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const mx = ((e.clientX - rect.left) / rect.width) * W;
-    const my = ((e.clientY - rect.top) / rect.height) * H;
+    const mx = ((e.clientX - rect.left) / rect.width) * CANVAS_W;
+    const my = ((e.clientY - rect.top) / rect.height) * CANVAS_H;
     let bestDoc: string | null = null;
     let bestDist = 28;
     for (const st of strands.slice(0, 10)) {
@@ -256,7 +261,7 @@ export const RankRiverCanvas: React.FC<RankRiverCanvasProps> = ({
         <canvas
           ref={canvasRef}
           onClick={onCanvasClick}
-          style={{ width: '100%', minWidth: 480, height: 'auto', aspectRatio: `${W} / ${H}` }}
+          style={{ width: '100%', minWidth: 480, height: 'auto', aspectRatio: `${CANVAS_W} / ${CANVAS_H}` }}
           className="block cursor-pointer"
         />
       </div>

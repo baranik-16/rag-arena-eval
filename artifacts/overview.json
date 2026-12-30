@@ -1,0 +1,47 @@
+{
+  "headline": "Which RAG pipeline deserves your trust?",
+  "italic_word": "trust",
+  "stats": {
+    "n_datasets": 5,
+    "n_documents": 105465,
+    "n_pipelines": 22,
+    "n_test_queries": 3643,
+    "best_macro_ndcg10": 0.5293,
+    "best_pipeline_id": "hybrid_zscore_bge",
+    "best_pipeline_name": "Hybrid Z-Score (BM25 + BGE)",
+    "best_pipeline_latency_ms": 57.9,
+    "router_ndcg10": 0.5282,
+    "router_latency_savings_pct": 37.7,
+    "validated_judge_auc": 1.0
+  },
+  "headline_finding": {
+    "title": "Dev-tuned z-score hybrid fusion beats both unweighted RRF and off-the-shelf reranking — at half the latency",
+    "summary": "Across 3,643 real test queries spanning 5 benchmarks, z-score fusion of BM25 + BGE-small (0.5293 macro nDCG@10 at 57.9 ms p95) outperforms unweighted RRF (+0.0221) and edges out cross-encoder reranking (0.5260 at 119.0 ms p95). Meanwhile, a simple L2 Ridge query router beats the best single strategy on pooled queries (+0.0103, p=0.001) while cutting latency by 37.7%.",
+    "highlights": [
+      {
+        "label": "Best Overall (≤150 ms)",
+        "value": "Hybrid Z-Score (BGE)",
+        "metric": "0.5293 nDCG@10 · 57.9 ms",
+        "family": "hybrid"
+      },
+      {
+        "label": "Best Cheap (≤20 ms)",
+        "value": "BM25 + RM3",
+        "metric": "0.4431 nDCG@10 · 10.5 ms",
+        "family": "lexical"
+      },
+      {
+        "label": "Best Adaptive Router",
+        "value": "Ridge Utility (λ=0.015)",
+        "metric": "0.5282 pooled · −37.7% lat",
+        "family": "routed"
+      },
+      {
+        "label": "Validated NLI Judge",
+        "value": "SummaC-ZS DeBERTa-v3",
+        "metric": "1.000 AUC · 1.0% FPR",
+        "family": "reranked"
+      }
+    ]
+  }
+}

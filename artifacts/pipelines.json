@@ -1,0 +1,335 @@
+{
+  "pipelines": [
+    {
+      "id": "tfidf",
+      "display_name": "TF-IDF (Sublinear)",
+      "family": "lexical",
+      "description": "Scikit-learn sublinear TF-IDF cosine baseline over unigrams.",
+      "components": {
+        "retriever": "tfidf",
+        "fusion": "none",
+        "reranker": "none"
+      },
+      "macro_ndcg@10": 0.41552,
+      "latency_p95_ms": 26.0958,
+      "cost_usd_per_10k": 0.0058,
+      "is_pareto": false
+    },
+    {
+      "id": "bm25_default",
+      "display_name": "BM25 (k1=1.5, b=0.75)",
+      "family": "lexical",
+      "description": "From-scratch Okapi BM25 with exact rank-bm25 parity.",
+      "components": {
+        "retriever": "bm25",
+        "fusion": "none",
+        "reranker": "none"
+      },
+      "macro_ndcg@10": 0.43993,
+      "latency_p95_ms": 9.3158,
+      "cost_usd_per_10k": 0.00207,
+      "is_pareto": true
+    },
+    {
+      "id": "bm25_tuned",
+      "display_name": "BM25 (Dev-Tuned k1/b)",
+      "family": "lexical",
+      "description": "Okapi BM25 with per-dataset k1 and b tuned on dev splits.",
+      "components": {
+        "retriever": "bm25_tuned",
+        "fusion": "none",
+        "reranker": "none"
+      },
+      "macro_ndcg@10": 0.44228,
+      "latency_p95_ms": 10.2054,
+      "cost_usd_per_10k": 0.00227,
+      "is_pareto": true
+    },
+    {
+      "id": "bm25_rm3",
+      "display_name": "BM25 + RM3 Expansion",
+      "family": "lexical",
+      "description": "BM25 with pseudo-relevance feedback (RM3 query expansion). Best Cheap winner.",
+      "components": {
+        "retriever": "bm25",
+        "query_transform": "rm3",
+        "fusion": "none",
+        "reranker": "none"
+      },
+      "macro_ndcg@10": 0.44311,
+      "latency_p95_ms": 10.4766,
+      "cost_usd_per_10k": 0.00233,
+      "is_pareto": true
+    },
+    {
+      "id": "dense_minilm",
+      "display_name": "Dense (all-MiniLM-L6-v2)",
+      "family": "dense",
+      "description": "384-d bi-encoder exact inner-product search.",
+      "components": {
+        "retriever": "all-MiniLM-L6-v2",
+        "fusion": "none",
+        "reranker": "none"
+      },
+      "macro_ndcg@10": 0.43738,
+      "latency_p95_ms": 32.2274,
+      "cost_usd_per_10k": 0.04476,
+      "is_pareto": false
+    },
+    {
+      "id": "dense_e5_small",
+      "display_name": "Dense (e5-small-v2)",
+      "family": "dense",
+      "description": "384-d E5 bi-encoder with query:/passage: prefixes.",
+      "components": {
+        "retriever": "e5-small-v2",
+        "fusion": "none",
+        "reranker": "none"
+      },
+      "macro_ndcg@10": 0.48069,
+      "latency_p95_ms": 49.7402,
+      "cost_usd_per_10k": 0.06908,
+      "is_pareto": false
+    },
+    {
+      "id": "dense_gte_small",
+      "display_name": "Dense (gte-small)",
+      "family": "dense",
+      "description": "384-d GTE-small bi-encoder exact search.",
+      "components": {
+        "retriever": "gte-small",
+        "fusion": "none",
+        "reranker": "none"
+      },
+      "macro_ndcg@10": 0.48552,
+      "latency_p95_ms": 40.2818,
+      "cost_usd_per_10k": 0.05595,
+      "is_pareto": true
+    },
+    {
+      "id": "dense_bge_small",
+      "display_name": "Dense (bge-small-en-v1.5)",
+      "family": "dense",
+      "description": "384-d BGE-small bi-encoder with retrieval instruction prefix. Best single retriever.",
+      "components": {
+        "retriever": "bge-small-en-v1.5",
+        "fusion": "none",
+        "reranker": "none"
+      },
+      "macro_ndcg@10": 0.49174,
+      "latency_p95_ms": 48.3286,
+      "cost_usd_per_10k": 0.06712,
+      "is_pareto": true
+    },
+    {
+      "id": "hybrid_rrf_minilm",
+      "display_name": "Hybrid RRF (BM25 + MiniLM)",
+      "family": "hybrid",
+      "description": "Reciprocal Rank Fusion (k=60) combining BM25 and all-MiniLM-L6-v2.",
+      "components": {
+        "retriever": "bm25+minilm",
+        "fusion": "rrf",
+        "reranker": "none"
+      },
+      "macro_ndcg@10": 0.48787,
+      "latency_p95_ms": 41.6542,
+      "cost_usd_per_10k": 0.05785,
+      "is_pareto": true
+    },
+    {
+      "id": "hybrid_rrf_bge",
+      "display_name": "Hybrid RRF (BM25 + BGE)",
+      "family": "hybrid",
+      "description": "Unweighted Reciprocal Rank Fusion (k=60) of BM25 and BGE-small.",
+      "components": {
+        "retriever": "bm25+bge",
+        "fusion": "rrf",
+        "reranker": "none"
+      },
+      "macro_ndcg@10": 0.50718,
+      "latency_p95_ms": 57.7454,
+      "cost_usd_per_10k": 0.0802,
+      "is_pareto": true
+    },
+    {
+      "id": "hybrid_rrf_e5",
+      "display_name": "Hybrid RRF (BM25 + E5)",
+      "family": "hybrid",
+      "description": "Unweighted RRF combining BM25 and e5-small-v2.",
+      "components": {
+        "retriever": "bm25+e5",
+        "fusion": "rrf",
+        "reranker": "none"
+      },
+      "macro_ndcg@10": 0.50848,
+      "latency_p95_ms": 59.1758,
+      "cost_usd_per_10k": 0.08219,
+      "is_pareto": false
+    },
+    {
+      "id": "hybrid_rrf_gte",
+      "display_name": "Hybrid RRF (BM25 + GTE)",
+      "family": "hybrid",
+      "description": "Unweighted RRF combining BM25 and gte-small.",
+      "components": {
+        "retriever": "bm25+gte",
+        "fusion": "rrf",
+        "reranker": "none"
+      },
+      "macro_ndcg@10": 0.50378,
+      "latency_p95_ms": 49.7176,
+      "cost_usd_per_10k": 0.06905,
+      "is_pareto": true
+    },
+    {
+      "id": "hybrid_minmax_bge",
+      "display_name": "Hybrid Min-Max (BM25 + BGE)",
+      "family": "hybrid",
+      "description": "Dev-tuned min-max normalized weighted fusion of BM25 and BGE-small.",
+      "components": {
+        "retriever": "bm25+bge",
+        "fusion": "minmax",
+        "reranker": "none"
+      },
+      "macro_ndcg@10": 0.52705,
+      "latency_p95_ms": 57.775,
+      "cost_usd_per_10k": 0.08024,
+      "is_pareto": true
+    },
+    {
+      "id": "hybrid_zscore_bge",
+      "display_name": "Hybrid Z-Score (BM25 + BGE)",
+      "family": "hybrid",
+      "description": "Dev-tuned z-score normalized fusion of BM25 and BGE-small. Best Overall & Best Quality winner.",
+      "components": {
+        "retriever": "bm25+bge",
+        "fusion": "zscore",
+        "reranker": "none"
+      },
+      "macro_ndcg@10": 0.52932,
+      "latency_p95_ms": 57.863,
+      "cost_usd_per_10k": 0.08036,
+      "is_pareto": true
+    },
+    {
+      "id": "optuna_best_hybrid",
+      "display_name": "Optuna Best Hybrid (α=0.385)",
+      "family": "hybrid",
+      "description": "Single global 40-trial Optuna TPE hybrid configuration across all 5 dev splits.",
+      "components": {
+        "retriever": "bm25+bge",
+        "fusion": "zscore(0.385)",
+        "reranker": "none"
+      },
+      "macro_ndcg@10": 0.52005,
+      "latency_p95_ms": 57.7624,
+      "cost_usd_per_10k": 0.08023,
+      "is_pareto": true
+    },
+    {
+      "id": "bm25_rerank",
+      "display_name": "BM25 + Cross-Encoder (M=20)",
+      "family": "reranked",
+      "description": "BM25 top-20 reranked with cross-encoder/ms-marco-MiniLM-L-6-v2.",
+      "components": {
+        "retriever": "bm25",
+        "fusion": "none",
+        "reranker": "ms-marco-MiniLM-L-6-v2"
+      },
+      "macro_ndcg@10": 0.49451,
+      "latency_p95_ms": 70.6718,
+      "cost_usd_per_10k": 0.09815,
+      "is_pareto": false
+    },
+    {
+      "id": "dense_bge_rerank",
+      "display_name": "Dense BGE + Cross-Encoder (M=20)",
+      "family": "reranked",
+      "description": "BGE-small top-20 reranked with ms-marco-MiniLM-L-6-v2.",
+      "components": {
+        "retriever": "bge-small-en-v1.5",
+        "fusion": "none",
+        "reranker": "ms-marco-MiniLM-L-6-v2"
+      },
+      "macro_ndcg@10": 0.51417,
+      "latency_p95_ms": 141.969,
+      "cost_usd_per_10k": 0.19718,
+      "is_pareto": false
+    },
+    {
+      "id": "hybrid_rrf_bge_rerank",
+      "display_name": "Hybrid RRF (BGE) + Rerank (M=20)",
+      "family": "reranked",
+      "description": "BM25 + BGE RRF top-20 reranked with ms-marco-MiniLM-L-6-v2. Top HotpotQA RAG pipeline.",
+      "components": {
+        "retriever": "bm25+bge",
+        "fusion": "rrf",
+        "reranker": "ms-marco-MiniLM-L-6-v2"
+      },
+      "macro_ndcg@10": 0.52605,
+      "latency_p95_ms": 119.0322,
+      "cost_usd_per_10k": 0.16532,
+      "is_pareto": false
+    },
+    {
+      "id": "hybrid_rrf_gte_rerank",
+      "display_name": "Hybrid RRF (GTE) + Rerank (M=20)",
+      "family": "reranked",
+      "description": "BM25 + GTE RRF top-20 reranked with ms-marco-MiniLM-L-6-v2.",
+      "components": {
+        "retriever": "bm25+gte",
+        "fusion": "rrf",
+        "reranker": "ms-marco-MiniLM-L-6-v2"
+      },
+      "macro_ndcg@10": 0.5265,
+      "latency_p95_ms": 115.2168,
+      "cost_usd_per_10k": 0.16002,
+      "is_pareto": false
+    },
+    {
+      "id": "hybrid_rrf_e5_rerank",
+      "display_name": "Hybrid RRF (E5) + Rerank (M=20)",
+      "family": "reranked",
+      "description": "BM25 + E5 RRF top-20 reranked with ms-marco-MiniLM-L-6-v2.",
+      "components": {
+        "retriever": "bm25+e5",
+        "fusion": "rrf",
+        "reranker": "ms-marco-MiniLM-L-6-v2"
+      },
+      "macro_ndcg@10": 0.52575,
+      "latency_p95_ms": 149.566,
+      "cost_usd_per_10k": 0.20773,
+      "is_pareto": false
+    },
+    {
+      "id": "finetuned_hybrid_ce",
+      "display_name": "Fine-Tuned Listwise CE (FiQA)",
+      "family": "finetuned",
+      "description": "3-seed listwise InfoNCE cross-encoder fine-tuned on FiQA train with dense-mined hard negatives.",
+      "components": {
+        "retriever": "bm25+bge",
+        "fusion": "rrf",
+        "reranker": "finetuned-ce-listwise"
+      },
+      "macro_ndcg@10": null,
+      "latency_p95_ms": null,
+      "cost_usd_per_10k": null,
+      "is_pareto": false
+    },
+    {
+      "id": "router_ridge_balanced",
+      "display_name": "Learned Router (Ridge λ=0.015)",
+      "family": "routed",
+      "description": "Per-query L2 utility router using cheap text + stage-1 score features; saves 37.7% latency vs rerank.",
+      "components": {
+        "retriever": "adaptive",
+        "fusion": "adaptive",
+        "reranker": "adaptive"
+      },
+      "macro_ndcg@10": null,
+      "latency_p95_ms": null,
+      "cost_usd_per_10k": null,
+      "is_pareto": false
+    }
+  ]
+}

@@ -1,1 +1,1 @@
-﻿"""FastAPI backend for RAG Arena."""
+﻿"""RAG Arena FastAPI backend package."""

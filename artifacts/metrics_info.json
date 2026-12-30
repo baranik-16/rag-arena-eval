@@ -1,0 +1,385 @@
+{
+  "eval_parity": [
+    {
+      "case": "synthetic_graded_100q",
+      "n_queries": 100,
+      "max_abs_diff": 2.7755575615628914e-17,
+      "passed_1e-6": true,
+      "metrics": {
+        "ndcg_burges@10 (exponential)": {
+          "ragarena": 0.10428246,
+          "ranx": 0.10428246,
+          "abs_diff": 2.7755575615628914e-17
+        },
+        "ndcg@10 (linear)": {
+          "ragarena": 0.11262496,
+          "ranx": 0.11262496,
+          "abs_diff": 2.7755575615628914e-17
+        },
+        "mrr@10": {
+          "ragarena": 0.17417063,
+          "ranx": 0.17417063,
+          "abs_diff": 0.0
+        },
+        "map@10": {
+          "ragarena": 0.06044484,
+          "ranx": 0.06044484,
+          "abs_diff": 1.3877787807814457e-17
+        },
+        "map@100": {
+          "ragarena": 0.08511585,
+          "ranx": 0.08511585,
+          "abs_diff": 0.0
+        },
+        "recall@1": {
+          "ragarena": 0.01483333,
+          "ranx": 0.01483333,
+          "abs_diff": 0.0
+        },
+        "recall@5": {
+          "ragarena": 0.087,
+          "ranx": 0.087,
+          "abs_diff": 0.0
+        },
+        "recall@10": {
+          "ragarena": 0.19916667,
+          "ranx": 0.19916667,
+          "abs_diff": 0.0
+        },
+        "recall@20": {
+          "ragarena": 0.34216667,
+          "ranx": 0.34216667,
+          "abs_diff": 0.0
+        },
+        "success@5 (hit_rate@5)": {
+          "ragarena": 0.31,
+          "ranx": 0.31,
+          "abs_diff": 0.0
+        },
+        "success@10 (hit_rate@10)": {
+          "ragarena": 0.52,
+          "ranx": 0.52,
+          "abs_diff": 0.0
+        }
+      }
+    },
+    {
+      "case": "synthetic_binary_100q",
+      "n_queries": 100,
+      "max_abs_diff": 5.551115123125783e-17,
+      "passed_1e-6": true,
+      "metrics": {
+        "ndcg_burges@10 (exponential)": {
+          "ragarena": 0.13137868,
+          "ranx": 0.13137868,
+          "abs_diff": 0.0
+        },
+        "ndcg@10 (linear)": {
+          "ragarena": 0.13137868,
+          "ranx": 0.13137868,
+          "abs_diff": 0.0
+        },
+        "mrr@10": {
+          "ragarena": 0.19513889,
+          "ranx": 0.19513889,
+          "abs_diff": 0.0
+        },
+        "map@10": {
+          "ragarena": 0.06109034,
+          "ranx": 0.06109034,
+          "abs_diff": 6.938893903907228e-18
+        },
+        "map@100": {
+          "ragarena": 0.08205519,
+          "ranx": 0.08205519,
+          "abs_diff": 2.7755575615628914e-17
+        },
+        "recall@1": {
+          "ragarena": 0.022,
+          "ranx": 0.022,
+          "abs_diff": 3.469446951953614e-18
+        },
+        "recall@5": {
+          "ragarena": 0.0835,
+          "ranx": 0.0835,
+          "abs_diff": 0.0
+        },
+        "recall@10": {
+          "ragarena": 0.19916667,
+          "ranx": 0.19916667,
+          "abs_diff": 5.551115123125783e-17
+        },
+        "recall@20": {
+          "ragarena": 0.3465,
+          "ranx": 0.3465,
+          "abs_diff": 0.0
+        },
+        "success@5 (hit_rate@5)": {
+          "ragarena": 0.28,
+          "ranx": 0.28,
+          "abs_diff": 0.0
+        },
+        "success@10 (hit_rate@10)": {
+          "ragarena": 0.57,
+          "ranx": 0.57,
+          "abs_diff": 0.0
+        }
+      }
+    },
+    {
+      "case": "real_scifact_test_300q",
+      "n_queries": 300,
+      "max_abs_diff": 1.3877787807814457e-17,
+      "passed_1e-6": true,
+      "metrics": {
+        "ndcg_burges@10 (exponential)": {
+          "ragarena": 0.08626313,
+          "ranx": 0.08626313,
+          "abs_diff": 1.3877787807814457e-17
+        },
+        "ndcg@10 (linear)": {
+          "ragarena": 0.08626313,
+          "ranx": 0.08626313,
+          "abs_diff": 1.3877787807814457e-17
+        },
+        "mrr@10": {
+          "ragarena": 0.06559127,
+          "ranx": 0.06559127,
+          "abs_diff": 1.3877787807814457e-17
+        },
+        "map@10": {
+          "ragarena": 0.05828175,
+          "ranx": 0.05828175,
+          "abs_diff": 0.0
+        },
+        "map@100": {
+          "ragarena": 0.08479375,
+          "ranx": 0.08479375,
+          "abs_diff": 0.0
+        },
+        "recall@1": {
+          "ragarena": 0.02444444,
+          "ranx": 0.02444444,
+          "abs_diff": 0.0
+        },
+        "recall@5": {
+          "ragarena": 0.09427778,
+          "ranx": 0.09427778,
+          "abs_diff": 1.3877787807814457e-17
+        },
+        "recall@10": {
+          "ragarena": 0.17077778,
+          "ranx": 0.17077778,
+          "abs_diff": 0.0
+        },
+        "recall@20": {
+          "ragarena": 0.37227778,
+          "ranx": 0.37227778,
+          "abs_diff": 0.0
+        },
+        "success@5 (hit_rate@5)": {
+          "ragarena": 0.10666667,
+          "ranx": 0.10666667,
+          "abs_diff": 0.0
+        },
+        "success@10 (hit_rate@10)": {
+          "ragarena": 0.19333333,
+          "ranx": 0.19333333,
+          "abs_diff": 0.0
+        }
+      }
+    },
+    {
+      "case": "real_nfcorpus_test_323q_graded",
+      "n_queries": 323,
+      "max_abs_diff": 0.0,
+      "passed_1e-6": true,
+      "metrics": {
+        "ndcg_burges@10 (exponential)": {
+          "ragarena": 0.31127135,
+          "ranx": 0.31127135,
+          "abs_diff": 0.0
+        },
+        "ndcg@10 (linear)": {
+          "ragarena": 0.32770869,
+          "ranx": 0.32770869,
+          "abs_diff": 0.0
+        },
+        "mrr@10": {
+          "ragarena": 0.47563025,
+          "ranx": 0.47563025,
+          "abs_diff": 0.0
+        },
+        "map@10": {
+          "ragarena": 0.06856717,
+          "ranx": 0.06856717,
+          "abs_diff": 0.0
+        },
+        "map@100": {
+          "ragarena": 0.24407707,
+          "ranx": 0.24407707,
+          "abs_diff": 0.0
+        },
+        "recall@1": {
+          "ragarena": 0.01170497,
+          "ranx": 0.01170497,
+          "abs_diff": 0.0
+        },
+        "recall@5": {
+          "ragarena": 0.06430311,
+          "ranx": 0.06430311,
+          "abs_diff": 0.0
+        },
+        "recall@10": {
+          "ragarena": 0.13628284,
+          "ranx": 0.13628284,
+          "abs_diff": 0.0
+        },
+        "recall@20": {
+          "ragarena": 0.28851289,
+          "ranx": 0.28851289,
+          "abs_diff": 0.0
+        },
+        "success@5 (hit_rate@5)": {
+          "ragarena": 0.64086687,
+          "ranx": 0.64086687,
+          "abs_diff": 0.0
+        },
+        "success@10 (hit_rate@10)": {
+          "ragarena": 0.74613003,
+          "ranx": 0.74613003,
+          "abs_diff": 0.0
+        }
+      }
+    }
+  ],
+  "selection_rules": {
+    "best_overall": "Highest macro-averaged nDCG@10 across 5 test sets with p95 latency <= 150 ms.",
+    "best_quality": "Highest macro-averaged nDCG@10 unconstrained by latency.",
+    "best_cheap": "Highest macro-averaged nDCG@10 with p95 latency <= 20 ms and zero GPU query encoding.",
+    "best_e2e_rag": "Highest harmonic mean of Token-F1 and Validated NLI Faithfulness on HotpotQA & Qasper."
+  },
+  "metrics": [
+    {
+      "id": "ndcg@10",
+      "name": "nDCG@10 (Burges)",
+      "category": "Retrieval",
+      "formula": "DCG@10 / IDCG@10, gain = 2^rel - 1, discount = log2(rank + 1)",
+      "plain": "Rewards putting the most relevant documents at the very top of the top-10 list; supports graded relevance (NFCorpus)."
+    },
+    {
+      "id": "recall@10",
+      "name": "Recall@10",
+      "category": "Retrieval",
+      "formula": "|Retrieved@10 ∩ Gold| / |Gold|",
+      "plain": "Fraction of all gold evidence documents found in the top-10 candidates."
+    },
+    {
+      "id": "mrr@10",
+      "name": "MRR@10",
+      "category": "Retrieval",
+      "formula": "mean(1 / rank_of_first_relevant) if rank <= 10 else 0",
+      "plain": "Measures how high the single first relevant document appears."
+    },
+    {
+      "id": "full_support_recall@10",
+      "name": "Full-Support Recall@10",
+      "category": "Multi-Hop",
+      "formula": "1[Gold ⊆ Retrieved@10]",
+      "plain": "Strict multi-hop metric: 1 only if ALL required supporting paragraphs are retrieved in top-10."
+    },
+    {
+      "id": "evidence_split_rate",
+      "name": "Evidence-Split Rate",
+      "category": "Chunking",
+      "formula": "fraction of gold evidence spans with <90% char coverage in any single chunk",
+      "plain": "How often a chunk boundary slices right through a gold answer sentence."
+    },
+    {
+      "id": "token_f1",
+      "name": "Answer Token-F1",
+      "category": "Generation",
+      "formula": "2 * P * R / (P + R) over normalized SQuAD tokens",
+      "plain": "Token overlap between predicted and gold answer after lowercasing and stripping articles/punctuation."
+    },
+    {
+      "id": "faithfulness",
+      "name": "Validated SummaC-ZS Faithfulness",
+      "category": "Faithfulness",
+      "formula": "mean_claim max_sentence P_NLI(entailment | sentence, claim)",
+      "plain": "Fraction of answer claims entailed by the retrieved passages, scored by a perturbation-validated DeBERTa-v3 NLI judge (AUC=1.000)."
+    }
+  ],
+  "citations": [
+    {
+      "key": "thakur2021beir",
+      "authors": "Thakur et al.",
+      "year": 2021,
+      "title": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+      "venue": "NeurIPS Datasets & Benchmarks"
+    },
+    {
+      "key": "wadden2020scifact",
+      "authors": "Wadden et al.",
+      "year": 2020,
+      "title": "Fact or Fiction: Verifying Scientific Claims",
+      "venue": "EMNLP 2020"
+    },
+    {
+      "key": "maia2018fiqa",
+      "authors": "Maia et al.",
+      "year": 2018,
+      "title": "WWW'18 Open Challenge: Financial Opinion Mining and Question Answering",
+      "venue": "WWW 2018 Companion"
+    },
+    {
+      "key": "boteva2016nfcorpus",
+      "authors": "Boteva et al.",
+      "year": 2016,
+      "title": "A Full-Text Learning to Rank Dataset for Medical Information Retrieval",
+      "venue": "ECIR 2016"
+    },
+    {
+      "key": "yang2018hotpotqa",
+      "authors": "Yang et al.",
+      "year": 2018,
+      "title": "HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering",
+      "venue": "EMNLP 2018"
+    },
+    {
+      "key": "dasigi2021qasper",
+      "authors": "Dasigi et al.",
+      "year": 2021,
+      "title": "A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers",
+      "venue": "NAACL 2021"
+    },
+    {
+      "key": "cormack2009rrf",
+      "authors": "Cormack, Clarke & Buettcher",
+      "year": 2009,
+      "title": "Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods",
+      "venue": "SIGIR 2009"
+    },
+    {
+      "key": "laban2022summac",
+      "authors": "Laban et al.",
+      "year": 2022,
+      "title": "SummaC: Re-Visiting NLI-based Models for Inconsistency Detection in Summarization",
+      "venue": "TACL 2022"
+    },
+    {
+      "key": "robertson2009bm25",
+      "authors": "Robertson & Zaragoza",
+      "year": 2009,
+      "title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+      "venue": "Foundations and Trends in IR"
+    },
+    {
+      "key": "xiao2023bge",
+      "authors": "Xiao et al.",
+      "year": 2023,
+      "title": "C-Pack: Packaged Resources To Advance General Chinese Embedding (BGE)",
+      "venue": "arXiv:2309.07597"
+    }
+  ]
+}

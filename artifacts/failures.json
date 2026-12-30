@@ -1,0 +1,2076 @@
+{
+  "categories": [
+    "retrieval_miss",
+    "ranking_miss",
+    "chunk_boundary_split",
+    "multihop_partial",
+    "distractor_error",
+    "unfaithful_generation",
+    "success"
+  ],
+  "category_labels": {
+    "retrieval_miss": "Retrieval Miss (not in top-100)",
+    "ranking_miss": "Ranking Miss (rank 11–100)",
+    "chunk_boundary_split": "Chunk-Boundary Split",
+    "multihop_partial": "Multi-Hop Partial Support",
+    "distractor_error": "Distractor-Induced Error",
+    "unfaithful_generation": "Unfaithful Generation",
+    "success": "Success"
+  },
+  "headline_pipelines": [
+    "bm25_default",
+    "dense_bge_small",
+    "hybrid_zscore_bge",
+    "hybrid_rrf_bge_rerank",
+    "optuna_best_hybrid"
+  ],
+  "counts": [
+    {
+      "dataset": "scifact",
+      "pipeline": "bm25_default",
+      "total_queries": 300,
+      "retrieval_miss": 32,
+      "ranking_miss": 28,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 240,
+      "flag_retrieval_miss": 32,
+      "flag_ranking_miss": 28,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "scifact",
+      "pipeline": "dense_bge_small",
+      "total_queries": 300,
+      "retrieval_miss": 17,
+      "ranking_miss": 29,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 254,
+      "flag_retrieval_miss": 17,
+      "flag_ranking_miss": 29,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "scifact",
+      "pipeline": "hybrid_zscore_bge",
+      "total_queries": 300,
+      "retrieval_miss": 10,
+      "ranking_miss": 27,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 263,
+      "flag_retrieval_miss": 10,
+      "flag_ranking_miss": 27,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "scifact",
+      "pipeline": "hybrid_rrf_bge_rerank",
+      "total_queries": 300,
+      "retrieval_miss": 11,
+      "ranking_miss": 34,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 255,
+      "flag_retrieval_miss": 11,
+      "flag_ranking_miss": 34,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "scifact",
+      "pipeline": "optuna_best_hybrid",
+      "total_queries": 300,
+      "retrieval_miss": 10,
+      "ranking_miss": 28,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 262,
+      "flag_retrieval_miss": 10,
+      "flag_ranking_miss": 28,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "scifact",
+      "pipeline": "finetuned_hybrid_ce",
+      "total_queries": 300,
+      "retrieval_miss": 10,
+      "ranking_miss": 37,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 253,
+      "flag_retrieval_miss": 10,
+      "flag_ranking_miss": 37,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "fiqa",
+      "pipeline": "bm25_default",
+      "total_queries": 648,
+      "retrieval_miss": 190,
+      "ranking_miss": 143,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 315,
+      "flag_retrieval_miss": 190,
+      "flag_ranking_miss": 143,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "fiqa",
+      "pipeline": "dense_bge_small",
+      "total_queries": 648,
+      "retrieval_miss": 93,
+      "ranking_miss": 119,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 436,
+      "flag_retrieval_miss": 93,
+      "flag_ranking_miss": 119,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "fiqa",
+      "pipeline": "hybrid_zscore_bge",
+      "total_queries": 648,
+      "retrieval_miss": 91,
+      "ranking_miss": 115,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 442,
+      "flag_retrieval_miss": 91,
+      "flag_ranking_miss": 115,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "fiqa",
+      "pipeline": "hybrid_rrf_bge_rerank",
+      "total_queries": 648,
+      "retrieval_miss": 99,
+      "ranking_miss": 120,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 429,
+      "flag_retrieval_miss": 99,
+      "flag_ranking_miss": 120,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "fiqa",
+      "pipeline": "optuna_best_hybrid",
+      "total_queries": 648,
+      "retrieval_miss": 92,
+      "ranking_miss": 112,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 444,
+      "flag_retrieval_miss": 92,
+      "flag_ranking_miss": 112,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "fiqa",
+      "pipeline": "finetuned_hybrid_ce",
+      "total_queries": 648,
+      "retrieval_miss": 91,
+      "ranking_miss": 109,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 448,
+      "flag_retrieval_miss": 91,
+      "flag_ranking_miss": 109,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "pipeline": "bm25_default",
+      "total_queries": 323,
+      "retrieval_miss": 75,
+      "ranking_miss": 26,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 222,
+      "flag_retrieval_miss": 75,
+      "flag_ranking_miss": 26,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "pipeline": "dense_bge_small",
+      "total_queries": 323,
+      "retrieval_miss": 50,
+      "ranking_miss": 49,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 224,
+      "flag_retrieval_miss": 50,
+      "flag_ranking_miss": 49,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "pipeline": "hybrid_zscore_bge",
+      "total_queries": 323,
+      "retrieval_miss": 48,
+      "ranking_miss": 40,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 235,
+      "flag_retrieval_miss": 48,
+      "flag_ranking_miss": 40,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "pipeline": "hybrid_rrf_bge_rerank",
+      "total_queries": 323,
+      "retrieval_miss": 51,
+      "ranking_miss": 37,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 235,
+      "flag_retrieval_miss": 51,
+      "flag_ranking_miss": 37,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "pipeline": "optuna_best_hybrid",
+      "total_queries": 323,
+      "retrieval_miss": 47,
+      "ranking_miss": 41,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 235,
+      "flag_retrieval_miss": 47,
+      "flag_ranking_miss": 41,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "nfcorpus",
+      "pipeline": "finetuned_hybrid_ce",
+      "total_queries": 323,
+      "retrieval_miss": 48,
+      "ranking_miss": 46,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 0,
+      "distractor_error": 0,
+      "unfaithful_generation": 0,
+      "success": 229,
+      "flag_retrieval_miss": 48,
+      "flag_ranking_miss": 46,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 0,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "hotpotqa",
+      "pipeline": "bm25_default",
+      "total_queries": 1000,
+      "retrieval_miss": 1,
+      "ranking_miss": 17,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 382,
+      "distractor_error": 15,
+      "unfaithful_generation": 5,
+      "success": 580,
+      "flag_retrieval_miss": 1,
+      "flag_ranking_miss": 17,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 382,
+      "flag_distractor_error": 42,
+      "flag_unfaithful_generation": 9
+    },
+    {
+      "dataset": "hotpotqa",
+      "pipeline": "dense_bge_small",
+      "total_queries": 1000,
+      "retrieval_miss": 3,
+      "ranking_miss": 9,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 250,
+      "distractor_error": 23,
+      "unfaithful_generation": 7,
+      "success": 708,
+      "flag_retrieval_miss": 3,
+      "flag_ranking_miss": 9,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 250,
+      "flag_distractor_error": 44,
+      "flag_unfaithful_generation": 9
+    },
+    {
+      "dataset": "hotpotqa",
+      "pipeline": "hybrid_zscore_bge",
+      "total_queries": 1000,
+      "retrieval_miss": 0,
+      "ranking_miss": 3,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 223,
+      "distractor_error": 25,
+      "unfaithful_generation": 7,
+      "success": 742,
+      "flag_retrieval_miss": 0,
+      "flag_ranking_miss": 3,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 223,
+      "flag_distractor_error": 48,
+      "flag_unfaithful_generation": 8
+    },
+    {
+      "dataset": "hotpotqa",
+      "pipeline": "hybrid_rrf_bge_rerank",
+      "total_queries": 1000,
+      "retrieval_miss": 0,
+      "ranking_miss": 1,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 224,
+      "distractor_error": 27,
+      "unfaithful_generation": 7,
+      "success": 741,
+      "flag_retrieval_miss": 0,
+      "flag_ranking_miss": 1,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 224,
+      "flag_distractor_error": 49,
+      "flag_unfaithful_generation": 8
+    },
+    {
+      "dataset": "hotpotqa",
+      "pipeline": "optuna_best_hybrid",
+      "total_queries": 1000,
+      "retrieval_miss": 0,
+      "ranking_miss": 4,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 223,
+      "distractor_error": 25,
+      "unfaithful_generation": 7,
+      "success": 741,
+      "flag_retrieval_miss": 0,
+      "flag_ranking_miss": 4,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 223,
+      "flag_distractor_error": 47,
+      "flag_unfaithful_generation": 8
+    },
+    {
+      "dataset": "hotpotqa",
+      "pipeline": "finetuned_hybrid_ce",
+      "total_queries": 1000,
+      "retrieval_miss": 0,
+      "ranking_miss": 3,
+      "chunk_boundary_split": 0,
+      "multihop_partial": 202,
+      "distractor_error": 28,
+      "unfaithful_generation": 10,
+      "success": 757,
+      "flag_retrieval_miss": 0,
+      "flag_ranking_miss": 3,
+      "flag_chunk_boundary_split": 0,
+      "flag_multihop_partial": 202,
+      "flag_distractor_error": 45,
+      "flag_unfaithful_generation": 12
+    },
+    {
+      "dataset": "qasper",
+      "pipeline": "bm25_default",
+      "total_queries": 1372,
+      "retrieval_miss": 579,
+      "ranking_miss": 277,
+      "chunk_boundary_split": 158,
+      "multihop_partial": 0,
+      "distractor_error": 30,
+      "unfaithful_generation": 0,
+      "success": 328,
+      "flag_retrieval_miss": 579,
+      "flag_ranking_miss": 277,
+      "flag_chunk_boundary_split": 168,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 30,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "qasper",
+      "pipeline": "dense_bge_small",
+      "total_queries": 1372,
+      "retrieval_miss": 799,
+      "ranking_miss": 239,
+      "chunk_boundary_split": 119,
+      "multihop_partial": 0,
+      "distractor_error": 20,
+      "unfaithful_generation": 1,
+      "success": 194,
+      "flag_retrieval_miss": 799,
+      "flag_ranking_miss": 239,
+      "flag_chunk_boundary_split": 125,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 20,
+      "flag_unfaithful_generation": 1
+    },
+    {
+      "dataset": "qasper",
+      "pipeline": "hybrid_zscore_bge",
+      "total_queries": 1372,
+      "retrieval_miss": 574,
+      "ranking_miss": 253,
+      "chunk_boundary_split": 170,
+      "multihop_partial": 0,
+      "distractor_error": 31,
+      "unfaithful_generation": 0,
+      "success": 344,
+      "flag_retrieval_miss": 574,
+      "flag_ranking_miss": 253,
+      "flag_chunk_boundary_split": 180,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 31,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "qasper",
+      "pipeline": "hybrid_rrf_bge_rerank",
+      "total_queries": 1372,
+      "retrieval_miss": 580,
+      "ranking_miss": 188,
+      "chunk_boundary_split": 185,
+      "multihop_partial": 0,
+      "distractor_error": 37,
+      "unfaithful_generation": 0,
+      "success": 382,
+      "flag_retrieval_miss": 580,
+      "flag_ranking_miss": 188,
+      "flag_chunk_boundary_split": 194,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 37,
+      "flag_unfaithful_generation": 0
+    },
+    {
+      "dataset": "qasper",
+      "pipeline": "optuna_best_hybrid",
+      "total_queries": 1372,
+      "retrieval_miss": 596,
+      "ranking_miss": 306,
+      "chunk_boundary_split": 154,
+      "multihop_partial": 0,
+      "distractor_error": 26,
+      "unfaithful_generation": 1,
+      "success": 289,
+      "flag_retrieval_miss": 596,
+      "flag_ranking_miss": 306,
+      "flag_chunk_boundary_split": 163,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 26,
+      "flag_unfaithful_generation": 1
+    },
+    {
+      "dataset": "qasper",
+      "pipeline": "chunked_recursive_256_hybrid",
+      "total_queries": 1372,
+      "retrieval_miss": 574,
+      "ranking_miss": 269,
+      "chunk_boundary_split": 170,
+      "multihop_partial": 0,
+      "distractor_error": 28,
+      "unfaithful_generation": 0,
+      "success": 331,
+      "flag_retrieval_miss": 574,
+      "flag_ranking_miss": 269,
+      "flag_chunk_boundary_split": 180,
+      "flag_multihop_partial": 0,
+      "flag_distractor_error": 28,
+      "flag_unfaithful_generation": 0
+    }
+  ],
+  "qa_sample_breakdown": {
+    "rows": [
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "bm25_default",
+        "n_sample": 250,
+        "distractor_error": 15,
+        "unfaithful_generation": 5,
+        "retrieval_or_rank_fail": 96
+      },
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "dense_bge_small",
+        "n_sample": 250,
+        "distractor_error": 23,
+        "unfaithful_generation": 7,
+        "retrieval_or_rank_fail": 69
+      },
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "hybrid_zscore_bge",
+        "n_sample": 250,
+        "distractor_error": 25,
+        "unfaithful_generation": 7,
+        "retrieval_or_rank_fail": 61
+      },
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "hybrid_rrf_bge_rerank",
+        "n_sample": 250,
+        "distractor_error": 27,
+        "unfaithful_generation": 7,
+        "retrieval_or_rank_fail": 62
+      },
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "optuna_best_hybrid",
+        "n_sample": 250,
+        "distractor_error": 25,
+        "unfaithful_generation": 7,
+        "retrieval_or_rank_fail": 60
+      },
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "finetuned_hybrid_ce",
+        "n_sample": 250,
+        "distractor_error": 28,
+        "unfaithful_generation": 10,
+        "retrieval_or_rank_fail": 58
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "bm25_default",
+        "n_sample": 150,
+        "distractor_error": 30,
+        "unfaithful_generation": 0,
+        "retrieval_or_rank_fail": 92
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "dense_bge_small",
+        "n_sample": 150,
+        "distractor_error": 20,
+        "unfaithful_generation": 1,
+        "retrieval_or_rank_fail": 110
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "hybrid_zscore_bge",
+        "n_sample": 150,
+        "distractor_error": 31,
+        "unfaithful_generation": 0,
+        "retrieval_or_rank_fail": 91
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "hybrid_rrf_bge_rerank",
+        "n_sample": 150,
+        "distractor_error": 37,
+        "unfaithful_generation": 0,
+        "retrieval_or_rank_fail": 89
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "optuna_best_hybrid",
+        "n_sample": 150,
+        "distractor_error": 26,
+        "unfaithful_generation": 1,
+        "retrieval_or_rank_fail": 100
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "chunked_recursive_256_hybrid",
+        "n_sample": 150,
+        "distractor_error": 28,
+        "unfaithful_generation": 0,
+        "retrieval_or_rank_fail": 91
+      }
+    ]
+  },
+  "qasper_chunk_split_queries": {
+    "split_count": 395,
+    "total_test_queries": 1372,
+    "split_rate": 0.2879
+  },
+  "predictors": {
+    "hybrid_zscore_bge": {
+      "n_samples": 3643,
+      "failure_rate": 0.44386,
+      "cv_roc_auc": 0.83871,
+      "cv_roc_auc_std": 0.0113,
+      "predictors": [
+        {
+          "feature": "n_gold_docs",
+          "std_log_odds": -1.1308,
+          "odds_ratio": 0.3228,
+          "correlation": -0.1139,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "bm25_top1",
+          "std_log_odds": -1.1268,
+          "odds_ratio": 0.3241,
+          "correlation": -0.413,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "bm25_gap_1_10",
+          "std_log_odds": 1.0837,
+          "odds_ratio": 2.9557,
+          "correlation": -0.3414,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "dense_std",
+          "std_log_odds": -0.8327,
+          "odds_ratio": 0.4349,
+          "correlation": -0.3882,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "bm25_ratio_1_5",
+          "std_log_odds": -0.4972,
+          "odds_ratio": 0.6082,
+          "correlation": -0.211,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "bm25_std",
+          "std_log_odds": -0.4515,
+          "odds_ratio": 0.6366,
+          "correlation": -0.3531,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "bm25_gap_1_2",
+          "std_log_odds": 0.3808,
+          "odds_ratio": 1.4635,
+          "correlation": -0.2106,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "dense_gap_1_2",
+          "std_log_odds": 0.3767,
+          "odds_ratio": 1.4574,
+          "correlation": -0.2076,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "bm25_dense_jaccard_10",
+          "std_log_odds": -0.273,
+          "odds_ratio": 0.7611,
+          "correlation": -0.3802,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "n_chars",
+          "std_log_odds": -0.261,
+          "odds_ratio": 0.7703,
+          "correlation": -0.2781,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "upper_ratio",
+          "std_log_odds": -0.2472,
+          "odds_ratio": 0.781,
+          "correlation": -0.1689,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "unique_token_ratio",
+          "std_log_odds": -0.2437,
+          "odds_ratio": 0.7837,
+          "correlation": 0.0878,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "cap_entity_count",
+          "std_log_odds": 0.2374,
+          "odds_ratio": 1.268,
+          "correlation": -0.3053,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "avg_gold_doc_tokens",
+          "std_log_odds": 0.2192,
+          "odds_ratio": 1.245,
+          "correlation": 0.4049,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "n_tokens",
+          "std_log_odds": -0.2026,
+          "odds_ratio": 0.8166,
+          "correlation": -0.2565,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "is_wh_question",
+          "std_log_odds": 0.1961,
+          "odds_ratio": 1.2167,
+          "correlation": 0.1568,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "avg_word_len",
+          "std_log_odds": -0.1932,
+          "odds_ratio": 0.8244,
+          "correlation": -0.0891,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "dense_top1",
+          "std_log_odds": -0.1842,
+          "odds_ratio": 0.8318,
+          "correlation": -0.3648,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "has_qmark",
+          "std_log_odds": 0.143,
+          "odds_ratio": 1.1537,
+          "correlation": 0.1984,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "has_digits",
+          "std_log_odds": 0.1108,
+          "odds_ratio": 1.1172,
+          "correlation": -0.133,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "starts_with_wh",
+          "std_log_odds": -0.1065,
+          "odds_ratio": 0.8989,
+          "correlation": 0.2279,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "dense_gap_1_10",
+          "std_log_odds": 0.0657,
+          "odds_ratio": 1.0679,
+          "correlation": -0.3763,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "bm25_dense_top1_agree",
+          "std_log_odds": -0.0435,
+          "odds_ratio": 0.9574,
+          "correlation": -0.2478,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "has_comparison_cue",
+          "std_log_odds": -0.0421,
+          "odds_ratio": 0.9588,
+          "correlation": -0.0707,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "has_hyphen_or_acronym",
+          "std_log_odds": -0.001,
+          "odds_ratio": 0.999,
+          "correlation": -0.1105,
+          "direction": "reduces_failure"
+        }
+      ]
+    },
+    "hybrid_rrf_bge_rerank": {
+      "n_samples": 3643,
+      "failure_rate": 0.43947,
+      "cv_roc_auc": 0.81229,
+      "cv_roc_auc_std": 0.00685,
+      "predictors": [
+        {
+          "feature": "bm25_gap_1_10",
+          "std_log_odds": 1.3351,
+          "odds_ratio": 3.8005,
+          "correlation": -0.3179,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "dense_std",
+          "std_log_odds": -0.9479,
+          "odds_ratio": 0.3876,
+          "correlation": -0.3601,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "bm25_top1",
+          "std_log_odds": -0.8861,
+          "odds_ratio": 0.4123,
+          "correlation": -0.3826,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "bm25_std",
+          "std_log_odds": -0.835,
+          "odds_ratio": 0.4339,
+          "correlation": -0.3301,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "n_gold_docs",
+          "std_log_odds": -0.719,
+          "odds_ratio": 0.4873,
+          "correlation": -0.1053,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "bm25_ratio_1_5",
+          "std_log_odds": -0.3788,
+          "odds_ratio": 0.6847,
+          "correlation": -0.1916,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "dense_gap_1_10",
+          "std_log_odds": 0.3347,
+          "odds_ratio": 1.3975,
+          "correlation": -0.3474,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "n_chars",
+          "std_log_odds": -0.328,
+          "odds_ratio": 0.7204,
+          "correlation": -0.2588,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "dense_gap_1_2",
+          "std_log_odds": 0.2717,
+          "odds_ratio": 1.3123,
+          "correlation": -0.1873,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "avg_gold_doc_tokens",
+          "std_log_odds": 0.2623,
+          "odds_ratio": 1.3,
+          "correlation": 0.38,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "bm25_gap_1_2",
+          "std_log_odds": 0.2503,
+          "odds_ratio": 1.2844,
+          "correlation": -0.1955,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "bm25_dense_jaccard_10",
+          "std_log_odds": -0.247,
+          "odds_ratio": 0.7811,
+          "correlation": -0.3519,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "avg_word_len",
+          "std_log_odds": -0.1919,
+          "odds_ratio": 0.8254,
+          "correlation": -0.0957,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "is_wh_question",
+          "std_log_odds": 0.1783,
+          "odds_ratio": 1.1952,
+          "correlation": 0.1413,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "unique_token_ratio",
+          "std_log_odds": -0.1523,
+          "odds_ratio": 0.8588,
+          "correlation": 0.0926,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "upper_ratio",
+          "std_log_odds": -0.1518,
+          "odds_ratio": 0.8592,
+          "correlation": -0.1504,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "cap_entity_count",
+          "std_log_odds": 0.1259,
+          "odds_ratio": 1.1342,
+          "correlation": -0.2883,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "dense_top1",
+          "std_log_odds": -0.1254,
+          "odds_ratio": 0.8821,
+          "correlation": -0.3253,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "starts_with_wh",
+          "std_log_odds": -0.1181,
+          "odds_ratio": 0.8886,
+          "correlation": 0.2031,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "has_qmark",
+          "std_log_odds": 0.1109,
+          "odds_ratio": 1.1173,
+          "correlation": 0.1819,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "has_digits",
+          "std_log_odds": 0.0953,
+          "odds_ratio": 1.1,
+          "correlation": -0.1199,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "has_comparison_cue",
+          "std_log_odds": -0.0691,
+          "odds_ratio": 0.9332,
+          "correlation": -0.0753,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "bm25_dense_top1_agree",
+          "std_log_odds": -0.0194,
+          "odds_ratio": 0.9808,
+          "correlation": -0.2218,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "n_tokens",
+          "std_log_odds": -0.0115,
+          "odds_ratio": 0.9886,
+          "correlation": -0.2351,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "has_hyphen_or_acronym",
+          "std_log_odds": -0.0015,
+          "odds_ratio": 0.9985,
+          "correlation": -0.0952,
+          "direction": "reduces_failure"
+        }
+      ]
+    },
+    "bm25_default": {
+      "n_samples": 3643,
+      "failure_rate": 0.53747,
+      "cv_roc_auc": 0.80939,
+      "cv_roc_auc_std": 0.01135,
+      "predictors": [
+        {
+          "feature": "dense_std",
+          "std_log_odds": -1.0261,
+          "odds_ratio": 0.3584,
+          "correlation": -0.3344,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "n_gold_docs",
+          "std_log_odds": -0.9991,
+          "odds_ratio": 0.3682,
+          "correlation": -0.1285,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "bm25_gap_1_10",
+          "std_log_odds": 0.7856,
+          "odds_ratio": 2.1937,
+          "correlation": -0.3187,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "bm25_std",
+          "std_log_odds": -0.6559,
+          "odds_ratio": 0.519,
+          "correlation": -0.331,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "dense_gap_1_10",
+          "std_log_odds": 0.6196,
+          "odds_ratio": 1.8583,
+          "correlation": -0.319,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "bm25_dense_jaccard_10",
+          "std_log_odds": -0.5442,
+          "odds_ratio": 0.5803,
+          "correlation": -0.3934,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "bm25_ratio_1_5",
+          "std_log_odds": -0.4631,
+          "odds_ratio": 0.6293,
+          "correlation": -0.2283,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "bm25_top1",
+          "std_log_odds": -0.3313,
+          "odds_ratio": 0.718,
+          "correlation": -0.3413,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "cap_entity_count",
+          "std_log_odds": 0.3046,
+          "odds_ratio": 1.356,
+          "correlation": -0.229,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "n_tokens",
+          "std_log_odds": -0.2677,
+          "odds_ratio": 0.7651,
+          "correlation": -0.181,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "upper_ratio",
+          "std_log_odds": -0.2566,
+          "odds_ratio": 0.7736,
+          "correlation": -0.1503,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "bm25_gap_1_2",
+          "std_log_odds": 0.2028,
+          "odds_ratio": 1.2248,
+          "correlation": -0.2029,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "avg_word_len",
+          "std_log_odds": -0.2027,
+          "odds_ratio": 0.8165,
+          "correlation": -0.1219,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "is_wh_question",
+          "std_log_odds": 0.2021,
+          "odds_ratio": 1.2239,
+          "correlation": 0.1635,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "dense_gap_1_2",
+          "std_log_odds": 0.1941,
+          "odds_ratio": 1.2142,
+          "correlation": -0.1554,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "n_chars",
+          "std_log_odds": -0.167,
+          "odds_ratio": 0.8462,
+          "correlation": -0.2118,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "bm25_dense_top1_agree",
+          "std_log_odds": -0.1521,
+          "odds_ratio": 0.8589,
+          "correlation": -0.2483,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "has_qmark",
+          "std_log_odds": 0.1476,
+          "odds_ratio": 1.159,
+          "correlation": 0.2129,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "unique_token_ratio",
+          "std_log_odds": -0.1453,
+          "odds_ratio": 0.8648,
+          "correlation": 0.0585,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "avg_gold_doc_tokens",
+          "std_log_odds": 0.1172,
+          "odds_ratio": 1.1243,
+          "correlation": 0.2973,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "starts_with_wh",
+          "std_log_odds": -0.1077,
+          "odds_ratio": 0.8979,
+          "correlation": 0.2007,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "dense_top1",
+          "std_log_odds": -0.0745,
+          "odds_ratio": 0.9282,
+          "correlation": -0.2867,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "has_comparison_cue",
+          "std_log_odds": -0.0631,
+          "odds_ratio": 0.9389,
+          "correlation": -0.0637,
+          "direction": "reduces_failure"
+        },
+        {
+          "feature": "has_digits",
+          "std_log_odds": 0.0468,
+          "odds_ratio": 1.0479,
+          "correlation": -0.1163,
+          "direction": "increases_failure"
+        },
+        {
+          "feature": "has_hyphen_or_acronym",
+          "std_log_odds": -0.0206,
+          "odds_ratio": 0.9796,
+          "correlation": -0.1011,
+          "direction": "reduces_failure"
+        }
+      ]
+    }
+  },
+  "examples": {
+    "retrieval_miss": [
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "bm25_default",
+        "query_id": "5a8cefc155429941ae14df55",
+        "category": "retrieval_miss",
+        "stage_failed": "retrieval",
+        "best_gold_rank": null,
+        "gold_hits_at_10": 0,
+        "n_gold": 2,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "hp_97b99d26372b",
+          "hp_fdfe26b383a6"
+        ],
+        "top5_doc_ids": [
+          "hp_3a394a4f9351",
+          "hp_f6d7bc115917",
+          "hp_36d9b9b4b019",
+          "hp_58c8e23a6f0e",
+          "hp_5cb4e9a6d582"
+        ],
+        "query_text": "What is the english translation of the name of style of novel of which The Company is an example?",
+        "top_doc_snippet": "Gerbrand Bakker (novelist)\nGerbrand Bakker (born 28 April 1962) is a Dutch writer. He won the International IMPAC Dublin Literary Award for \"The Twin\", the English translation of his novel \"Boven is het stil\", and the Independent Foreign Fiction Prize for \"The Detour\", the English translation of his novel \"De omweg\".",
+        "gold_doc_snippet": "Roman à clef (] , ), French for \"novel with a key\", is a novel about real life, overlaid with a façade of fiction. The fictitious names in the novel represent real people, and the \"key\" is the relationship between the nonfiction and the fiction. The \"key\" may be produced separately by the author or implied through the use of epigraphs or other literary techn",
+        "token_f1": 0.0,
+        "oracle_token_f1": 0.0,
+        "faithfulness": 0.9737,
+        "answer": "Don Quixote de la Mancha",
+        "supporting_statement": "He is most famous for his 1885 English translation of Miguel de Cervantes' \"Don Quixote de la Mancha\", perhaps the most scholarly and accurate English translation of the novel up to that time.",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "bm25_default",
+        "query_id": "1911.10742__b584739622d0c53830e60430b13fd3ae6ff43669",
+        "category": "retrieval_miss",
+        "stage_failed": "retrieval",
+        "best_gold_rank": null,
+        "gold_hits_at_10": 0,
+        "n_gold": 1,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "qasper_1911.10742"
+        ],
+        "top5_doc_ids": [
+          "qasper_1909.09268",
+          "qasper_2001.07820",
+          "qasper_2004.01980",
+          "qasper_1909.00578",
+          "qasper_2001.05467"
+        ],
+        "query_text": "What are the evaluation metrics and criteria used to evaluate the model performance?",
+        "top_doc_snippet": "Towards Neural Language Evaluators\nWe review three limitations of BLEU and ROUGE -- the most popular metrics used to assess reference summaries against hypothesis summaries, come up with criteria for what a good metric should behave like and propose concrete ways to use recent Transformers-based Language Models to assess reference summaries against hypothesi",
+        "gold_doc_snippet": "End-to-End Trainable Non-Collaborative Dialog System\nEnd-to-end task-oriented dialog models have achieved promising performance on collaborative tasks where users willingly coordinate with the system to complete a given task. While in non-collaborative settings, for example, negotiation and persuasion, users and systems do not share a common goal. As a resul",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "bm25_default",
+        "query_id": "1904.09131__2849c2944c47cf1de62b539c5d3c396a3e8d283a",
+        "category": "retrieval_miss",
+        "stage_failed": "retrieval",
+        "best_gold_rank": null,
+        "gold_hits_at_10": 0,
+        "n_gold": 1,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "qasper_1904.09131"
+        ],
+        "top5_doc_ids": [
+          "qasper_1910.00458",
+          "qasper_1909.00437",
+          "qasper_2002.00652",
+          "qasper_1911.02855",
+          "qasper_2003.11645"
+        ],
+        "query_text": "What is the accuracy of this model compared to sota?",
+        "top_doc_snippet": "MMM: Multi-stage Multi-task Learning for Multi-choice Reading Comprehension\nMachine Reading Comprehension (MRC) for question answering (QA), which aims to answer a question given the relevant context passages, is an important way to test the ability of intelligence systems to understand human language. Multiple-Choice QA (MCQA) is one of the most difficult t",
+        "gold_doc_snippet": "OpenTapioca: Lightweight Entity Linking for Wikidata\nWe propose a simple Named Entity Linking system that can be trained from Wikidata only. This demonstrates the strengths and weaknesses of this data source for this task and provides an easily reproducible baseline to compare other systems against. Our model is lightweight to train, to run and to keep synch",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "bm25_default",
+        "query_id": "1611.06322__1a6156189297b2fe17f174ef55cbd20341bb7dbf",
+        "category": "retrieval_miss",
+        "stage_failed": "retrieval",
+        "best_gold_rank": null,
+        "gold_hits_at_10": 0,
+        "n_gold": 1,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "qasper_1611.06322"
+        ],
+        "top5_doc_ids": [
+          "qasper_2004.00809",
+          "qasper_1904.08386",
+          "qasper_1808.08850",
+          "qasper_1805.04033",
+          "qasper_2004.01694"
+        ],
+        "query_text": "What previous methods do they compare against?",
+        "top_doc_snippet": "Mapping Languages and Demographics with Georeferenced Corpora\nThis paper evaluates large georeferenced corpora, taken from both web-crawled and social media sources, against ground-truth population and language-census datasets. The goal is to determine (i) which dataset best represents population demographics; (ii) in what parts of the world the datasets are",
+        "gold_doc_snippet": "Spotting Rumors via Novelty Detection\nRumour detection is hard because the most accurate systems operate retrospectively, only recognising rumours once they have collected repeated signals. By then the rumours might have already spread and caused harm. We introduce a new category of features based on novelty, tailored to detect rumours early on. To compensat",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "scifact",
+        "pipeline": "bm25_default",
+        "query_id": "1",
+        "category": "retrieval_miss",
+        "stage_failed": "retrieval",
+        "best_gold_rank": null,
+        "gold_hits_at_10": 0,
+        "n_gold": 1,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "31715818"
+        ],
+        "top5_doc_ids": [
+          "10608397",
+          "43385013",
+          "40212412",
+          "10931595",
+          "27049238"
+        ],
+        "text_redistributable": false,
+        "licence_note": "Raw text omitted in committed demo pack per scifact dataset licence; hydrate locally from data/raw/."
+      },
+      {
+        "dataset": "scifact",
+        "pipeline": "bm25_default",
+        "query_id": "132",
+        "category": "retrieval_miss",
+        "stage_failed": "retrieval",
+        "best_gold_rank": null,
+        "gold_hits_at_10": 0,
+        "n_gold": 1,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "7975937"
+        ],
+        "top5_doc_ids": [
+          "21181273",
+          "6945691",
+          "45401535",
+          "27615329",
+          "54482327"
+        ],
+        "text_redistributable": false,
+        "licence_note": "Raw text omitted in committed demo pack per scifact dataset licence; hydrate locally from data/raw/."
+      },
+      {
+        "dataset": "scifact",
+        "pipeline": "bm25_default",
+        "query_id": "239",
+        "category": "retrieval_miss",
+        "stage_failed": "retrieval",
+        "best_gold_rank": null,
+        "gold_hits_at_10": 0,
+        "n_gold": 1,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "14079881"
+        ],
+        "top5_doc_ids": [
+          "7042304",
+          "615047",
+          "3952288",
+          "40349336",
+          "516867"
+        ],
+        "text_redistributable": false,
+        "licence_note": "Raw text omitted in committed demo pack per scifact dataset licence; hydrate locally from data/raw/."
+      },
+      {
+        "dataset": "fiqa",
+        "pipeline": "bm25_default",
+        "query_id": "26",
+        "category": "retrieval_miss",
+        "stage_failed": "retrieval",
+        "best_gold_rank": null,
+        "gold_hits_at_10": 0,
+        "n_gold": 2,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "285255",
+          "350819"
+        ],
+        "top5_doc_ids": [
+          "176284",
+          "338406",
+          "227910",
+          "140116",
+          "323389"
+        ],
+        "text_redistributable": false,
+        "licence_note": "Raw text omitted in committed demo pack per fiqa dataset licence; hydrate locally from data/raw/."
+      }
+    ],
+    "ranking_miss": [
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "bm25_default",
+        "query_id": "5ae601e45542992663a4f23b",
+        "category": "ranking_miss",
+        "stage_failed": "ranking",
+        "best_gold_rank": 33,
+        "gold_hits_at_10": 0,
+        "n_gold": 2,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "hp_1008533472ba",
+          "hp_61cbd285daa0"
+        ],
+        "top5_doc_ids": [
+          "hp_87abbdf84e5f",
+          "hp_3c2f99a38989",
+          "hp_5771d0c58a1b",
+          "hp_20321a562782",
+          "hp_82b3a9bdcd56"
+        ],
+        "query_text": "Who served as a Prime Minister in postwar Britain?",
+        "top_doc_snippet": "William Ewart Gladstone, ( ; 29 December 1809 – 19 May 1898) was a British Liberal statesman and earlier Conservative politician. In a career lasting over 60 years, he served as Prime Minister four separate times (1868–74, 1880–85, February–July 1886 and 1892–94), more than any other person, and served as Chancellor of the Exchequer four times. Gladstone was",
+        "gold_doc_snippet": "The Spirit of '45 is a 2013 documentary film by British director Ken Loach, focused on and celebrating the radical changes in postwar Britain under the Labour government of Clement Attlee, which came to power in 1945. Relying primarily on archive footage and interviews, and without a narrative voiceover, the film recounts the endemic poverty in prewar Britai",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "bm25_default",
+        "query_id": "5a84c01e5542991dd0999dd6",
+        "category": "ranking_miss",
+        "stage_failed": "ranking",
+        "best_gold_rank": 14,
+        "gold_hits_at_10": 0,
+        "n_gold": 2,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "hp_c34bdc535039",
+          "hp_a1ab97954bb4"
+        ],
+        "top5_doc_ids": [
+          "hp_09ec02a142e0",
+          "hp_d09433f40f36",
+          "hp_6c15b7e2e397",
+          "hp_c7668394e4a0",
+          "hp_c31ec32da708"
+        ],
+        "query_text": "In which period the first King of Norway's son who was the king of Norway?",
+        "top_doc_snippet": "Olaf Tryggvason (960s – 9 September 1000) was King of Norway from 995 to 1000. He was the son of Tryggvi Olafsson, king of Viken (Vingulmark, and Rånrike), and, according to later sagas, the great-grandson of Harald Fairhair, first King of Norway.",
+        "gold_doc_snippet": "Harald Fairhair (Old Norse: \"Haraldr Hárfagri\", Norwegian: \"Harald Hårfagre\", (literally \"Harald Fair-hair\") ;  850 –  932) is remembered by medieval historians as the first King of Norway. According to traditions current in Norway and Iceland in the twelfth and thirteenth centuries, he reigned from  872 to 930. Most of his life remains uncertain, since the ",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "bm25_default",
+        "query_id": "5ae5e8c85542996de7b71a69",
+        "category": "ranking_miss",
+        "stage_failed": "ranking",
+        "best_gold_rank": 20,
+        "gold_hits_at_10": 0,
+        "n_gold": 2,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "hp_2ddb61eec084",
+          "hp_61ab1eea894d"
+        ],
+        "top5_doc_ids": [
+          "hp_b78b89464bf0",
+          "hp_892726882f71",
+          "hp_dbfbbece10c2",
+          "hp_5d6068ff1284",
+          "hp_acace372a585"
+        ],
+        "query_text": "Name the actor who has acted in the film Arrival and who has been nominated for the Academy Award for Best Supporting Actor for the film `The Town' ?",
+        "top_doc_snippet": "Academy Award for Best Supporting Actor\nThe Academy Award for Best Supporting Actor (often referred to as the Oscar for Best Supporting Actor) is an award presented annually by the Academy of Motion Picture Arts and Sciences (AMPAS). It is given in honor of an actor who has delivered an outstanding performance in a supporting role while working within the fi",
+        "gold_doc_snippet": "Jeremy Renner\nJeremy Lee Renner (born January 7, 1971) is an American actor. He appeared largely in independent films, such as \"Dahmer\" (2002) and \"Neo Ned\" (2005). Renner appeared in supporting roles in bigger films, such as \"S.W.A.T.\" (2003) and \"28 Weeks Later\" (2007). He was nominated for the Academy Award for Best Supporting Actor for his much-praised p",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "bm25_default",
+        "query_id": "1911.10742__f7662b11e87c1e051e13799413f3db459ac3e19c",
+        "category": "ranking_miss",
+        "stage_failed": "ranking",
+        "best_gold_rank": 30,
+        "gold_hits_at_10": 0,
+        "n_gold": 1,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "qasper_1911.10742"
+        ],
+        "top5_doc_ids": [
+          "qasper_1909.13714",
+          "qasper_1905.00472",
+          "qasper_2002.03407",
+          "qasper_1912.11980",
+          "qasper_1812.10860"
+        ],
+        "query_text": "What are the baselines outperformed by this work?",
+        "top_doc_snippet": "Towards Multimodal Understanding of Passenger-Vehicle Interactions in Autonomous Vehicles: Intent/Slot Recognition Utilizing Audio-Visual Data\nUnderstanding passenger intents from spoken interactions and car's vision (both inside and outside the vehicle) are important building blocks towards developing contextual dialog systems for natural interactions in au",
+        "gold_doc_snippet": "End-to-End Trainable Non-Collaborative Dialog System\nEnd-to-end task-oriented dialog models have achieved promising performance on collaborative tasks where users willingly coordinate with the system to complete a given task. While in non-collaborative settings, for example, negotiation and persuasion, users and systems do not share a common goal. As a resul",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "bm25_default",
+        "query_id": "1611.06322__85e417231a4bbb6691f7a89bd81710525f8fec4c",
+        "category": "ranking_miss",
+        "stage_failed": "ranking",
+        "best_gold_rank": 13,
+        "gold_hits_at_10": 0,
+        "n_gold": 1,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "qasper_1611.06322"
+        ],
+        "top5_doc_ids": [
+          "qasper_1710.00341",
+          "qasper_1910.06592",
+          "qasper_1909.08211",
+          "qasper_1910.02001",
+          "qasper_1605.05134"
+        ],
+        "query_text": "Do they build a dataset of rumors?",
+        "top_doc_snippet": "Fully Automated Fact Checking Using External Sources\nGiven the constantly growing proliferation of false claims online in recent years, there has been also a growing research interest in automatically distinguishing false rumors from factually true claims. Here, we propose a general-purpose framework for fully-automatic fact checking using external sources, ",
+        "gold_doc_snippet": "Spotting Rumors via Novelty Detection\nRumour detection is hard because the most accurate systems operate retrospectively, only recognising rumours once they have collected repeated signals. By then the rumours might have already spread and caused harm. We introduce a new category of features based on novelty, tailored to detect rumours early on. To compensat",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "bm25_default",
+        "query_id": "1611.06322__2974237446d04da33b78ce6d22a477cdf80877b7",
+        "category": "ranking_miss",
+        "stage_failed": "ranking",
+        "best_gold_rank": 17,
+        "gold_hits_at_10": 0,
+        "n_gold": 1,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "qasper_1611.06322"
+        ],
+        "top5_doc_ids": [
+          "qasper_1710.00341",
+          "qasper_1909.08211",
+          "qasper_1910.06592",
+          "qasper_1910.02001",
+          "qasper_1605.05134"
+        ],
+        "query_text": "How do they define rumors?",
+        "top_doc_snippet": "Fully Automated Fact Checking Using External Sources\nGiven the constantly growing proliferation of false claims online in recent years, there has been also a growing research interest in automatically distinguishing false rumors from factually true claims. Here, we propose a general-purpose framework for fully-automatic fact checking using external sources, ",
+        "gold_doc_snippet": "Spotting Rumors via Novelty Detection\nRumour detection is hard because the most accurate systems operate retrospectively, only recognising rumours once they have collected repeated signals. By then the rumours might have already spread and caused harm. We introduce a new category of features based on novelty, tailored to detect rumours early on. To compensat",
+        "token_f1": 0.25,
+        "oracle_token_f1": 1.0,
+        "faithfulness": 0.9525,
+        "answer": "items of information that are unverified at the time of posting",
+        "supporting_statement": "The definition of rumor is “items of information that are unverified at the time of posting” BIBREF1.",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "scifact",
+        "pipeline": "bm25_default",
+        "query_id": "13",
+        "category": "ranking_miss",
+        "stage_failed": "ranking",
+        "best_gold_rank": 94,
+        "gold_hits_at_10": 0,
+        "n_gold": 1,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "1606628"
+        ],
+        "top5_doc_ids": [
+          "1263446",
+          "7662395",
+          "17450673",
+          "5487448",
+          "12779444"
+        ],
+        "text_redistributable": false,
+        "licence_note": "Raw text omitted in committed demo pack per scifact dataset licence; hydrate locally from data/raw/."
+      },
+      {
+        "dataset": "scifact",
+        "pipeline": "bm25_default",
+        "query_id": "183",
+        "category": "ranking_miss",
+        "stage_failed": "ranking",
+        "best_gold_rank": 11,
+        "gold_hits_at_10": 0,
+        "n_gold": 1,
+        "ndcg_at_10": 0.0,
+        "gold_doc_ids": [
+          "12827098"
+        ],
+        "top5_doc_ids": [
+          "8137081",
+          "10078024",
+          "46193388",
+          "1122198",
+          "188911"
+        ],
+        "text_redistributable": false,
+        "licence_note": "Raw text omitted in committed demo pack per scifact dataset licence; hydrate locally from data/raw/."
+      }
+    ],
+    "chunk_boundary_split": [
+      {
+        "dataset": "qasper",
+        "pipeline": "bm25_default",
+        "query_id": "1911.10742__cc8b4ed3985f9bfbe1b5d7761b31d9bd6a965444",
+        "category": "chunk_boundary_split",
+        "stage_failed": "chunking",
+        "best_gold_rank": 2,
+        "gold_hits_at_10": 1,
+        "n_gold": 1,
+        "ndcg_at_10": 0.63093,
+        "gold_doc_ids": [
+          "qasper_1911.10742"
+        ],
+        "top5_doc_ids": [
+          "qasper_1908.07888",
+          "qasper_1911.10742",
+          "qasper_1909.05190",
+          "qasper_1901.04899",
+          "qasper_1904.10500"
+        ],
+        "query_text": "How is intent annotated?",
+        "top_doc_snippet": "Towards Better Understanding of Spontaneous Conversations: Overcoming Automatic Speech Recognition Errors With Intent Recognition\nIn this paper, we present a method for correcting automatic speech recognition (ASR) errors using a finite state transducer (FST) intent recognition framework. Intent recognition is a powerful technique for dialog flow management ",
+        "gold_doc_snippet": "End-to-End Trainable Non-Collaborative Dialog System\nEnd-to-end task-oriented dialog models have achieved promising performance on collaborative tasks where users willingly coordinate with the system to complete a given task. While in non-collaborative settings, for example, negotiation and persuasion, users and systems do not share a common goal. As a resul",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "bm25_default",
+        "query_id": "1909.00091__a3e7d7389228a197c8c44e0c504a791b60f2c80d",
+        "category": "chunk_boundary_split",
+        "stage_failed": "chunking",
+        "best_gold_rank": 3,
+        "gold_hits_at_10": 1,
+        "n_gold": 1,
+        "ndcg_at_10": 0.5,
+        "gold_doc_ids": [
+          "qasper_1909.00091"
+        ],
+        "top5_doc_ids": [
+          "qasper_2001.09899",
+          "qasper_1704.04452",
+          "qasper_1909.00091",
+          "qasper_1912.13337",
+          "qasper_1809.00540"
+        ],
+        "query_text": "How do they decide what is the semantic concept label of particular cluster?",
+        "top_doc_snippet": "Vocabulary-based Method for Quantifying Controversy in Social Media\nIdentifying controversial topics is not only interesting from a social point of view, it also enables the application of methods to avoid the information segregation, creating better discussion contexts and reaching agreements in the best cases. In this paper we develop a systematic method f",
+        "gold_doc_snippet": "Automatically Inferring Gender Associations from Language\nIn this paper, we pose the question: do people talk about women and men in different ways? We introduce two datasets and a novel integration of approaches for automatically inferring gender associations from language, discovering coherent word clusters, and labeling the clusters for the semantic conce",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "bm25_default",
+        "query_id": "1909.00091__8b4bd0a962241ea548752212ebac145e2ced7452",
+        "category": "chunk_boundary_split",
+        "stage_failed": "chunking",
+        "best_gold_rank": 1,
+        "gold_hits_at_10": 1,
+        "n_gold": 1,
+        "ndcg_at_10": 1.0,
+        "gold_doc_ids": [
+          "qasper_1909.00091"
+        ],
+        "top5_doc_ids": [
+          "qasper_1909.00091",
+          "qasper_1911.08370",
+          "qasper_1712.00991",
+          "qasper_2002.03407",
+          "qasper_1902.08830"
+        ],
+        "query_text": "How do they discover coherent word clusters?",
+        "top_doc_snippet": "Automatically Inferring Gender Associations from Language\nIn this paper, we pose the question: do people talk about women and men in different ways? We introduce two datasets and a novel integration of approaches for automatically inferring gender associations from language, discovering coherent word clusters, and labeling the clusters for the semantic conce",
+        "gold_doc_snippet": "Automatically Inferring Gender Associations from Language\nIn this paper, we pose the question: do people talk about women and men in different ways? We introduce two datasets and a novel integration of approaches for automatically inferring gender associations from language, discovering coherent word clusters, and labeling the clusters for the semantic conce",
+        "text_redistributable": true
+      }
+    ],
+    "multihop_partial": [
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "bm25_default",
+        "query_id": "5a8b20b85542996c9b8d5fb5",
+        "category": "multihop_partial",
+        "stage_failed": "multihop_retrieval",
+        "best_gold_rank": 1,
+        "gold_hits_at_10": 1,
+        "n_gold": 2,
+        "ndcg_at_10": 0.61315,
+        "gold_doc_ids": [
+          "hp_0f617b704f33",
+          "hp_d83a9546e5ab"
+        ],
+        "top5_doc_ids": [
+          "hp_0f617b704f33",
+          "hp_c7668394e4a0",
+          "hp_4f99d348f3b9",
+          "hp_4004117e2f66",
+          "hp_b1361663dd4a"
+        ],
+        "query_text": "Who was the  \"King of Denmark, the Vends and the Goths, elected King of Norway's\" brother?",
+        "top_doc_snippet": "Frederick I of Denmark\nFrederick I (7 October 1471 – 10 April 1533) was the King of Denmark and Norway. His name is also spelled \"Friedrich\" in German, \"Frederik\" in Danish and Norwegian and \"Fredrik\" in Swedish. He was the penultimate Roman Catholic monarch to reign over Denmark, when subsequent monarchs embraced Lutheranism after the Protestant Reformation",
+        "gold_doc_snippet": "Frederick I of Denmark\nFrederick I (7 October 1471 – 10 April 1533) was the King of Denmark and Norway. His name is also spelled \"Friedrich\" in German, \"Frederik\" in Danish and Norwegian and \"Fredrik\" in Swedish. He was the penultimate Roman Catholic monarch to reign over Denmark, when subsequent monarchs embraced Lutheranism after the Protestant Reformation",
+        "token_f1": 0.0,
+        "oracle_token_f1": 0.0,
+        "faithfulness": 0.9674,
+        "answer": "Christian Frederick",
+        "supporting_statement": "Christian VIII (18 September 1786 – 20 January 1848) was the King of Denmark from 1839 to 1848 and, as Christian Frederick, King of Norway in 1814.",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "bm25_default",
+        "query_id": "5ae73acb5542991e8301cc07",
+        "category": "multihop_partial",
+        "stage_failed": "multihop_retrieval",
+        "best_gold_rank": 1,
+        "gold_hits_at_10": 1,
+        "n_gold": 2,
+        "ndcg_at_10": 0.61315,
+        "gold_doc_ids": [
+          "hp_3852dfd6be7c",
+          "hp_14ddf35ac7fc"
+        ],
+        "top5_doc_ids": [
+          "hp_14ddf35ac7fc",
+          "hp_b043da876dd5",
+          "hp_ffaf0b5bc2c5",
+          "hp_27725eed8d66",
+          "hp_e3d09a089f27"
+        ],
+        "query_text": "D1NZ is a series based on what oversteering technique?",
+        "top_doc_snippet": "D1NZ is a production car drifting series in New Zealand. There is currently no New Zealand drifting championship so D1NZ is the premier series running as a clubsport advanced event under MotorSport New Zealand. It began early in 2003 as a small competition consisting of several drifting teams from all over the country in order to organise and regulate Drifti",
+        "gold_doc_snippet": "Drifting (motorsport)\nDrifting is a driving technique where the driver intentionally oversteers, with loss of traction in the rear wheels or all tires, while maintaining control and driving the car through the entirety of a corner. Car drifting is caused when the rear slip angle is greater than the front slip angle, to such an extent that often the front whe",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "bm25_default",
+        "query_id": "5ac3c10a554299204fd21e33",
+        "category": "multihop_partial",
+        "stage_failed": "multihop_retrieval",
+        "best_gold_rank": 1,
+        "gold_hits_at_10": 1,
+        "n_gold": 2,
+        "ndcg_at_10": 0.61315,
+        "gold_doc_ids": [
+          "hp_61763b4ee728",
+          "hp_4749a25eac16"
+        ],
+        "top5_doc_ids": [
+          "hp_4749a25eac16",
+          "hp_b3ab084bf270",
+          "hp_277d82cfbcc0",
+          "hp_bc5e7baaf345",
+          "hp_037c1489e645"
+        ],
+        "query_text": "\"Call Me Mañana\" is a song by a group that has sold how many records?",
+        "top_doc_snippet": "Call Me Mañana\n\"Call Me Mañana\" is a song by German group Scooter. It was released in January 1999 as the third and final single from the 1998 album \"No Time to Chill\". The melodic theme of the track is a sample from L.A. Style's 1991 single \"James Brown Is Dead\".",
+        "gold_doc_snippet": "Scooter (band)\nScooter are a German techno group founded in Hamburg, who have sold over 30 million records and earned over 80 Gold and Platinum awards. Scooter are considered the most successful German single-record act with 23 top ten hits. The group is currently composed of members H.P. Baxxter, Phil Speiser and Michael Simon.",
+        "text_redistributable": true
+      }
+    ],
+    "distractor_error": [
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "bm25_default",
+        "query_id": "5a760ab65542994ccc918697",
+        "category": "distractor_error",
+        "stage_failed": "reader",
+        "best_gold_rank": 1,
+        "gold_hits_at_10": 2,
+        "n_gold": 2,
+        "ndcg_at_10": 0.81753,
+        "gold_doc_ids": [
+          "hp_01613c5c4c44",
+          "hp_7129c64a1491"
+        ],
+        "top5_doc_ids": [
+          "hp_7129c64a1491",
+          "hp_c5762983723e",
+          "hp_85dd0cad0f59",
+          "hp_495cf1b09f9a",
+          "hp_24dbb44cd8dc"
+        ],
+        "query_text": "Alfred Balk served as the secretary of the Committee on the Employment of Minority Groups in the News Media under which United States Vice President?",
+        "top_doc_snippet": "Alfred Balk (July 24, 1930 – November 25, 2010) was an American reporter, nonfiction author and magazine editor who wrote groundbreaking articles about housing segregation, the Nation of Islam, the environment and Illinois politics. His refusal to identify a confidential source led to a landmark court case. During a career-long emphasis on media improvement,",
+        "gold_doc_snippet": "Nelson Rockefeller\nNelson Aldrich Rockefeller (July 8, 1908 – January 26, 1979) was an American businessman and politician. He served as the 41st Vice President of the United States from 1974 to 1977, and previously as the 49th Governor of New York (1959–1973). He also served as Assistant Secretary of State for American Republic Affairs for Presidents Frankl",
+        "token_f1": 0.0,
+        "oracle_token_f1": 1.0,
+        "faithfulness": 0.994,
+        "answer": "Lyndon Johnson",
+        "supporting_statement": "Kennedy on March 6, 1961, required government contractors to \"take affirmative action to ensure that applicants are employed and that employees are treated during employment without regard to their race, creed, color, or national origin.\" It established the President's Committee on Equal Employment Opportunity (PCEEO), which was chaired by then Vice President Lyndon Johnson.",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "bm25_default",
+        "query_id": "5ae60d36554299546bf8303e",
+        "category": "distractor_error",
+        "stage_failed": "reader",
+        "best_gold_rank": 1,
+        "gold_hits_at_10": 2,
+        "n_gold": 2,
+        "ndcg_at_10": 1.0,
+        "gold_doc_ids": [
+          "hp_12a4759c9f05",
+          "hp_2b6ebe9babd9"
+        ],
+        "top5_doc_ids": [
+          "hp_12a4759c9f05",
+          "hp_2b6ebe9babd9",
+          "hp_5a102391a9d3",
+          "hp_a1b5140518dd",
+          "hp_d5f264947c67"
+        ],
+        "query_text": "When did Belgium racer Stoffel Vandoorne win the Monaco GP2 Series round?",
+        "top_doc_snippet": "2015 Monaco GP2 Series round\nThe 2015 Monaco GP2 Series round was a pair of motor races held on 22 and 23 May 2015 at the Circuit de Monaco, Monte Carlo, Monaco as part of the GP2 Series. It was the third round of the 2015 GP2 season and was run in support of the 2015 Monaco Grand Prix. The first race, a 40-lap feature event, was won by ART Grand Prix driver",
+        "gold_doc_snippet": "2015 Monaco GP2 Series round\nThe 2015 Monaco GP2 Series round was a pair of motor races held on 22 and 23 May 2015 at the Circuit de Monaco, Monte Carlo, Monaco as part of the GP2 Series. It was the third round of the 2015 GP2 season and was run in support of the 2015 Monaco Grand Prix. The first race, a 40-lap feature event, was won by ART Grand Prix driver",
+        "token_f1": 0.25,
+        "oracle_token_f1": 1.0,
+        "faithfulness": 0.9846,
+        "answer": "21 May 2005",
+        "supporting_statement": "The 2005 Monaco GP2 round was a GP2 Series motor race held on 21 May 2005 at the Circuit de Monaco in Monte Carlo, Monaco.",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "bm25_default",
+        "query_id": "5a8b86645542997f31a41d62",
+        "category": "distractor_error",
+        "stage_failed": "reader",
+        "best_gold_rank": 3,
+        "gold_hits_at_10": 2,
+        "n_gold": 2,
+        "ndcg_at_10": 0.49115,
+        "gold_doc_ids": [
+          "hp_68955835e553",
+          "hp_a5e3a1e05667"
+        ],
+        "top5_doc_ids": [
+          "hp_d29548b2fa9d",
+          "hp_4c9663755c28",
+          "hp_a5e3a1e05667",
+          "hp_4826f7816e4d",
+          "hp_61eaf5d3aecb"
+        ],
+        "query_text": "When was the actor in the CW show developed by Greg Berlanti who also appears in \"Gods and Generals\" born?",
+        "top_doc_snippet": "Freedom Fighters: The Ray is an upcoming American animated web series developed by Greg Berlanti and Marc Guggenheim. It will debut in 2017 on The CW's online streaming platform, CW Seed and is based on DC Comics character Ray Terrill / The Ray, a reporter who gains light-based powers after being exposed to a genetic light bomb. The series is set in the Arro",
+        "gold_doc_snippet": "Matt Letscher\nMatthew \"Matt\" Letscher (born June 26, 1970) is an American actor and playwright, known for his roles as Captain Harrison Love in the 1998 American swashbuckler film \"The Mask of Zorro\" and as Colonel Adelbert Ames in the 2003 American film \"Gods and Generals\". He co-starred in the 2016 Michael Bay film \"\", playing Ambassador J. Christopher Ste",
+        "token_f1": 0.0,
+        "oracle_token_f1": 0.5,
+        "faithfulness": 0.9817,
+        "answer": "May 24, 1972",
+        "supporting_statement": "Greg Berlanti (born May 24, 1972) is an American film and television writer and producer.",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "bm25_default",
+        "query_id": "1905.00472__9c2cacf77041e02d38f92a4c490df1e04552f96f",
+        "category": "distractor_error",
+        "stage_failed": "reader",
+        "best_gold_rank": 4,
+        "gold_hits_at_10": 1,
+        "n_gold": 1,
+        "ndcg_at_10": 0.43068,
+        "gold_doc_ids": [
+          "qasper_1905.00472"
+        ],
+        "top5_doc_ids": [
+          "qasper_2001.06286",
+          "qasper_1704.00177",
+          "qasper_1612.05202",
+          "qasper_1905.00472",
+          "qasper_1610.08815"
+        ],
+        "query_text": "Did they pre-train on existing sentiment corpora?",
+        "top_doc_snippet": "RobBERT: a Dutch RoBERTa-based Language Model\nPre-trained language models have been dominating the field of natural language processing in recent years, and have led to significant performance gains for various complex natural language tasks. One of the most prominent pre-trained language models is BERT (Bi-directional Encoders for Transformers), which was r",
+        "gold_doc_snippet": "A system for the 2019 Sentiment, Emotion and Cognitive State Task of DARPAs LORELEI project\nDuring the course of a Humanitarian Assistance-Disaster Relief (HADR) crisis, that can happen anywhere in the world, real-time information is often posted online by the people in need of help which, in turn, can be used by different stakeholders involved with manageme",
+        "token_f1": 0.0,
+        "oracle_token_f1": 0.2,
+        "faithfulness": 0.9695,
+        "answer": "Existing machine learning techniques for citation sentiment analysis are focusing on labor-intensive feature engineering",
+        "supporting_statement": "Existing machine learning techniques for citation sentiment analysis are focusing on labor-intensive feature engineering, which requires large annotated corpus.",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "bm25_default",
+        "query_id": "1912.11585__56b66d19dbc5e605788166e168f36d25f5beb774",
+        "category": "distractor_error",
+        "stage_failed": "reader",
+        "best_gold_rank": 2,
+        "gold_hits_at_10": 1,
+        "n_gold": 1,
+        "ndcg_at_10": 0.63093,
+        "gold_doc_ids": [
+          "qasper_1912.11585"
+        ],
+        "top5_doc_ids": [
+          "qasper_1905.07562",
+          "qasper_1912.11585",
+          "qasper_1612.05270",
+          "qasper_1710.00341",
+          "qasper_1908.09137"
+        ],
+        "query_text": "Which subsystem outperformed the others?",
+        "top_doc_snippet": "Human-like machine thinking: Language guided imagination\nHuman thinking requires the brain to understand the meaning of language expression and to properly organize the thoughts flow using the language. However, current natural language processing models are primarily limited in the word probability estimation. Here, we proposed a Language guided imagination",
+        "gold_doc_snippet": "THUEE system description for NIST 2019 SRE CTS Challenge\nThis paper describes the systems submitted by the department of electronic engineering, institute of microelectronics of Tsinghua university and TsingMicro Co. Ltd. (THUEE) to the NIST 2019 speaker recognition evaluation CTS challenge. Six subsystems, including etdnn/ams, ftdnn/as, eftdnn/ams, resnet, ",
+        "token_f1": 0.0,
+        "oracle_token_f1": 0.0,
+        "faithfulness": 0.9873,
+        "answer": "answer-selection models",
+        "supporting_statement": "The empirical results demonstrate the superiority of our proposed approach, which obtains the best performances compared to the widely used answer-selection models that do not consider the inter-sentential relationship.",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "qasper",
+        "pipeline": "bm25_default",
+        "query_id": "1909.04242__8b49423b7d1fa834128aa5038aa16c6ef3fdfa32",
+        "category": "distractor_error",
+        "stage_failed": "reader",
+        "best_gold_rank": 4,
+        "gold_hits_at_10": 1,
+        "n_gold": 1,
+        "ndcg_at_10": 0.43068,
+        "gold_doc_ids": [
+          "qasper_1909.04242"
+        ],
+        "top5_doc_ids": [
+          "qasper_2003.04866",
+          "qasper_2003.08385",
+          "qasper_2004.04721",
+          "qasper_1909.04242",
+          "qasper_1709.08299"
+        ],
+        "query_text": "Which datasets do they use in the cross-dataset evaluation?",
+        "top_doc_snippet": "Multi-SimLex: A Large-Scale Evaluation of Multilingual and Cross-Lingual Lexical Semantic Similarity\nWe introduce Multi-SimLex, a large-scale lexical resource and evaluation benchmark covering datasets for 12 typologically diverse languages, including major languages (e.g., Mandarin Chinese, Spanish, Russian) as well as less-resourced ones (e.g., Welsh, Kisw",
+        "gold_doc_snippet": "Mitigating Annotation Artifacts in Natural Language Inference Datasets to Improve Cross-dataset Generalization Ability\nNatural language inference (NLI) aims at predicting the relationship between a given pair of premise and hypothesis. However, several works have found that there widely exists a bias pattern called annotation artifacts in NLI datasets, makin",
+        "token_f1": 0.0,
+        "oracle_token_f1": 0.9412,
+        "faithfulness": 0.9752,
+        "answer": "multilingual",
+        "supporting_statement": "The resulting multilingual datasets are generally used for evaluation only, relying on existing English datasets for training.",
+        "text_redistributable": true
+      }
+    ],
+    "unfaithful_generation": [
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "bm25_default",
+        "query_id": "5adbe1a7554299438c868cc3",
+        "category": "unfaithful_generation",
+        "stage_failed": "generation",
+        "best_gold_rank": 1,
+        "gold_hits_at_10": 2,
+        "n_gold": 2,
+        "ndcg_at_10": 0.80657,
+        "gold_doc_ids": [
+          "hp_1c5ceb7ed64b",
+          "hp_8f538169cd67"
+        ],
+        "top5_doc_ids": [
+          "hp_8f538169cd67",
+          "hp_1e7d9c422395",
+          "hp_60acf4f649c9",
+          "hp_bb56853ced79",
+          "hp_e64558d1eb24"
+        ],
+        "query_text": "What is the name of this Fortune 500 American company that operates a chain of retail home improvement stores that sponsored House Rules?",
+        "top_doc_snippet": "Lowe's Companies, Inc. is a Fortune 500 American company that operates a chain of retail home improvement and appliance stores in the United States, Canada, and Mexico. Founded in 1946 in North Wilkesboro, North Carolina, the chain has 1,840 stores in the United States, Canada, and Mexico.",
+        "gold_doc_snippet": "House Rules (2003 TV series)\nHouse Rules is an American television show hosted by Mark L. Walberg that aired on TBS in 2003. It featured three couples that competed in a 13-week remodeling contest. After doing most of the technical work, the winning team received the home they had just remodeled. The show was sponsored by Lowe's.",
+        "token_f1": 0.5,
+        "oracle_token_f1": 1.0,
+        "faithfulness": 0.0028,
+        "answer": "Lowe's Companies, Inc.",
+        "supporting_statement": "Lowe's Companies, Inc. is a Fortune 500 American company that operates a chain of retail home improvement and appliance stores in the United States, Canada, and Mexico.",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "bm25_default",
+        "query_id": "5a7252db5542990c210a4104",
+        "category": "unfaithful_generation",
+        "stage_failed": "generation",
+        "best_gold_rank": 1,
+        "gold_hits_at_10": 2,
+        "n_gold": 2,
+        "ndcg_at_10": 1.0,
+        "gold_doc_ids": [
+          "hp_4258e52df5f2",
+          "hp_ad2961d61788"
+        ],
+        "top5_doc_ids": [
+          "hp_4258e52df5f2",
+          "hp_ad2961d61788",
+          "hp_27e73f1ee4ad",
+          "hp_e9a6879a2477",
+          "hp_eb5a9d3fa896"
+        ],
+        "query_text": "What is the name of the oldest child that attended the Trump campaign-Russian meeting?",
+        "top_doc_snippet": "Trump campaign–Russian meeting\nOn June 9, 2016, a meeting was held in Trump Tower in New York City between three senior members of the presidential campaign of Donald TrumpDonald Trump Jr., Jared Kushner, and Paul Manafortand at least five other people, including Russian lawyer Natalia Veselnitskaya. The meeting was arranged by publicist and long-time Trump ",
+        "gold_doc_snippet": "Trump campaign–Russian meeting\nOn June 9, 2016, a meeting was held in Trump Tower in New York City between three senior members of the presidential campaign of Donald TrumpDonald Trump Jr., Jared Kushner, and Paul Manafortand at least five other people, including Russian lawyer Natalia Veselnitskaya. The meeting was arranged by publicist and long-time Trump ",
+        "token_f1": 0.8571,
+        "oracle_token_f1": 0.8571,
+        "faithfulness": 0.0014,
+        "answer": "Donald John Trump Jr.",
+        "supporting_statement": "Donald John Trump Jr. (born December 31, 1977) is an American businessman and former reality TV personality.",
+        "text_redistributable": true
+      },
+      {
+        "dataset": "hotpotqa",
+        "pipeline": "bm25_default",
+        "query_id": "5addffa75542992200553bdc",
+        "category": "unfaithful_generation",
+        "stage_failed": "generation",
+        "best_gold_rank": 1,
+        "gold_hits_at_10": 2,
+        "n_gold": 2,
+        "ndcg_at_10": 1.0,
+        "gold_doc_ids": [
+          "hp_db28c954498e",
+          "hp_ff0ea83c1b29"
+        ],
+        "top5_doc_ids": [
+          "hp_ff0ea83c1b29",
+          "hp_db28c954498e",
+          "hp_3ff464b1cae4",
+          "hp_121d040ada6a",
+          "hp_7a1efe500dc0"
+        ],
+        "query_text": "Which director was also a writer, Noel M. Smith or Reza Parsa?",
+        "top_doc_snippet": "Noel M. Smith\nNoel Mason Smith (May 22, 1895 – September 20, 1955) was an American film director and writer. He directed 125 films between 1917 and 1952. He was born in Rockland, California, and died in Los Angeles, California.",
+        "gold_doc_snippet": "Reza Parsa is a Swedish film director. At the age of 22 he was admitted to the 4-year directing program at the National Film School of Denmark (1991–95) and directed the most award winning (11 awards) graduation film, \"Never (Gränsen)\", in the history of the school.",
+        "token_f1": 0.6667,
+        "oracle_token_f1": 0.6667,
+        "faithfulness": 0.0439,
+        "answer": "Noel M. Smith\nNoel Mason Smith",
+        "supporting_statement": "Noel M. Smith\nNoel Mason Smith (May 22, 1895 – September 20, 1955) was an American film director and writer.",
+        "text_redistributable": true
+      }
+    ]
+  }
+}

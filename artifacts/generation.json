@@ -1,0 +1,1647 @@
+{
+  "rows": [
+    {
+      "dataset": "hotpotqa",
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "reader": "roberta_squad2",
+      "n_queries": 250,
+      "context_precision@5": 0.79477,
+      "context_recall@5": 0.7,
+      "exact_match": 0.208,
+      "token_f1": 0.31943,
+      "token_f1_ci_low": 0.27134,
+      "token_f1_ci_high": 0.37178,
+      "citation_f1": 0.49867,
+      "faithfulness": 0.96548,
+      "faithfulness_ci_low": 0.95121,
+      "faithfulness_ci_high": 0.97588,
+      "supported_claim_rate": 0.98733,
+      "rag_composite_hm": 0.48004,
+      "reader_latency_ms": 22.86,
+      "llm_cost_usd": 0.0
+    },
+    {
+      "dataset": "hotpotqa",
+      "pipeline": "dense_bge_small",
+      "family": "dense",
+      "reader": "roberta_squad2",
+      "n_queries": 250,
+      "context_precision@5": 0.896,
+      "context_recall@5": 0.816,
+      "exact_match": 0.204,
+      "token_f1": 0.31831,
+      "token_f1_ci_low": 0.26988,
+      "token_f1_ci_high": 0.37123,
+      "citation_f1": 0.52,
+      "faithfulness": 0.95989,
+      "faithfulness_ci_low": 0.94427,
+      "faithfulness_ci_high": 0.97282,
+      "supported_claim_rate": 0.98,
+      "rag_composite_hm": 0.47808,
+      "reader_latency_ms": 23.1,
+      "llm_cost_usd": 0.0
+    },
+    {
+      "dataset": "hotpotqa",
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "reader": "roberta_squad2",
+      "n_queries": 250,
+      "context_precision@5": 0.91033,
+      "context_recall@5": 0.83,
+      "exact_match": 0.2,
+      "token_f1": 0.31035,
+      "token_f1_ci_low": 0.26059,
+      "token_f1_ci_high": 0.36172,
+      "citation_f1": 0.51467,
+      "faithfulness": 0.96169,
+      "faithfulness_ci_low": 0.94624,
+      "faithfulness_ci_high": 0.9738,
+      "supported_claim_rate": 0.982,
+      "rag_composite_hm": 0.46927,
+      "reader_latency_ms": 23.56,
+      "llm_cost_usd": 0.0
+    },
+    {
+      "dataset": "hotpotqa",
+      "pipeline": "hybrid_rrf_bge_rerank",
+      "family": "reranked",
+      "reader": "roberta_squad2",
+      "n_queries": 250,
+      "context_precision@5": 0.89907,
+      "context_recall@5": 0.818,
+      "exact_match": 0.212,
+      "token_f1": 0.32297,
+      "token_f1_ci_low": 0.27229,
+      "token_f1_ci_high": 0.37713,
+      "citation_f1": 0.50667,
+      "faithfulness": 0.96329,
+      "faithfulness_ci_low": 0.94725,
+      "faithfulness_ci_high": 0.97582,
+      "supported_claim_rate": 0.984,
+      "rag_composite_hm": 0.48375,
+      "reader_latency_ms": 23.69,
+      "llm_cost_usd": 0.0
+    },
+    {
+      "dataset": "hotpotqa",
+      "pipeline": "finetuned_hybrid_ce",
+      "family": "finetuned",
+      "reader": "roberta_squad2",
+      "n_queries": 250,
+      "context_precision@5": 0.90853,
+      "context_recall@5": 0.802,
+      "exact_match": 0.208,
+      "token_f1": 0.32162,
+      "token_f1_ci_low": 0.27372,
+      "token_f1_ci_high": 0.37311,
+      "citation_f1": 0.50667,
+      "faithfulness": 0.9542,
+      "faithfulness_ci_low": 0.93519,
+      "faithfulness_ci_high": 0.97065,
+      "supported_claim_rate": 0.976,
+      "rag_composite_hm": 0.48109,
+      "reader_latency_ms": 24.61,
+      "llm_cost_usd": 0.0
+    },
+    {
+      "dataset": "hotpotqa",
+      "pipeline": "oracle_gold_context",
+      "family": "oracle",
+      "reader": "roberta_squad2",
+      "n_queries": 250,
+      "context_precision@5": 1.0,
+      "context_recall@5": 1.0,
+      "exact_match": 0.328,
+      "token_f1": 0.44696,
+      "token_f1_ci_low": 0.39142,
+      "token_f1_ci_high": 0.50554,
+      "citation_f1": 0.66667,
+      "faithfulness": 0.96026,
+      "faithfulness_ci_low": 0.94455,
+      "faithfulness_ci_high": 0.97345,
+      "supported_claim_rate": 0.982,
+      "rag_composite_hm": 0.61,
+      "reader_latency_ms": 8.57,
+      "llm_cost_usd": 0.0
+    },
+    {
+      "dataset": "qasper",
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "reader": "roberta_squad2",
+      "n_queries": 150,
+      "context_precision@5": 0.27622,
+      "context_recall@5": 0.34667,
+      "exact_match": 0.02,
+      "token_f1": 0.05193,
+      "token_f1_ci_low": 0.02993,
+      "token_f1_ci_high": 0.08057,
+      "citation_f1": 0.17333,
+      "faithfulness": 0.97675,
+      "faithfulness_ci_low": 0.97317,
+      "faithfulness_ci_high": 0.98011,
+      "supported_claim_rate": 1.0,
+      "rag_composite_hm": 0.09861,
+      "reader_latency_ms": 31.97,
+      "llm_cost_usd": 0.0
+    },
+    {
+      "dataset": "qasper",
+      "pipeline": "dense_bge_small",
+      "family": "dense",
+      "reader": "roberta_squad2",
+      "n_queries": 150,
+      "context_precision@5": 0.18278,
+      "context_recall@5": 0.22667,
+      "exact_match": 0.02,
+      "token_f1": 0.04904,
+      "token_f1_ci_low": 0.02736,
+      "token_f1_ci_high": 0.07781,
+      "citation_f1": 0.1,
+      "faithfulness": 0.96464,
+      "faithfulness_ci_low": 0.94722,
+      "faithfulness_ci_high": 0.97754,
+      "supported_claim_rate": 0.98444,
+      "rag_composite_hm": 0.09333,
+      "reader_latency_ms": 30.6,
+      "llm_cost_usd": 0.0
+    },
+    {
+      "dataset": "qasper",
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "reader": "roberta_squad2",
+      "n_queries": 150,
+      "context_precision@5": 0.29122,
+      "context_recall@5": 0.35333,
+      "exact_match": 0.02667,
+      "token_f1": 0.06383,
+      "token_f1_ci_low": 0.03706,
+      "token_f1_ci_high": 0.09807,
+      "citation_f1": 0.2,
+      "faithfulness": 0.97491,
+      "faithfulness_ci_low": 0.96986,
+      "faithfulness_ci_high": 0.97905,
+      "supported_claim_rate": 1.0,
+      "rag_composite_hm": 0.11982,
+      "reader_latency_ms": 31.0,
+      "llm_cost_usd": 0.0
+    },
+    {
+      "dataset": "qasper",
+      "pipeline": "bm25_rerank",
+      "family": "reranked",
+      "reader": "roberta_squad2",
+      "n_queries": 150,
+      "context_precision@5": 0.30044,
+      "context_recall@5": 0.37333,
+      "exact_match": 0.02667,
+      "token_f1": 0.05931,
+      "token_f1_ci_low": 0.03407,
+      "token_f1_ci_high": 0.09117,
+      "citation_f1": 0.16667,
+      "faithfulness": 0.96625,
+      "faithfulness_ci_low": 0.94992,
+      "faithfulness_ci_high": 0.97807,
+      "supported_claim_rate": 0.98667,
+      "rag_composite_hm": 0.11176,
+      "reader_latency_ms": 31.6,
+      "llm_cost_usd": 0.0
+    },
+    {
+      "dataset": "qasper",
+      "pipeline": "chunked_recursive_256_hybrid",
+      "family": "chunked",
+      "reader": "roberta_squad2",
+      "n_queries": 150,
+      "context_precision@5": 0.248,
+      "context_recall@5": 0.34,
+      "exact_match": 0.03333,
+      "token_f1": 0.06692,
+      "token_f1_ci_low": 0.039,
+      "token_f1_ci_high": 0.10336,
+      "citation_f1": 0.16,
+      "faithfulness": 0.97504,
+      "faithfulness_ci_low": 0.97143,
+      "faithfulness_ci_high": 0.97841,
+      "supported_claim_rate": 1.0,
+      "rag_composite_hm": 0.12524,
+      "reader_latency_ms": 30.28,
+      "llm_cost_usd": 0.0
+    },
+    {
+      "dataset": "qasper",
+      "pipeline": "oracle_gold_context",
+      "family": "oracle",
+      "reader": "roberta_squad2",
+      "n_queries": 150,
+      "context_precision@5": 1.0,
+      "context_recall@5": 1.0,
+      "exact_match": 0.1,
+      "token_f1": 0.28727,
+      "token_f1_ci_low": 0.22801,
+      "token_f1_ci_high": 0.34847,
+      "citation_f1": 1.0,
+      "faithfulness": 0.97297,
+      "faithfulness_ci_low": 0.96959,
+      "faithfulness_ci_high": 0.97618,
+      "supported_claim_rate": 1.0,
+      "rag_composite_hm": 0.44357,
+      "reader_latency_ms": 5.95,
+      "llm_cost_usd": 0.0
+    }
+  ],
+  "sample_answers": [
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5adcf48e5542992c1e3a24d4",
+      "question": "What Polish pioneer in watchmaking was an associate of Wincenty Gostkowski?",
+      "gold_answers": [
+        "Antoni Patek"
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "Antoni Patek and Adrien Philippe",
+      "supporting_statement": "Wincenty Gostkowski (March 29, 1807 – August 29, 1884) was a lawyer and associate of Antoni Patek and Adrien Philippe in the watchmaker Patek Philippe & Co.",
+      "cited_doc_ids": [
+        "hp_fe16e94fe12a"
+      ],
+      "token_f1": 0.5714,
+      "exact_match": 0.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9883,
+      "claims": [
+        {
+          "claim": "Wincenty Gostkowski (March 29, 1807 – August 29, 1884) was a lawyer and associate of Antoni Patek and Adrien Philippe in the watchmaker Patek Philippe & Co.",
+          "entailment_score": 0.9883,
+          "contradiction_score": 0.0015,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5ab487765542990594ba9c4e",
+      "question": "The USS Daedalus was named after an exiled Athenian representative of artists from which culture?",
+      "gold_answers": [
+        "Minoan civilization"
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "Minoan or Mykenaian",
+      "supporting_statement": "Named for Daedalus (in Greek mythology, an exiled Athenian who served in the courts of Minos and Kokalos, regarded as representative of artists and artisans of the later Minoan or Mykenaian age; imprisoned by Minos, he made wings to escape), she was the only U.S.",
+      "cited_doc_ids": [
+        "hp_866a2a0464b2"
+      ],
+      "token_f1": 0.4,
+      "exact_match": 0.0,
+      "context_recall@5": 0.5,
+      "faithfulness": 0.9842,
+      "claims": [
+        {
+          "claim": "Named for Daedalus (in Greek mythology, an exiled Athenian who served in the courts of Minos and Kokalos, regarded as representative of artists and artisans of the later Minoan or Mykenaian age; imprisoned by Minos, he made wings to escape), she was the only U.S.",
+          "entailment_score": 0.9842,
+          "contradiction_score": 0.0014,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5ae27df25542992decbdcd2a",
+      "question": "Were Max Jacob and Connie May Fowler both memoirists?",
+      "gold_answers": [
+        "no"
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "1944",
+      "supporting_statement": "Max Jacob (] ; 12 July 1876 – 5 March 1944) was a French poet, painter, writer, and critic.",
+      "cited_doc_ids": [
+        "hp_5601271a220a"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.5,
+      "faithfulness": 0.9583,
+      "claims": [
+        {
+          "claim": "Max Jacob (] ; 12 July 1876 – 5 March 1944) was a French poet, painter, writer, and critic.",
+          "entailment_score": 0.9583,
+          "contradiction_score": 0.0062,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5ae3eeb25542995dadf2425e",
+      "question": "Toni Braxton: Revealed was performed at a hotel and casino owned and operated by who?",
+      "gold_answers": [
+        "Caesars Entertainment Corporation"
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "The Showroom at the Flamingo Las Vegas",
+      "supporting_statement": "It was performed at The Showroom at the Flamingo Las Vegas until the announcement of its cancellation on April 6, 2008.",
+      "cited_doc_ids": [
+        "hp_d98ef0efa639"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.5,
+      "faithfulness": 0.982,
+      "claims": [
+        {
+          "claim": "It was performed at The Showroom at the Flamingo Las Vegas until the announcement of its cancellation on April 6, 2008.",
+          "entailment_score": 0.982,
+          "contradiction_score": 0.0036,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5a737fff554299623ed4abb9",
+      "question": "What was built near the residential neighborhood of Ramsay, Calgary in 1983?",
+      "gold_answers": [
+        "Scotiabank Saddledome"
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "Scotiabank Saddledome",
+      "supporting_statement": "Scotiabank Saddledome is a multi-use indoor arena in Calgary, Alberta, Canada.",
+      "cited_doc_ids": [
+        "hp_f7ea67de9a5a"
+      ],
+      "token_f1": 1.0,
+      "exact_match": 1.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9816,
+      "claims": [
+        {
+          "claim": "Scotiabank Saddledome is a multi-use indoor arena in Calgary, Alberta, Canada.",
+          "entailment_score": 0.9816,
+          "contradiction_score": 0.0029,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5ab294a6554299545a2cf9a6",
+      "question": "Who is the son of John Button under contract with as a driver?",
+      "gold_answers": [
+        "McLaren-Honda"
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "Jenson Alexander Lyons Button",
+      "supporting_statement": "Jenson Alexander Lyons Button {'1': \", '2': \", '3': \", '4': \"} (born 19 January 1980) is a British racing driver currently under contract with McLaren-Honda, as a reserve driver.",
+      "cited_doc_ids": [
+        "hp_632da2a065cb"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9516,
+      "claims": [
+        {
+          "claim": "Jenson Alexander Lyons Button {'1': \", '2': \", '3': \", '4': \"} (born 19 January 1980) is a British racing driver currently under contract with McLaren-Honda, as a reserve driver.",
+          "entailment_score": 0.9516,
+          "contradiction_score": 0.008,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5a76641e5542992d0ec060d8",
+      "question": "What American actress who died in 2011 starred in Fear Stalk?",
+      "gold_answers": [
+        "Sada Thompson"
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "Mary Ellen Trainor",
+      "supporting_statement": "Fear Stalk is a 1989 American made-for-television thriller drama film starring Jill Clayburgh, Stephen Macht, Lynne Thigpen, Sandy McPeak, Mary Ellen Trainor, Lorna Luft and Sada Thompson.",
+      "cited_doc_ids": [
+        "hp_878679e2a21e"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.5,
+      "faithfulness": 0.9507,
+      "claims": [
+        {
+          "claim": "Fear Stalk is a 1989 American made-for-television thriller drama film starring Jill Clayburgh, Stephen Macht, Lynne Thigpen, Sandy McPeak, Mary Ellen Trainor, Lorna Luft and Sada Thompson.",
+          "entailment_score": 0.9507,
+          "contradiction_score": 0.0182,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5adbe1a7554299438c868cc3",
+      "question": "What is the name of this Fortune 500 American company that operates a chain of retail home improvement stores that sponsored House Rules?",
+      "gold_answers": [
+        "Lowe's"
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "Lowe's Companies, Inc.",
+      "supporting_statement": "Lowe's Companies, Inc. is a Fortune 500 American company that operates a chain of retail home improvement and appliance stores in the United States, Canada, and Mexico.",
+      "cited_doc_ids": [
+        "hp_8f538169cd67"
+      ],
+      "token_f1": 0.5,
+      "exact_match": 0.0,
+      "context_recall@5": 0.5,
+      "faithfulness": 0.976,
+      "claims": [
+        {
+          "claim": "Lowe's Companies, Inc.",
+          "entailment_score": 0.9633,
+          "contradiction_score": 0.0087,
+          "supported": true
+        },
+        {
+          "claim": "is a Fortune 500 American company that operates a chain of retail home improvement and appliance stores in the United States, Canada, and Mexico.",
+          "entailment_score": 0.9887,
+          "contradiction_score": 0.0015,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5adcf48e5542992c1e3a24d4",
+      "question": "What Polish pioneer in watchmaking was an associate of Wincenty Gostkowski?",
+      "gold_answers": [
+        "Antoni Patek"
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "Antoni Patek and Adrien Philippe",
+      "supporting_statement": "Wincenty Gostkowski (March 29, 1807 – August 29, 1884) was a lawyer and associate of Antoni Patek and Adrien Philippe in the watchmaker Patek Philippe & Co.",
+      "cited_doc_ids": [
+        "hp_fe16e94fe12a"
+      ],
+      "token_f1": 0.5714,
+      "exact_match": 0.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9883,
+      "claims": [
+        {
+          "claim": "Wincenty Gostkowski (March 29, 1807 – August 29, 1884) was a lawyer and associate of Antoni Patek and Adrien Philippe in the watchmaker Patek Philippe & Co.",
+          "entailment_score": 0.9883,
+          "contradiction_score": 0.0015,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5ab487765542990594ba9c4e",
+      "question": "The USS Daedalus was named after an exiled Athenian representative of artists from which culture?",
+      "gold_answers": [
+        "Minoan civilization"
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "Minoan or Mykenaian",
+      "supporting_statement": "Named for Daedalus (in Greek mythology, an exiled Athenian who served in the courts of Minos and Kokalos, regarded as representative of artists and artisans of the later Minoan or Mykenaian age; imprisoned by Minos, he made wings to escape), she was the only U.S.",
+      "cited_doc_ids": [
+        "hp_866a2a0464b2"
+      ],
+      "token_f1": 0.4,
+      "exact_match": 0.0,
+      "context_recall@5": 0.5,
+      "faithfulness": 0.9842,
+      "claims": [
+        {
+          "claim": "Named for Daedalus (in Greek mythology, an exiled Athenian who served in the courts of Minos and Kokalos, regarded as representative of artists and artisans of the later Minoan or Mykenaian age; imprisoned by Minos, he made wings to escape), she was the only U.S.",
+          "entailment_score": 0.9842,
+          "contradiction_score": 0.0014,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5ae27df25542992decbdcd2a",
+      "question": "Were Max Jacob and Connie May Fowler both memoirists?",
+      "gold_answers": [
+        "no"
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "Connie May Fowler (born January 3, 1960 to parents of multi-cultural backgrounds) is an American novelist, essayist, memoirist",
+      "supporting_statement": "Connie May Fowler (born January 3, 1960 to parents of multi-cultural backgrounds) is an American novelist, essayist, memoirist, screenwriter, and poet.",
+      "cited_doc_ids": [
+        "hp_b6324bcee410"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9703,
+      "claims": [
+        {
+          "claim": "Connie May Fowler (born January 3, 1960 to parents of multi-cultural backgrounds) is an American novelist, essayist, memoirist, screenwriter, and poet.",
+          "entailment_score": 0.9703,
+          "contradiction_score": 0.0042,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5ae3eeb25542995dadf2425e",
+      "question": "Toni Braxton: Revealed was performed at a hotel and casino owned and operated by who?",
+      "gold_answers": [
+        "Caesars Entertainment Corporation"
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "Caesars Entertainment Corporation",
+      "supporting_statement": "It is owned and operated by Caesars Entertainment Corporation.",
+      "cited_doc_ids": [
+        "hp_15a0cba66e47"
+      ],
+      "token_f1": 1.0,
+      "exact_match": 1.0,
+      "context_recall@5": 0.5,
+      "faithfulness": 0.9933,
+      "claims": [
+        {
+          "claim": "It is owned and operated by Caesars Entertainment Corporation.",
+          "entailment_score": 0.9933,
+          "contradiction_score": 0.0008,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5a737fff554299623ed4abb9",
+      "question": "What was built near the residential neighborhood of Ramsay, Calgary in 1983?",
+      "gold_answers": [
+        "Scotiabank Saddledome"
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "Scotiabank Saddledome",
+      "supporting_statement": "Scotiabank Saddledome is a multi-use indoor arena in Calgary, Alberta, Canada.",
+      "cited_doc_ids": [
+        "hp_f7ea67de9a5a"
+      ],
+      "token_f1": 1.0,
+      "exact_match": 1.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9816,
+      "claims": [
+        {
+          "claim": "Scotiabank Saddledome is a multi-use indoor arena in Calgary, Alberta, Canada.",
+          "entailment_score": 0.9816,
+          "contradiction_score": 0.0029,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5ab294a6554299545a2cf9a6",
+      "question": "Who is the son of John Button under contract with as a driver?",
+      "gold_answers": [
+        "McLaren-Honda"
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "Jenson Alexander Lyons Button",
+      "supporting_statement": "Jenson Alexander Lyons Button {'1': \", '2': \", '3': \", '4': \"} (born 19 January 1980) is a British racing driver currently under contract with McLaren-Honda, as a reserve driver.",
+      "cited_doc_ids": [
+        "hp_632da2a065cb"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9515,
+      "claims": [
+        {
+          "claim": "Jenson Alexander Lyons Button {'1': \", '2': \", '3': \", '4': \"} (born 19 January 1980) is a British racing driver currently under contract with McLaren-Honda, as a reserve driver.",
+          "entailment_score": 0.9515,
+          "contradiction_score": 0.0081,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5a76641e5542992d0ec060d8",
+      "question": "What American actress who died in 2011 starred in Fear Stalk?",
+      "gold_answers": [
+        "Sada Thompson"
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "Mary Ellen Trainor",
+      "supporting_statement": "Fear Stalk is a 1989 American made-for-television thriller drama film starring Jill Clayburgh, Stephen Macht, Lynne Thigpen, Sandy McPeak, Mary Ellen Trainor, Lorna Luft and Sada Thompson.",
+      "cited_doc_ids": [
+        "hp_878679e2a21e"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.5,
+      "faithfulness": 0.9507,
+      "claims": [
+        {
+          "claim": "Fear Stalk is a 1989 American made-for-television thriller drama film starring Jill Clayburgh, Stephen Macht, Lynne Thigpen, Sandy McPeak, Mary Ellen Trainor, Lorna Luft and Sada Thompson.",
+          "entailment_score": 0.9507,
+          "contradiction_score": 0.0182,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5adbe1a7554299438c868cc3",
+      "question": "What is the name of this Fortune 500 American company that operates a chain of retail home improvement stores that sponsored House Rules?",
+      "gold_answers": [
+        "Lowe's"
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "Lowe's",
+      "supporting_statement": "The show was sponsored by Lowe's.",
+      "cited_doc_ids": [
+        "hp_1c5ceb7ed64b"
+      ],
+      "token_f1": 1.0,
+      "exact_match": 1.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9942,
+      "claims": [
+        {
+          "claim": "The show was sponsored by Lowe's.",
+          "entailment_score": 0.9942,
+          "contradiction_score": 0.0005,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5adcf48e5542992c1e3a24d4",
+      "question": "What Polish pioneer in watchmaking was an associate of Wincenty Gostkowski?",
+      "gold_answers": [
+        "Antoni Patek"
+      ],
+      "pipeline": "finetuned_hybrid_ce",
+      "family": "finetuned",
+      "answer": "Antoni Patek and Adrien Philippe",
+      "supporting_statement": "Wincenty Gostkowski (March 29, 1807 – August 29, 1884) was a lawyer and associate of Antoni Patek and Adrien Philippe in the watchmaker Patek Philippe & Co.",
+      "cited_doc_ids": [
+        "hp_fe16e94fe12a"
+      ],
+      "token_f1": 0.5714,
+      "exact_match": 0.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9883,
+      "claims": [
+        {
+          "claim": "Wincenty Gostkowski (March 29, 1807 – August 29, 1884) was a lawyer and associate of Antoni Patek and Adrien Philippe in the watchmaker Patek Philippe & Co.",
+          "entailment_score": 0.9883,
+          "contradiction_score": 0.0015,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5ab487765542990594ba9c4e",
+      "question": "The USS Daedalus was named after an exiled Athenian representative of artists from which culture?",
+      "gold_answers": [
+        "Minoan civilization"
+      ],
+      "pipeline": "finetuned_hybrid_ce",
+      "family": "finetuned",
+      "answer": "Minoan or Mykenaian",
+      "supporting_statement": "Named for Daedalus (in Greek mythology, an exiled Athenian who served in the courts of Minos and Kokalos, regarded as representative of artists and artisans of the later Minoan or Mykenaian age; imprisoned by Minos, he made wings to escape), she was the only U.S.",
+      "cited_doc_ids": [
+        "hp_866a2a0464b2"
+      ],
+      "token_f1": 0.4,
+      "exact_match": 0.0,
+      "context_recall@5": 0.5,
+      "faithfulness": 0.9842,
+      "claims": [
+        {
+          "claim": "Named for Daedalus (in Greek mythology, an exiled Athenian who served in the courts of Minos and Kokalos, regarded as representative of artists and artisans of the later Minoan or Mykenaian age; imprisoned by Minos, he made wings to escape), she was the only U.S.",
+          "entailment_score": 0.9842,
+          "contradiction_score": 0.0014,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5ae27df25542992decbdcd2a",
+      "question": "Were Max Jacob and Connie May Fowler both memoirists?",
+      "gold_answers": [
+        "no"
+      ],
+      "pipeline": "finetuned_hybrid_ce",
+      "family": "finetuned",
+      "answer": "Connie May Fowler (born January 3, 1960 to parents of multi-cultural backgrounds) is an American novelist, essayist, memoirist",
+      "supporting_statement": "Connie May Fowler (born January 3, 1960 to parents of multi-cultural backgrounds) is an American novelist, essayist, memoirist, screenwriter, and poet.",
+      "cited_doc_ids": [
+        "hp_b6324bcee410"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9703,
+      "claims": [
+        {
+          "claim": "Connie May Fowler (born January 3, 1960 to parents of multi-cultural backgrounds) is an American novelist, essayist, memoirist, screenwriter, and poet.",
+          "entailment_score": 0.9703,
+          "contradiction_score": 0.0042,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5ae3eeb25542995dadf2425e",
+      "question": "Toni Braxton: Revealed was performed at a hotel and casino owned and operated by who?",
+      "gold_answers": [
+        "Caesars Entertainment Corporation"
+      ],
+      "pipeline": "finetuned_hybrid_ce",
+      "family": "finetuned",
+      "answer": "Caesars Entertainment Corporation",
+      "supporting_statement": "It is owned and operated by Caesars Entertainment Corporation.",
+      "cited_doc_ids": [
+        "hp_15a0cba66e47"
+      ],
+      "token_f1": 1.0,
+      "exact_match": 1.0,
+      "context_recall@5": 0.5,
+      "faithfulness": 0.9933,
+      "claims": [
+        {
+          "claim": "It is owned and operated by Caesars Entertainment Corporation.",
+          "entailment_score": 0.9933,
+          "contradiction_score": 0.0008,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5a737fff554299623ed4abb9",
+      "question": "What was built near the residential neighborhood of Ramsay, Calgary in 1983?",
+      "gold_answers": [
+        "Scotiabank Saddledome"
+      ],
+      "pipeline": "finetuned_hybrid_ce",
+      "family": "finetuned",
+      "answer": "Scotiabank Saddledome",
+      "supporting_statement": "Scotiabank Saddledome is a multi-use indoor arena in Calgary, Alberta, Canada.",
+      "cited_doc_ids": [
+        "hp_f7ea67de9a5a"
+      ],
+      "token_f1": 1.0,
+      "exact_match": 1.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9816,
+      "claims": [
+        {
+          "claim": "Scotiabank Saddledome is a multi-use indoor arena in Calgary, Alberta, Canada.",
+          "entailment_score": 0.9816,
+          "contradiction_score": 0.0029,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5ab294a6554299545a2cf9a6",
+      "question": "Who is the son of John Button under contract with as a driver?",
+      "gold_answers": [
+        "McLaren-Honda"
+      ],
+      "pipeline": "finetuned_hybrid_ce",
+      "family": "finetuned",
+      "answer": "Jenson Alexander Lyons Button",
+      "supporting_statement": "Jenson Alexander Lyons Button {'1': \", '2': \", '3': \", '4': \"} (born 19 January 1980) is a British racing driver currently under contract with McLaren-Honda, as a reserve driver.",
+      "cited_doc_ids": [
+        "hp_632da2a065cb"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9516,
+      "claims": [
+        {
+          "claim": "Jenson Alexander Lyons Button {'1': \", '2': \", '3': \", '4': \"} (born 19 January 1980) is a British racing driver currently under contract with McLaren-Honda, as a reserve driver.",
+          "entailment_score": 0.9516,
+          "contradiction_score": 0.008,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5a76641e5542992d0ec060d8",
+      "question": "What American actress who died in 2011 starred in Fear Stalk?",
+      "gold_answers": [
+        "Sada Thompson"
+      ],
+      "pipeline": "finetuned_hybrid_ce",
+      "family": "finetuned",
+      "answer": "Sarah Paulson",
+      "supporting_statement": "Martha Marcy May Marlene is a 2011 American thriller drama film written and directed by Sean Durkin, and starring Elizabeth Olsen, John Hawkes, Sarah Paulson, and Hugh Dancy.",
+      "cited_doc_ids": [
+        "hp_a1be07c3283e"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.5,
+      "faithfulness": 0.9639,
+      "claims": [
+        {
+          "claim": "Martha Marcy May Marlene is a 2011 American thriller drama film written and directed by Sean Durkin, and starring Elizabeth Olsen, John Hawkes, Sarah Paulson, and Hugh Dancy.",
+          "entailment_score": 0.9639,
+          "contradiction_score": 0.0083,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "hotpotqa",
+      "licence": "CC BY-SA 4.0 (Yang et al., 2018)",
+      "query_id": "5adbe1a7554299438c868cc3",
+      "question": "What is the name of this Fortune 500 American company that operates a chain of retail home improvement stores that sponsored House Rules?",
+      "gold_answers": [
+        "Lowe's"
+      ],
+      "pipeline": "finetuned_hybrid_ce",
+      "family": "finetuned",
+      "answer": "Lowe's Companies, Inc.",
+      "supporting_statement": "Lowe's Companies, Inc. is a Fortune 500 American company that operates a chain of retail home improvement and appliance stores in the United States, Canada, and Mexico.",
+      "cited_doc_ids": [
+        "hp_8f538169cd67"
+      ],
+      "token_f1": 0.5,
+      "exact_match": 0.0,
+      "context_recall@5": 0.5,
+      "faithfulness": 0.9759,
+      "claims": [
+        {
+          "claim": "Lowe's Companies, Inc.",
+          "entailment_score": 0.9632,
+          "contradiction_score": 0.0087,
+          "supported": true
+        },
+        {
+          "claim": "is a Fortune 500 American company that operates a chain of retail home improvement and appliance stores in the United States, Canada, and Mexico.",
+          "entailment_score": 0.9887,
+          "contradiction_score": 0.0015,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1811.01183__1397b1c51f722a4ee2b6c64dc9fc6afc8bd3e880",
+      "question": "What is a study descriptor?",
+      "gold_answers": [
+        "Study descriptor is a set of structured data elements extracted from a publication text that contains specific expert knowledge pertaining to domain topics."
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "dimensional or categorical",
+      "supporting_statement": "dimensional or categorical).",
+      "cited_doc_ids": [
+        "qasper_2003.07996"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9673,
+      "claims": [
+        {
+          "claim": "dimensional or categorical).",
+          "entailment_score": 0.9673,
+          "contradiction_score": 0.0117,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1805.09960__74a17eb3bf1d4f36e2db1459a342c529b9785f6e",
+      "question": "what were the evaluation metrics?",
+      "gold_answers": [
+        "BLEU",
+        "BLEU"
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "model pre-training and reinforcement learning",
+      "supporting_statement": "We investigate several automated metrics to measure the different properties of Curious Questions, and experiment different approaches on the Curiosity-driven Question Generation task, including model pre-training and reinforcement learning.",
+      "cited_doc_ids": [
+        "qasper_1911.03350"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9752,
+      "claims": [
+        {
+          "claim": "We investigate several automated metrics to measure the different properties of Curious Questions, and experiment different approaches on the Curiosity-driven Question Generation task, including model pre-training and reinforcement learning.",
+          "entailment_score": 0.9752,
+          "contradiction_score": 0.0061,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1611.06322__2974237446d04da33b78ce6d22a477cdf80877b7",
+      "question": "How do they define rumors?",
+      "gold_answers": [
+        "the presence of information unconfirmed by the official media is construed as an indication of being a rumour.",
+        "information of doubtful or unconfirmed truth"
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "social media (rumors detection",
+      "supporting_statement": "Several approaches have been proposed for news verification, whether in social media (rumors detection) BIBREF0, BIBREF1, BIBREF2, BIBREF3, BIBREF4, or in news claims BIBREF5, BIBREF6, BIBREF7, BIBREF8.",
+      "cited_doc_ids": [
+        "qasper_1910.06592"
+      ],
+      "token_f1": 0.1111,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9753,
+      "claims": [
+        {
+          "claim": "Several approaches have been proposed for news verification, whether in social media (rumors detection) BIBREF0, BIBREF1, BIBREF2, BIBREF3, BIBREF4, or in news claims BIBREF5, BIBREF6, BIBREF7, BIBREF8.",
+          "entailment_score": 0.9753,
+          "contradiction_score": 0.0052,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1908.07491__82f8843b59668567bba09fc8f93963ca7d1fe107",
+      "question": "what is the size of the introduced dataset?",
+      "gold_answers": [
+        "608 controversial Wikipedia concepts 3561 concepts",
+        "About 1216 in dataset II, 3561 in dataset III."
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "DROP BIBREF3",
+      "supporting_statement": "With models reaching human performance on the popular SQuAD dataset BIBREF0, and with much of the most popular reading comprehension datasets having been solved BIBREF1, BIBREF2, a new dataset, DROP BIBREF3, was recently published.",
+      "cited_doc_ids": [
+        "qasper_1909.13375"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9097,
+      "claims": [
+        {
+          "claim": "With models reaching human performance on the popular SQuAD dataset BIBREF0, and with much of the most popular reading comprehension datasets having been solved BIBREF1, BIBREF2, a new dataset, DROP BIBREF3, was recently published.",
+          "entailment_score": 0.9097,
+          "contradiction_score": 0.0249,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1711.04964__8d3f79620592d040f9f055b4fce0f73cc45aab63",
+      "question": "How much improvement is given on RACE by their introduced approach?",
+      "gold_answers": [
+        "7.3% on RACE-M and 1.5% on RACE-H",
+        "1.6%"
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "DFNs",
+      "supporting_statement": "Experiments show that DFNs achieve the best result reported on RACE, a challenging MRC dataset that contains real human reading questions in a wide variety of types.",
+      "cited_doc_ids": [
+        "qasper_1711.04964"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9897,
+      "claims": [
+        {
+          "claim": "Experiments show that DFNs achieve the best result reported on RACE, a challenging MRC dataset that contains real human reading questions in a wide variety of types.",
+          "entailment_score": 0.9897,
+          "contradiction_score": 0.0015,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "2004.02401__230f127e83ac62dd65fccf6b1a4960cf0f7316c7",
+      "question": "How are experiments designed to measure impact on performance by different choices?",
+      "gold_answers": [
+        "CLR is selected by the range test Shrink strategy is applied when examining the effects of CLR in training NMT The optimizers (Adam and SGD) are assigned with two options: 1) without shrink (as “nshrink\"); 2) with shrink at a rate of 0.5 (“yshrink\")",
+        "The learning rate boundary of the CLR is selected by the range test (shown in Figure FIGREF7). The base and maximal learning rates adopted in this study are presented in Table TABREF13. Shrink strategy is applied when examining the effects of CLR in training NMT. The optimizers (Adam and SGD) are assigned with two options: 1) without shrink (as “nshrink\"); 2) with shrink at a rate of 0.5 (“yshrink\"), which means the maximal learning rate for each cycle is reduced at a decay rate of 0.5."
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "non-diagram, multiple choice part, for a hidden, held-out test set) is shown in Figure FIGREF6",
+      "supporting_statement": "The metric progress of the Aristo system on the Regents 8th Grade exams (non-diagram, multiple choice part, for a hidden, held-out test set) is shown in Figure FIGREF6.",
+      "cited_doc_ids": [
+        "qasper_1909.01958"
+      ],
+      "token_f1": 0.1319,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9658,
+      "claims": [
+        {
+          "claim": "The metric progress of the Aristo system on the Regents 8th Grade exams (non-diagram, multiple choice part, for a hidden, held-out test set) is shown in Figure FIGREF6.",
+          "entailment_score": 0.9658,
+          "contradiction_score": 0.0081,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1902.10246__4367617c0b8c9f33051016e8d4fbb44831c54d0f",
+      "question": "What is the state-of-the-art model?",
+      "gold_answers": [
+        "BIBREF4",
+        "LSTM"
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "monolingual ID",
+      "supporting_statement": "It is important to note that our aim is not to outperform state-of-the-art models in monolingual ID but to investigate which of the monolingual architectures (neural or feature-based) can achieve comparable results with existing systems.",
+      "cited_doc_ids": [
+        "qasper_2002.02427"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9943,
+      "claims": [
+        {
+          "claim": "It is important to note that our aim is not to outperform state-of-the-art models in monolingual ID but to investigate which of the monolingual architectures (neural or feature-based) can achieve comparable results with existing systems.",
+          "entailment_score": 0.9943,
+          "contradiction_score": 0.001,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1707.07568__55612e92791296baf18013d2c8dd0474f35af770",
+      "question": "What questions were asked in the annotation process?",
+      "gold_answers": [
+        "determine entities and annotate them based on the description that matched the type of entity",
+        "Identify the entities occurring in the dataset and annotate them with one of the 13 possible types."
+      ],
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "answer": "Arg2-as-detail and Result+SpeechAct respectively. Therefore, when there are subsequent texts related to a question or a sequence of questions",
+      "supporting_statement": "Here, two implicit relations were annotated for this example, and the senses are Arg2-as-detail and Result+SpeechAct respectively. Therefore, when there are subsequent texts related to a question or a sequence of questions, we would not just annotated them as Hypophora but had to do such analysis as what we did for the examples shown.",
+      "cited_doc_ids": [
+        "qasper_2003.04032"
+      ],
+      "token_f1": 0.1333,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9954,
+      "claims": [
+        {
+          "claim": "Here, two implicit relations were annotated for this example, and the senses are Arg2-as-detail and Result+SpeechAct respectively.",
+          "entailment_score": 0.9936,
+          "contradiction_score": 0.0002,
+          "supported": true
+        },
+        {
+          "claim": "Therefore, when there are subsequent texts related to a question or a sequence of questions, we would not just annotated them as Hypophora but had to do such analysis as what we did for the examples shown.",
+          "entailment_score": 0.9972,
+          "contradiction_score": 0.0004,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1811.01183__1397b1c51f722a4ee2b6c64dc9fc6afc8bd3e880",
+      "question": "What is a study descriptor?",
+      "gold_answers": [
+        "Study descriptor is a set of structured data elements extracted from a publication text that contains specific expert knowledge pertaining to domain topics."
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "dimensional or categorical",
+      "supporting_statement": "dimensional or categorical).",
+      "cited_doc_ids": [
+        "qasper_2003.07996"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9673,
+      "claims": [
+        {
+          "claim": "dimensional or categorical).",
+          "entailment_score": 0.9673,
+          "contradiction_score": 0.0117,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1805.09960__74a17eb3bf1d4f36e2db1459a342c529b9785f6e",
+      "question": "what were the evaluation metrics?",
+      "gold_answers": [
+        "BLEU",
+        "BLEU"
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "precision, recall, F-score or classification error",
+      "supporting_statement": "Do standard evaluation metrics like precision, recall, F-score or classification error; and more important, evaluating an automatic system against a unique reference is enough to conclude how well a SBD system is performing given the final application of the transcript?",
+      "cited_doc_ids": [
+        "qasper_1808.08850"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.7792,
+      "claims": [
+        {
+          "claim": "Do standard evaluation metrics like precision, recall, F-score or classification error; and more important, evaluating an automatic system against a unique reference is enough to conclude how well a SBD system is performing given the final application of the transcript?",
+          "entailment_score": 0.7792,
+          "contradiction_score": 0.0749,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1611.06322__2974237446d04da33b78ce6d22a477cdf80877b7",
+      "question": "How do they define rumors?",
+      "gold_answers": [
+        "the presence of information unconfirmed by the official media is construed as an indication of being a rumour.",
+        "information of doubtful or unconfirmed truth"
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "social media (rumors detection",
+      "supporting_statement": "Several approaches have been proposed for news verification, whether in social media (rumors detection) BIBREF0, BIBREF1, BIBREF2, BIBREF3, BIBREF4, or in news claims BIBREF5, BIBREF6, BIBREF7, BIBREF8.",
+      "cited_doc_ids": [
+        "qasper_1910.06592"
+      ],
+      "token_f1": 0.1111,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9753,
+      "claims": [
+        {
+          "claim": "Several approaches have been proposed for news verification, whether in social media (rumors detection) BIBREF0, BIBREF1, BIBREF2, BIBREF3, BIBREF4, or in news claims BIBREF5, BIBREF6, BIBREF7, BIBREF8.",
+          "entailment_score": 0.9753,
+          "contradiction_score": 0.0052,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1908.07491__82f8843b59668567bba09fc8f93963ca7d1fe107",
+      "question": "what is the size of the introduced dataset?",
+      "gold_answers": [
+        "608 controversial Wikipedia concepts 3561 concepts",
+        "About 1216 in dataset II, 3561 in dataset III."
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "DROP BIBREF3",
+      "supporting_statement": "With models reaching human performance on the popular SQuAD dataset BIBREF0, and with much of the most popular reading comprehension datasets having been solved BIBREF1, BIBREF2, a new dataset, DROP BIBREF3, was recently published.",
+      "cited_doc_ids": [
+        "qasper_1909.13375"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9097,
+      "claims": [
+        {
+          "claim": "With models reaching human performance on the popular SQuAD dataset BIBREF0, and with much of the most popular reading comprehension datasets having been solved BIBREF1, BIBREF2, a new dataset, DROP BIBREF3, was recently published.",
+          "entailment_score": 0.9097,
+          "contradiction_score": 0.0249,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1711.04964__8d3f79620592d040f9f055b4fce0f73cc45aab63",
+      "question": "How much improvement is given on RACE by their introduced approach?",
+      "gold_answers": [
+        "7.3% on RACE-M and 1.5% on RACE-H",
+        "1.6%"
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "DFNs",
+      "supporting_statement": "Experiments show that DFNs achieve the best result reported on RACE, a challenging MRC dataset that contains real human reading questions in a wide variety of types.",
+      "cited_doc_ids": [
+        "qasper_1711.04964"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9897,
+      "claims": [
+        {
+          "claim": "Experiments show that DFNs achieve the best result reported on RACE, a challenging MRC dataset that contains real human reading questions in a wide variety of types.",
+          "entailment_score": 0.9897,
+          "contradiction_score": 0.0015,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "2004.02401__230f127e83ac62dd65fccf6b1a4960cf0f7316c7",
+      "question": "How are experiments designed to measure impact on performance by different choices?",
+      "gold_answers": [
+        "CLR is selected by the range test Shrink strategy is applied when examining the effects of CLR in training NMT The optimizers (Adam and SGD) are assigned with two options: 1) without shrink (as “nshrink\"); 2) with shrink at a rate of 0.5 (“yshrink\")",
+        "The learning rate boundary of the CLR is selected by the range test (shown in Figure FIGREF7). The base and maximal learning rates adopted in this study are presented in Table TABREF13. Shrink strategy is applied when examining the effects of CLR in training NMT. The optimizers (Adam and SGD) are assigned with two options: 1) without shrink (as “nshrink\"); 2) with shrink at a rate of 0.5 (“yshrink\"), which means the maximal learning rate for each cycle is reduced at a decay rate of 0.5."
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "non-diagram, multiple choice part, for a hidden, held-out test set) is shown in Figure FIGREF6",
+      "supporting_statement": "The metric progress of the Aristo system on the Regents 8th Grade exams (non-diagram, multiple choice part, for a hidden, held-out test set) is shown in Figure FIGREF6.",
+      "cited_doc_ids": [
+        "qasper_1909.01958"
+      ],
+      "token_f1": 0.1319,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9658,
+      "claims": [
+        {
+          "claim": "The metric progress of the Aristo system on the Regents 8th Grade exams (non-diagram, multiple choice part, for a hidden, held-out test set) is shown in Figure FIGREF6.",
+          "entailment_score": 0.9658,
+          "contradiction_score": 0.0081,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1902.10246__4367617c0b8c9f33051016e8d4fbb44831c54d0f",
+      "question": "What is the state-of-the-art model?",
+      "gold_answers": [
+        "BIBREF4",
+        "LSTM"
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "monolingual ID",
+      "supporting_statement": "It is important to note that our aim is not to outperform state-of-the-art models in monolingual ID but to investigate which of the monolingual architectures (neural or feature-based) can achieve comparable results with existing systems.",
+      "cited_doc_ids": [
+        "qasper_2002.02427"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9943,
+      "claims": [
+        {
+          "claim": "It is important to note that our aim is not to outperform state-of-the-art models in monolingual ID but to investigate which of the monolingual architectures (neural or feature-based) can achieve comparable results with existing systems.",
+          "entailment_score": 0.9943,
+          "contradiction_score": 0.001,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1707.07568__55612e92791296baf18013d2c8dd0474f35af770",
+      "question": "What questions were asked in the annotation process?",
+      "gold_answers": [
+        "determine entities and annotate them based on the description that matched the type of entity",
+        "Identify the entities occurring in the dataset and annotate them with one of the 13 possible types."
+      ],
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "answer": "Arg2-as-detail and Result+SpeechAct respectively. Therefore, when there are subsequent texts related to a question or a sequence of questions",
+      "supporting_statement": "Here, two implicit relations were annotated for this example, and the senses are Arg2-as-detail and Result+SpeechAct respectively. Therefore, when there are subsequent texts related to a question or a sequence of questions, we would not just annotated them as Hypophora but had to do such analysis as what we did for the examples shown.",
+      "cited_doc_ids": [
+        "qasper_2003.04032"
+      ],
+      "token_f1": 0.1333,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9954,
+      "claims": [
+        {
+          "claim": "Here, two implicit relations were annotated for this example, and the senses are Arg2-as-detail and Result+SpeechAct respectively.",
+          "entailment_score": 0.9936,
+          "contradiction_score": 0.0002,
+          "supported": true
+        },
+        {
+          "claim": "Therefore, when there are subsequent texts related to a question or a sequence of questions, we would not just annotated them as Hypophora but had to do such analysis as what we did for the examples shown.",
+          "entailment_score": 0.9972,
+          "contradiction_score": 0.0004,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1811.01183__1397b1c51f722a4ee2b6c64dc9fc6afc8bd3e880",
+      "question": "What is a study descriptor?",
+      "gold_answers": [
+        "Study descriptor is a set of structured data elements extracted from a publication text that contains specific expert knowledge pertaining to domain topics."
+      ],
+      "pipeline": "chunked_recursive_256_hybrid",
+      "family": "chunked",
+      "answer": "full texts",
+      "supporting_statement": "Identifying and extracting data elements such as study descriptors in publication full texts is a critical yet manual and labor-intensive step required in a number of tasks.",
+      "cited_doc_ids": [
+        "qasper_1811.01183"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9743,
+      "claims": [
+        {
+          "claim": "Identifying and extracting data elements such as study descriptors in publication full texts is a critical yet manual and labor-intensive step required in a number of tasks.",
+          "entailment_score": 0.9743,
+          "contradiction_score": 0.0023,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1805.09960__74a17eb3bf1d4f36e2db1459a342c529b9785f6e",
+      "question": "what were the evaluation metrics?",
+      "gold_answers": [
+        "BLEU",
+        "BLEU"
+      ],
+      "pipeline": "chunked_recursive_256_hybrid",
+      "family": "chunked",
+      "answer": "BLEU and ROUGE -- the most popular metrics used to assess reference summaries against hypothesis summaries",
+      "supporting_statement": "We review three limitations of BLEU and ROUGE -- the most popular metrics used to assess reference summaries against hypothesis summaries, come up with criteria for what a good metric should behave like and propose concrete ways to use recent Transformers-based Language Models to assess reference summaries against hypothesis summaries.",
+      "cited_doc_ids": [
+        "qasper_1909.09268"
+      ],
+      "token_f1": 0.1333,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9846,
+      "claims": [
+        {
+          "claim": "We review three limitations of BLEU and ROUGE -- the most popular metrics used to assess reference summaries against hypothesis summaries, come up with criteria for what a good metric should behave like and propose concrete ways to use recent Transformers-based Language Models to assess reference su",
+          "entailment_score": 0.9846,
+          "contradiction_score": 0.0023,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1611.06322__2974237446d04da33b78ce6d22a477cdf80877b7",
+      "question": "How do they define rumors?",
+      "gold_answers": [
+        "the presence of information unconfirmed by the official media is construed as an indication of being a rumour.",
+        "information of doubtful or unconfirmed truth"
+      ],
+      "pipeline": "chunked_recursive_256_hybrid",
+      "family": "chunked",
+      "answer": "information of doubtful or unconfirmed truth",
+      "supporting_statement": "The Cambridge dictionary, defines a rumour as information of doubtful or unconfirmed truth.",
+      "cited_doc_ids": [
+        "qasper_1611.06322"
+      ],
+      "token_f1": 1.0,
+      "exact_match": 1.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9613,
+      "claims": [
+        {
+          "claim": "The Cambridge dictionary, defines a rumour as information of doubtful or unconfirmed truth.",
+          "entailment_score": 0.9613,
+          "contradiction_score": 0.0097,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1908.07491__82f8843b59668567bba09fc8f93963ca7d1fe107",
+      "question": "what is the size of the introduced dataset?",
+      "gold_answers": [
+        "608 controversial Wikipedia concepts 3561 concepts",
+        "About 1216 in dataset II, 3561 in dataset III."
+      ],
+      "pipeline": "chunked_recursive_256_hybrid",
+      "family": "chunked",
+      "answer": "100k tweets",
+      "supporting_statement": "BIBREF14 introduce a large Twitter dataset with 100k tweets.",
+      "cited_doc_ids": [
+        "qasper_1909.04251"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9847,
+      "claims": [
+        {
+          "claim": "BIBREF14 introduce a large Twitter dataset with 100k tweets.",
+          "entailment_score": 0.9847,
+          "contradiction_score": 0.0028,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1711.04964__8d3f79620592d040f9f055b4fce0f73cc45aab63",
+      "question": "How much improvement is given on RACE by their introduced approach?",
+      "gold_answers": [
+        "7.3% on RACE-M and 1.5% on RACE-H",
+        "1.6%"
+      ],
+      "pipeline": "chunked_recursive_256_hybrid",
+      "family": "chunked",
+      "answer": "DFNs",
+      "supporting_statement": "Experiments show that DFNs achieve the best result reported on RACE, a challenging MRC dataset that contains real human reading questions in a wide variety of types.",
+      "cited_doc_ids": [
+        "qasper_1711.04964"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 1.0,
+      "faithfulness": 0.9897,
+      "claims": [
+        {
+          "claim": "Experiments show that DFNs achieve the best result reported on RACE, a challenging MRC dataset that contains real human reading questions in a wide variety of types.",
+          "entailment_score": 0.9897,
+          "contradiction_score": 0.0015,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "2004.02401__230f127e83ac62dd65fccf6b1a4960cf0f7316c7",
+      "question": "How are experiments designed to measure impact on performance by different choices?",
+      "gold_answers": [
+        "CLR is selected by the range test Shrink strategy is applied when examining the effects of CLR in training NMT The optimizers (Adam and SGD) are assigned with two options: 1) without shrink (as “nshrink\"); 2) with shrink at a rate of 0.5 (“yshrink\")",
+        "The learning rate boundary of the CLR is selected by the range test (shown in Figure FIGREF7). The base and maximal learning rates adopted in this study are presented in Table TABREF13. Shrink strategy is applied when examining the effects of CLR in training NMT. The optimizers (Adam and SGD) are assigned with two options: 1) without shrink (as “nshrink\"); 2) with shrink at a rate of 0.5 (“yshrink\"), which means the maximal learning rate for each cycle is reduced at a decay rate of 0.5."
+      ],
+      "pipeline": "chunked_recursive_256_hybrid",
+      "family": "chunked",
+      "answer": "hyperparameter optimizations",
+      "supporting_statement": "How much performance gain is due to certain system design choices and hyperparameter optimizations?",
+      "cited_doc_ids": [
+        "qasper_1806.04330"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9681,
+      "claims": [
+        {
+          "claim": "How much performance gain is due to certain system design choices and hyperparameter optimizations?",
+          "entailment_score": 0.9681,
+          "contradiction_score": 0.0046,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1902.10246__4367617c0b8c9f33051016e8d4fbb44831c54d0f",
+      "question": "What is the state-of-the-art model?",
+      "gold_answers": [
+        "BIBREF4",
+        "LSTM"
+      ],
+      "pipeline": "chunked_recursive_256_hybrid",
+      "family": "chunked",
+      "answer": "general knowledge about word definitions and general taxonomic reasoning",
+      "supporting_statement": "To investigate this, we introduce several new challenge tasks that probe whether state-of-the-art QA models have general knowledge about word definitions and general taxonomic reasoning, both of which are fundamental to more complex forms of reasoning and are widespread in benchmark datasets.",
+      "cited_doc_ids": [
+        "qasper_1912.13337"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9587,
+      "claims": [
+        {
+          "claim": "To investigate this, we introduce several new challenge tasks that probe whether state-of-the-art QA models have general knowledge about word definitions and general taxonomic reasoning, both of which are fundamental to more complex forms of reasoning and are widespread in benchmark datasets.",
+          "entailment_score": 0.9587,
+          "contradiction_score": 0.0086,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "dataset": "qasper",
+      "licence": "CC BY 4.0 (Dasigi et al., 2021)",
+      "query_id": "1707.07568__55612e92791296baf18013d2c8dd0474f35af770",
+      "question": "What questions were asked in the annotation process?",
+      "gold_answers": [
+        "determine entities and annotate them based on the description that matched the type of entity",
+        "Identify the entities occurring in the dataset and annotate them with one of the 13 possible types."
+      ],
+      "pipeline": "chunked_recursive_256_hybrid",
+      "family": "chunked",
+      "answer": "binary (0/1) answer",
+      "supporting_statement": "The annotators were asked to annotate each aspect with a binary (0/1) answer.",
+      "cited_doc_ids": [
+        "qasper_1911.09247"
+      ],
+      "token_f1": 0.0,
+      "exact_match": 0.0,
+      "context_recall@5": 0.0,
+      "faithfulness": 0.9809,
+      "claims": [
+        {
+          "claim": "The annotators were asked to annotate each aspect with a binary (0/1) answer.",
+          "entailment_score": 0.9809,
+          "contradiction_score": 0.004,
+          "supported": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "main_grid_anova": {
+    "target": "ndcg@10",
+    "r_squared": 0.9736,
+    "n_configs": 85,
+    "dataset_variance_share": 0.9612,
+    "residual_within_dataset_share": 0.68768,
+    "factors": [
+      {
+        "knob": "retriever",
+        "sum_sq": 0.024142,
+        "eta_sq_total": 0.00615,
+        "eta_sq_within_dataset": 0.15855,
+        "partial_eta_sq": 0.18736,
+        "f_stat": 3.274,
+        "p_value": 0.010221
+      },
+      {
+        "knob": "fusion",
+        "sum_sq": 0.014147,
+        "eta_sq_total": 0.00361,
+        "eta_sq_within_dataset": 0.09291,
+        "partial_eta_sq": 0.11902,
+        "f_stat": 3.197,
+        "p_value": 0.028508
+      },
+      {
+        "knob": "reranker",
+        "sum_sq": 0.009267,
+        "eta_sq_total": 0.00236,
+        "eta_sq_within_dataset": 0.06086,
+        "partial_eta_sq": 0.08131,
+        "f_stat": 6.284,
+        "p_value": 0.014477
+      }
+    ]
+  },
+  "qasper_chunking_anova": {
+    "target": "ndcg@10",
+    "r_squared": 0.98922,
+    "n_configs": 18,
+    "dataset_variance_share": 0.0,
+    "residual_within_dataset_share": 0.01078,
+    "factors": [
+      {
+        "knob": "retriever",
+        "sum_sq": 0.026305,
+        "eta_sq_total": 0.97686,
+        "eta_sq_within_dataset": 0.97686,
+        "partial_eta_sq": 0.98909,
+        "f_stat": 543.876,
+        "p_value": 0.0
+      },
+      {
+        "knob": "chunk_size",
+        "sum_sq": 0.000286,
+        "eta_sq_total": 0.01062,
+        "eta_sq_within_dataset": 0.01062,
+        "partial_eta_sq": 0.49632,
+        "f_stat": 5.912,
+        "p_value": 0.016327
+      },
+      {
+        "knob": "overlap",
+        "sum_sq": 4.7e-05,
+        "eta_sq_total": 0.00175,
+        "eta_sq_within_dataset": 0.00175,
+        "partial_eta_sq": 0.13942,
+        "f_stat": 1.944,
+        "p_value": 0.188504
+      }
+    ]
+  }
+}

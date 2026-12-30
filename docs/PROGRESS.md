@@ -13,9 +13,9 @@
 | 4 | Fusion, reranking & query transform | Done | `dc7fc8b` | RRF, min-max/z-score fusion, RM3 expansion, cross-encoder reranking & depth ablation (`M=20,50,100`) across all 5 datasets |
 | 5 | Chunking study | Done | `146e783` | 10 chunking strategies × 3 retrievers on Qasper + FiQA long-doc slice; evidence-split rate (`39.2%` -> `0.02%`), 12 Qasper UI previews exported |
 | 6 | Fine-tuning bi- & cross-encoder | Done | `1130050` | 3-seed fine-tuned MiniLM-L6 (`+0.0211` in-domain FiQA) & listwise CE (`+0.0101` FiQA, `0.8534` HotpotQA) + BM25-neg collapse ablation + 3 zero-leakage tests |
-| 7 | Generation, faithfulness & judge validation | Done | *(this commit)* | SummaC-ZS NLI judge validated (`AUC=1.000, F1=0.995, FPR=1%`, lexical rejected at `71.5% FPR`); end-to-end RAG eval on 250 HotpotQA + 150 Qasper queries |
-| 8 | Optuna tuning, grid, trade-offs & selection | In Progress | — | Pareto frontier, ANOVA config importance, selection report |
-| 9 | Learned query router | Pending | — | LR / LightGBM / MLP vs best single vs oracle + UMAP |
+| 7 | Generation, faithfulness & judge validation | Done | `0b68e6a` | SummaC-ZS NLI judge validated (`AUC=1.000, F1=0.995, FPR=1%`, lexical rejected at `71.5% FPR`); end-to-end RAG eval on 250 HotpotQA + 150 Qasper queries |
+| 8 | Optuna tuning, grid, trade-offs & selection | Done | *(this commit)* | 40-trial Optuna dev studies, master leaderboard (`20` pipelines), Pareto frontier, Type-II ANOVA importance (`retriever 15.9% > fusion 9.3% > reranker 6.1%`), `reports/model_selection.md` |
+| 9 | Learned query router | In Progress | — | LR / LightGBM / MLP vs best single vs oracle + UMAP |
 | 10 | Failure analysis | Pending | — | 6-category failure atlas & error analysis report |
 | 11 | Demo pack & FastAPI | Pending | — | `<50 MB` artifacts + full typed REST API + live endpoint |
 | 12 | Frontend design system & Dark Mode Wipe | Pending | — | OKLCH tokens, primitives, View Transitions circular wipe |
@@ -24,6 +24,10 @@
 | 15 | Screenshots, README, Report & v1.0.0 | Pending | — | Playwright captures + GIFs, README, REPORT, MODEL_CARD, tag |
 
 ## Latest Key Results
+- **Phase 8 Optuna Tuning, Trade-Offs & Model Selection (`results/leaderboard.csv`, `reports/model_selection.md`)**:
+  - **Pre-registered winners**: Best Overall (≤150 ms) & Best Quality = **`hybrid_zscore_bge`** (`0.5293` macro nDCG@10, `57.9 ms` p95, `$0.080/10k q`, Pareto-optimal); Best Cheap (≤20 ms) = **`bm25_rm3`** (`0.4431`, `10.5 ms` p95, `$0.0023/10k q`, 35× cheaper).
+  - **Optuna dev study (40 trials, TPE)**: Selected `dense_bge_small + zscore (alpha=0.385)` (`0.5255` dev → `0.5201` test, Pareto-optimal).
+  - **Type-II ANOVA within-dataset importance**: `retriever` (**15.9%**, `p=0.010`) > `fusion` (**9.3%**, `p=0.029`) > `reranker` (**6.1%**, `p=0.014`); remaining ~68% is dataset × retriever interaction, motivating Phase 9 routing.
 - **Phase 7 Generation, Faithfulness & Judge Validation (`results/judges/judge_validation.json`, `results/generation/rag_eval.csv`)**:
   - **Judge validation (400 real perturbation cases)**: SummaC-ZS `nli_deberta_v3_small` passed all gates (**AUC = `1.000`, F1 = `0.995`, FPR = `1.0%`**; paragraph-level NLI previously failed at `20.5% TPR`, confirming Laban et al. 2022). Lexical overlap baseline was **rejected** (`FPR = 71.5%`, 100% false-accept on contradictions/entity swaps).
   - **End-to-end RAG (`deepset/roberta-base-squad2`, offline local)**:
@@ -61,4 +65,4 @@
 - None.
 
 ## Next Step
-- Phase 8: Run seeded Optuna dev studies (40 trials, TPE + MedianPruner, SQLite storage) + full factorial grid (`retriever × fusion × reranker × top-k`), compute master leaderboard with CIs & Holm tests, Pareto frontier, Type-II ANOVA configuration importance ($\eta^2$), and write `reports/model_selection.md`.
+- Phase 9: Build Learned Query Router (Logistic Regression, LightGBM, PyTorch MLP) selecting among `{bm25_default, dense_bge_small, hybrid_zscore_bge, hybrid_rrf_bge_rerank}` using cheap query + first-stage score-gap/agreement features + embeddings. Evaluate in-domain AND leave-one-dataset-out cross-dataset generalization vs Best Single & Per-Query Oracle, plus 2D UMAP projection and compact `artifacts/router_model.joblib`.

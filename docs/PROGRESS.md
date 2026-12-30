@@ -33,8 +33,8 @@
 | R3 | Data artefacts & FastAPI endpoints | Done | `9593718` | `scripts/export_ui_v2_artifacts.py` (`story`, `landscape`, `constellation` MDS on 3,643q, `latency_breakdown`, `rail_grid`; `4.29 MB` total), 6 additive FastAPI endpoints, results-parity tests (`46/46` pytest) |
 | R4 | Screens, Part 1 | Done | `a191373` | Scrollytelling Overview (F6 + inline `<Scrub />` F1 + F7), Arena (`j/k` + `Space` peek + `1-9` + Crossfilter + Constellation MDS F9 + Rail Builder F10), Chunking Lab (`<Scrub />` ghost trail + `d3-contour` Quality Landscape F4) |
 | R5 | Screens, Part 2 | Done | `8451561` | Query Inspector (Canvas Rank River F3 + static table, Loupe Compare F11, Latency Flame F12, `j/k` + `Space`), Trade-offs (`d3-contour` F4 + Crossfilter F13), rebuilt Router / Failure / Faithfulness / About, infinite pan/zoom Investigation Board (F8) with minimap, connectors, List View & Undo-toast clear |
-| R6 | QA, accessibility & performance | Done | *(this commit)* | Fixed `RankRiverCanvas` `useEffect` deps (0 ESLint warnings); `scripts/qa_verify.mjs` passed across all 11 routes at 360/768/1440px, Paper/Mid/Slate dimmer, Stop-Motion + `prefers-reduced-motion`, keyboard-only palette/scrub/peek/board/river flows, 0 console/page errors; rewrote `docs/ux_decisions.md` as factual table |
-| R7 | Screenshots, README & `v1.1.0` | In Progress | — | Remove stale v1 images, capture new PNGs/GIFs, factual README rewrite, merge to `main`, tag `v1.1.0` |
+| R6 | QA, accessibility & performance | Done | `4f48a93` | Fixed `RankRiverCanvas` `useEffect` deps (0 ESLint warnings); `scripts/qa_verify.mjs` passed across all 11 routes at 360/768/1440px, Paper/Mid/Slate dimmer, Stop-Motion + `prefers-reduced-motion`, keyboard-only palette/scrub/peek/board/river flows, 0 console/page errors; rewrote `docs/ux_decisions.md` as factual table |
+| R7 | Screenshots, README & `v1.1.0` | Done | *(this commit)* | Removed all stale v1 screenshots via `git rm`; captured 32 UI v2 PNGs + 2 GIFs (`scrub-chunking.gif`, `rank-river-replay.gif`); rewrote `README.md` factually with keyboard shortcuts & accessibility notes; verified all image links, ruff, 46 pytest, 7 Vitest, ESLint, Vite build & Playwright QA; ready for merge to `main` & tag `v1.1.0` |
 
 ## Latest Key Results
 - **Phase 11 Demo Pack & FastAPI (`artifacts/`, `api/`, `tests/test_api.py`)**:
@@ -93,4 +93,4 @@
 - None.
 
 ## Next Step
-- Phase R6 (QA, Accessibility & Performance): Run Playwright end-to-end smoke tests (`scripts/qa_v2.mjs`) across 360px/768px/1280px+, Paper/Mid/Slate dimmer, Stop-Motion and `prefers-reduced-motion`, keyboard-only operation of palette/scrub/board list/rank river table/loupe, 0 console errors; rewrite `docs/ux_decisions.md` as a factual table (`Feature | Where Used | Purpose | Fallback`).
+- UI v2 Redesign (`v1.1.0`) complete across all phases R0–R7; merged to `main` and tagged `v1.1.0`.

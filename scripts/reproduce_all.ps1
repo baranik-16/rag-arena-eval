@@ -2,8 +2,8 @@
 .SYNOPSIS
     Reproduce the RAG Arena study end-to-end on Windows PowerShell.
 .PARAMETER Quick
-    Run a fast smoke-test verification (lint, full unit/parity/leakage/API pytest suite,
-    demo pack check, and frontend build) without re-running GPU training or encoding.
+    Run a fast smoke-test verification (ruff, full unit/parity/leakage/API pytest suite,
+    Vitest frontend unit tests, ESLint, and Vite production build) without re-running GPU training or encoding.
 #>
 param(
     [switch]$Quick
@@ -33,6 +33,8 @@ if ($Quick) {
     if ($LASTEXITCODE -ne 0) { exit 1 }
 
     Set-Location "$RepoRoot\web"
+    npm run test
+    if ($LASTEXITCODE -ne 0) { exit 1 }
     npm run lint
     if ($LASTEXITCODE -ne 0) { exit 1 }
     npm run build
@@ -42,7 +44,7 @@ if ($Quick) {
     exit 0
 }
 
-Write-Host "=== Full RAG Arena Reproduction Pipeline (Phases 1-11) ===" -ForegroundColor Cyan
+Write-Host "=== Full RAG Arena Reproduction Pipeline ===" -ForegroundColor Cyan
 $steps = @(
     "scripts\download_data.py",
     "scripts\audit_data.py",
@@ -56,7 +58,8 @@ $steps = @(
     "scripts\run_tuning_and_tradeoffs.py",
     "scripts\run_router.py",
     "scripts\run_failure_analysis.py",
-    "scripts\export_artifacts.py"
+    "scripts\export_artifacts.py",
+    "scripts\export_ui_v2_artifacts.py"
 )
 
 foreach ($script in $steps) {
@@ -75,6 +78,8 @@ if ($LASTEXITCODE -ne 0) { exit 1 }
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
 Set-Location "$RepoRoot\web"
+npm run test
+if ($LASTEXITCODE -ne 0) { exit 1 }
 npm run lint
 if ($LASTEXITCODE -ne 0) { exit 1 }
 npm run build

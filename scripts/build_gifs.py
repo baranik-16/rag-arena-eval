@@ -1,4 +1,4 @@
-"""Stitch Playwright frame sequences into compact animated GIFs for README.md."""
+"""Stitch Playwright frame sequences into compact animated GIFs for README.md (UI v2)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image
 
 
-def build_gif(frames_dir: Path, out_gif: Path, *, duration_ms: int = 160, width: int = 960) -> None:
+def build_gif(frames_dir: Path, out_gif: Path, *, duration_ms: int = 420, width: int = 920) -> None:
     pngs = sorted(frames_dir.glob("frame_*.png"))
     if not pngs:
         raise FileNotFoundError(f"No frames found in {frames_dir}")
@@ -20,10 +20,9 @@ def build_gif(frames_dir: Path, out_gif: Path, *, duration_ms: int = 160, width:
         im = im.resize((width, h), Image.Resampling.LANCZOS)
         imgs.append(im.quantize(colors=128, method=Image.Quantize.MEDIANCUT))
 
-    # Hold first & last frames slightly longer for clean loop readability
     durations = [duration_ms] * len(imgs)
-    durations[0] = 650
-    durations[-1] = 900
+    durations[0] = 750
+    durations[-1] = 1000
 
     imgs[0].save(
         out_gif,
@@ -38,16 +37,16 @@ def build_gif(frames_dir: Path, out_gif: Path, *, duration_ms: int = 160, width:
 
 def main() -> None:
     shots = Path("docs/screenshots")
-    wipe_dir = shots / "_frames_wipe"
-    resort_dir = shots / "_frames_resort"
+    scrub_dir = shots / "_frames_scrub"
+    river_dir = shots / "_frames_river"
 
-    if wipe_dir.exists():
-        build_gif(wipe_dir, shots / "dark-mode-wipe.gif", duration_ms=110, width=900)
-        shutil.rmtree(wipe_dir)
+    if scrub_dir.exists():
+        build_gif(scrub_dir, shots / "scrub-chunking.gif", duration_ms=520, width=920)
+        shutil.rmtree(scrub_dir)
 
-    if resort_dir.exists():
-        build_gif(resort_dir, shots / "arena-resort.gif", duration_ms=260, width=900)
-        shutil.rmtree(resort_dir)
+    if river_dir.exists():
+        build_gif(river_dir, shots / "rank-river-replay.gif", duration_ms=340, width=920)
+        shutil.rmtree(river_dir)
 
 
 if __name__ == "__main__":

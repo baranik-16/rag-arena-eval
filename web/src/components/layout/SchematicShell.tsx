@@ -102,13 +102,13 @@ export const SchematicShell: React.FC<{ children: React.ReactNode; topSlot?: Rea
                   type="button"
                   onClick={() => setScreen(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`inline-flex h-9 shrink-0 items-center gap-1.5 border-b-2 px-2.5 font-mono-tech text-[11px] transition-colors cursor-pointer ${
+                  className={`inline-flex h-9 shrink-0 items-center gap-1 border-b-2 px-1.5 font-mono-tech text-[11px] transition-colors cursor-pointer ${
                     active
                       ? 'border-[var(--ink-1)] bg-[var(--bg-well)] font-semibold text-[var(--ink-1)]'
                       : 'border-transparent text-[var(--ink-3)] hover:text-[var(--ink-1)]'
                   }`}
                 >
-                  <IconComp size={14} weight={active ? 'duotone' : 'regular'} aria-hidden="true" />
+                  <IconComp size={13} weight={active ? 'duotone' : 'regular'} aria-hidden="true" />
                   <span>{item.label}</span>
                   {item.id === 'notebook' && boardCount > 0 && (
                     <span className="border border-[var(--rule-strong)] bg-[var(--bg-panel)] px-1 text-[10px] tabular-nums text-[var(--ink-1)]">

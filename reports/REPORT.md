@@ -22,7 +22,7 @@ Our central findings challenge common RAG folklore:
 
 ## 1. Introduction & Related Work
 
-Modern RAG pipelines combine multiple interacting stages: document chunking, lexical or dense first-stage retrieval (Robertson & Zaragoza, 2009; Karpukhin et al., 2020; Xiao et al., 2023), rank or score fusion (Cormack et al., 2009), cross-encoder reranking (Nogueira & Cho, 2019), and grounded answer extraction or generation (Lewis et al., 2020). Benchmark suites such as BEIR (Thakur et al., 2021) demonstrated that dense bi-encoders struggle under zero-shot domain shift relative to BM25, while multi-hop QA (HotpotQA; Yang et al., 2018) and long-document scientific QA (Qasper; Dasigi et al., 2021) expose failure modes invisible in single-passage retrieval.
+Current RAG pipelines combine multiple interacting stages: document chunking, lexical or dense first-stage retrieval (Robertson & Zaragoza, 2009; Karpukhin et al., 2020; Xiao et al., 2023), rank or score fusion (Cormack et al., 2009), cross-encoder reranking (Nogueira & Cho, 2019), and grounded answer extraction or generation (Lewis et al., 2020). Benchmark suites such as BEIR (Thakur et al., 2021) demonstrated that dense bi-encoders struggle under zero-shot domain shift relative to BM25, while multi-hop QA (HotpotQA; Yang et al., 2018) and long-document scientific QA (Qasper; Dasigi et al., 2021) expose failure modes invisible in single-passage retrieval.
 
 Yet practitioner discussions rarely compare these levers under a unified, leak-free protocol with paired significance tests, latency/cost accounting, negative-result reporting, and validated faithfulness judges (Laban et al., 2022). RAG Arena addresses this gap as both a rigorous empirical benchmark and an interactive visual observatory.
 

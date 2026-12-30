@@ -1,42 +1,41 @@
-# RAG Arena — Evaluation-First Observatory for Retrieval-Augmented Generation
+# RAG Arena — Evaluation-First Study & Explorer for Retrieval-Augmented Generation
 
-**Most RAG pipelines are chosen on vibes. RAG Arena measures them.**
+**Most RAG pipelines are chosen by habit. RAG Arena measures each stage on real benchmarks.**
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-23_Endpoints-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React + TypeScript](https://img.shields.io/badge/React_19-TypeScript-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS_v4-OKLCH-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Tests](https://img.shields.io/badge/pytest-44_passed-10b981)](#testing--reproduction)
+[![Tests](https://img.shields.io/badge/tests-46_pytest_+_7_vitest-10b981)](#testing--reproduction)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **RAG Arena** is a rigorous, reproducible empirical study of RAG pipeline design choices—chunking, lexical & dense retrievers, rank/score fusion, cross-encoder reranking, contrastive & listwise fine-tuning, learned query routing, and perturbation-validated faithfulness—across **5 real public benchmarks (105,465 documents · 3,643 test queries)**, paired with a production-grade **FastAPI + React** interactive visual observatory.
+> **RAG Arena** is a reproducible empirical study of RAG pipeline design choices—chunking, lexical and dense retrievers, rank/score fusion, cross-encoder reranking, contrastive and listwise fine-tuning, learned query routing, and perturbation-validated faithfulness—across **5 public benchmarks (105,465 documents · 3,643 test queries)**, paired with a **FastAPI + React** interactive explorer.
 
 <p align="center">
-  <img src="docs/screenshots/overview-dark.png" alt="RAG Arena Overview (Dark Mode)" width="100%" />
+  <img src="docs/screenshots/overview-paper.png" alt="RAG Arena Overview (Paper theme, 0% dimmer)" width="100%" />
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/dark-mode-wipe.gif" alt="View Transitions Circular Dark Mode Wipe" width="48%" />
+  <img src="docs/screenshots/scrub-chunking.gif" alt="Scrubbing chunk size in the Chunking Lab to inspect measured retrieval quality and split rates" width="48%" />
   &nbsp;
-  <img src="docs/screenshots/arena-resort.gif" alt="Animated Arena Leaderboard Re-Sorting" width="48%" />
+  <img src="docs/screenshots/rank-river-replay.gif" alt="Replaying the Query Inspector Rank River stage timeline across BM25, Dense, Fusion, and Rerank" width="48%" />
 </p>
 
 ---
 
 ## Why This Project Exists
 
-When teams build a RAG system, five architectural knobs dominate quality, latency, and cost—yet almost every tutorial picks them by habit:
+When teams build a RAG system, five architectural choices control retrieval quality, latency, and cost:
 
 ```text
   Query ──▶ [ Chunking ] ──▶ [ Retriever ] ──▶ [ Fusion ] ──▶ [ Reranker ] ──▶ [ Reader + Judge ]
                128..512        BM25 / Dense      RRF / Z-Score     M=20..100       Extractive / LLM
-             (split risk!)    (512-tok cap!)   (weight skew!)   (2x latency!)    (distractor bias!)
+             (split risk)     (512-tok cap)     (weight skew)    (2x latency)     (distractor bias)
 ```
 
-RAG Arena treats every stage as a **measurable, controlled experiment**:
-- **Zero synthetic substitutes** for headline results—every number comes from saved runs in [`results/`](results/).
-- **From-scratch evaluation & BM25** verified to machine precision (`<= 5.55e-17`) against `ranx==0.3.21` and `rank-bm25`.
-- **Honest negative reporting**: we show exactly where RRF hurts strong dense retrievers, where off-the-shelf rerankers hurt scientific/financial domains, how BM25-only hard negatives collapsed cross-encoder fine-tuning (`0.3901 → 0.2016`), why lexical faithfulness judges fail (`71.5% FPR`), and where a zero-shot query router struggles under long-document domain shift.
+RAG Arena evaluates every stage under one controlled protocol:
+- **No synthetic substitutes for headline results**: every number in this repository and UI is loaded from saved outputs in [`results/`](results/) and verified against [`artifacts/`](artifacts/) by automated parity tests (`tests/test_ui_v2_api.py`).
+- **From-scratch evaluation & BM25**: retrieval metrics match `ranx==0.3.21` to machine precision (`<= 5.55e-17`) and our Okapi BM25 implementation matches `rank-bm25` to `< 1e-6`.
+- **Negative results reported directly**: the study documents where equal-weight RRF degrades dense retrieval, where off-the-shelf rerankers reduce quality on specialized domains, how BM25-only hard negatives collapsed cross-encoder fine-tuning (`0.3901 -> 0.2016`), why lexical faithfulness judges fail (`71.5% FPR`), and where a zero-shot query router loses accuracy under long-document domain shift.
 
 ---
 
@@ -62,8 +61,8 @@ RAG Arena treats every stage as a **measurable, controlled experiment**:
 | Study | Headline Finding (Exact Numbers from `results/`) |
 |---|---|
 | **Configuration Importance** | Type-II ANOVA within-dataset variance: **`retriever` 15.9%** ($p=0.010$) > **`fusion` 9.3%** ($p=0.029$) > **`reranker` 6.1%** ($p=0.014$); 68.8% is dataset × retriever interaction. |
-| **Long-Doc Chunking (Qasper)** | Chunking lifts `dense_bge_small` **+26.8%** (`0.1751 → 0.2221`, `semantic_bge`); **`parent_child_128_512`** cuts evidence-split rate from **39.24%** (`fixed_128_o0`) to **0.02%** (`SpanR@10 = 0.2687`). |
-| **3-Seed Fine-Tuning (FiQA)** | Bi-encoder MiniLM: `0.3686 → 0.3897 ± 0.0028` (`+0.0211`); Listwise CE: `0.3901 → 0.4002 ± 0.0035` (`+0.0101`) + positive transfer to HotpotQA (**`0.8534`**). BM25-only negs + BCE collapsed CE (`0.3901 → 0.2016`). |
+| **Long-Doc Chunking (Qasper)** | Chunking lifts `dense_bge_small` **+26.8%** (`0.1751 -> 0.2221`, `semantic_bge`); **`parent_child_128_512`** cuts evidence-split rate from **39.24%** (`fixed_128_o0`) to **0.02%** (`SpanR@10 = 0.2687`). |
+| **3-Seed Fine-Tuning (FiQA)** | Bi-encoder MiniLM: `0.3686 -> 0.3897 ± 0.0028` (`+0.0211`); Listwise CE: `0.3901 -> 0.4002 ± 0.0035` (`+0.0101`) + positive transfer to HotpotQA (**`0.8534`**). BM25-only negs + BCE collapsed CE (`0.3901 -> 0.2016`). |
 | **Learned Query Router** | On 3,643 pooled test queries, **Ridge ($\lambda=0.015$)** achieves **`0.5282`** vs best single `0.5179` (**+0.0103, $p=0.0010$**), closing **15.4%** of Oracle gap (`0.5850`) at **−37.7% latency** (`74.1 ms` vs `119.0 ms`). |
 | **Judge Validation (400 cases)** | SummaC-ZS `nli-deberta-v3-small` validated (**AUC = `1.000`, F1 = `0.995`, FPR = `1.0%`**); lexical overlap baseline **rejected** (`FPR = 71.5%`, 100% false-accept on contradictions/swaps). |
 | **End-to-End RAG** | HotpotQA (250q): `hybrid_rrf_bge_rerank` leads non-oracle (`EM=0.212`, `F1=0.3230`, `Faith=0.9633`, `HM=0.4838`), vs `oracle_gold_context` (`F1=0.4470`, exposing a **+38% distractor bottleneck**). |
@@ -71,65 +70,65 @@ RAG Arena treats every stage as a **measurable, controlled experiment**:
 
 ---
 
-## Visual Feature Tour (Light & Dark Mode)
+## Feature Tour (Paper & Slate Themes)
 
-Every screen works out-of-the-box in self-contained **Demo Pack mode** (`artifacts/` is `4.18 MB`, strictly licence-compliant).
+All 10 screens run offline in self-contained **Demo Pack mode** (`artifacts/` is `4.29 MB`; committed text excerpts are restricted to CC BY-SA 4.0 HotpotQA and CC BY 4.0 Qasper). Every screen uses numbered `Fig. N` frames, hairline 1px rules, margin sidenotes, and `[Plot | Table]` fallbacks.
 
 <table>
   <tr>
-    <th>Screen</th>
-    <th>Light Mode (1440×900)</th>
-    <th>Dark Mode (1440×900)</th>
+    <th>Screen &amp; Controls</th>
+    <th>Paper Theme (Dimmer 0%, 1440×900)</th>
+    <th>Slate Theme (Dimmer 100%, 1440×900)</th>
   </tr>
   <tr>
-    <td><strong>1. Overview</strong><br/>Decoded headline with italic <em>trust</em>, stat strip, 3 primary actions (Hick)</td>
-    <td><img src="docs/screenshots/overview-light.png" alt="Overview Light" /></td>
-    <td><img src="docs/screenshots/overview-dark.png" alt="Overview Dark" /></td>
+    <td><strong>1. Overview</strong><br/>7-step scrollytelling narrative driven by <code>artifacts/story.json</code> with a sticky chart, inline scrubbable numbers (chunk size, overlap, rerank depth), and a <em>Skip to data</em> link.</td>
+    <td><img src="docs/screenshots/overview-paper.png" alt="Overview Paper" /></td>
+    <td><img src="docs/screenshots/overview-slate.png" alt="Overview Slate" /></td>
   </tr>
   <tr>
-    <td><strong>2. Arena (Hero)</strong><br/>Pill→skeleton handoff, animated re-sort, 95% CIs, Replay tournament</td>
-    <td><img src="docs/screenshots/arena-light.png" alt="Arena Light" /></td>
-    <td><img src="docs/screenshots/arena-dark.png" alt="Arena Dark" /></td>
+    <td><strong>2. Arena</strong><br/>Sortable leaderboard with variable-font uncertainty numerals (95% CI width), <code>j/k</code> row navigation, <code>Space</code> peek panel, <code>1-9</code> comparison pairing, plus <strong>Constellation</strong> (MDS) and <strong>Rail Builder</strong> tabs.</td>
+    <td><img src="docs/screenshots/arena-paper.png" alt="Arena Paper" /></td>
+    <td><img src="docs/screenshots/arena-slate.png" alt="Arena Slate" /></td>
   </tr>
   <tr>
-    <td><strong>3. Query Inspector</strong><br/>Virtualized swipe list, D3 rank-flow diagram, expandable chunks</td>
-    <td><img src="docs/screenshots/inspector-light.png" alt="Inspector Light" /></td>
-    <td><img src="docs/screenshots/inspector-dark.png" alt="Inspector Dark" /></td>
+    <td><strong>3. Query Inspector</strong><br/>Virtualized query list with failure filters, HTML5 Canvas <strong>Rank River</strong> tracking gold evidence and drop points, <strong>Loupe Compare</strong> split divider, <strong>Latency Flame</strong> timeline, and <em>Pin to Board</em>.</td>
+    <td><img src="docs/screenshots/inspector-paper.png" alt="Query Inspector Paper" /></td>
+    <td><img src="docs/screenshots/inspector-slate.png" alt="Query Inspector Slate" /></td>
   </tr>
   <tr>
-    <td><strong>4. Chunking Lab</strong><br/>Rubber-band chunk-size slider, mask-revealed Qasper boundaries &amp; split rate</td>
-    <td><img src="docs/screenshots/chunking-light.png" alt="Chunking Light" /></td>
-    <td><img src="docs/screenshots/chunking-dark.png" alt="Chunking Dark" /></td>
+    <td><strong>4. Chunking Lab</strong><br/>Scrubbable chunk-size control with ghost trail, Qasper (CC BY 4.0) chunk-boundary viewer flagging intact vs. split gold spans, evidence-split curve, and a <code>d3-contour</code> Quality Landscape.</td>
+    <td><img src="docs/screenshots/chunking-paper.png" alt="Chunking Lab Paper" /></td>
+    <td><img src="docs/screenshots/chunking-slate.png" alt="Chunking Lab Slate" /></td>
   </tr>
   <tr>
-    <td><strong>5. Trade-Offs</strong><br/>Interactive Pareto frontier, Type-II ANOVA importance &amp; ablations</td>
-    <td><img src="docs/screenshots/tradeoffs-light.png" alt="Trade-Offs Light" /></td>
-    <td><img src="docs/screenshots/tradeoffs-dark.png" alt="Trade-Offs Dark" /></td>
+    <td><strong>5. Trade-Offs</strong><br/>Topographic <code>d3-contour</code> Quality Landscape (evaluated dots, dashed <em>estimated</em> contours, Pareto ridge, draggable/keyboard probe), global Crossfilter controls, Type-II ANOVA, and ablations.</td>
+    <td><img src="docs/screenshots/tradeoffs-paper.png" alt="Trade-Offs Paper" /></td>
+    <td><img src="docs/screenshots/tradeoffs-slate.png" alt="Trade-Offs Slate" /></td>
   </tr>
   <tr>
-    <td><strong>6. Router Lab</strong><br/>Live <code>POST /router/predict</code>, 2D UMAP, feature importances &amp; LODO</td>
-    <td><img src="docs/screenshots/router-light.png" alt="Router Light" /></td>
-    <td><img src="docs/screenshots/router-dark.png" alt="Router Dark" /></td>
+    <td><strong>6. Router Lab</strong><br/>Live <code>POST /router/predict</code> on the committed 248 KB LightGBM router with scrubbable latency penalty λ, pooled Ridge vs. Oracle readout, 2D UMAP, feature importances, and LODO table.</td>
+    <td><img src="docs/screenshots/router-paper.png" alt="Router Lab Paper" /></td>
+    <td><img src="docs/screenshots/router-slate.png" alt="Router Lab Slate" /></td>
   </tr>
   <tr>
-    <td><strong>7. Failure Atlas</strong><br/>6-mode failure taxonomy, 0.8387 AUC predictor &amp; click-through</td>
-    <td><img src="docs/screenshots/failures-light.png" alt="Failure Atlas Light" /></td>
-    <td><img src="docs/screenshots/failures-dark.png" alt="Failure Atlas Dark" /></td>
+    <td><strong>7. Failure Atlas</strong><br/>Six-category failure distribution across 3,643 test queries, 0.8387 CV ROC-AUC predictor coefficients, and direct links into the Query Inspector.</td>
+    <td><img src="docs/screenshots/failures-paper.png" alt="Failure Atlas Paper" /></td>
+    <td><img src="docs/screenshots/failures-slate.png" alt="Failure Atlas Slate" /></td>
   </tr>
   <tr>
-    <td><strong>8. Faithfulness Lab</strong><br/>400-case judge validation &amp; OKLCH claim-level trust highlighter</td>
-    <td><img src="docs/screenshots/faithfulness-light.png" alt="Faithfulness Light" /></td>
-    <td><img src="docs/screenshots/faithfulness-dark.png" alt="Faithfulness Dark" /></td>
+    <td><strong>8. Faithfulness Lab</strong><br/>400-case perturbation validation matrix (SummaC-ZS validated vs. lexical baseline rejected), end-to-end RAG metrics, and sentence-level claim support highlights.</td>
+    <td><img src="docs/screenshots/faithfulness-paper.png" alt="Faithfulness Lab Paper" /></td>
+    <td><img src="docs/screenshots/faithfulness-slate.png" alt="Faithfulness Lab Slate" /></td>
   </tr>
   <tr>
-    <td><strong>9. Notebook</strong><br/>Local persistent bookmarks, inline notes &amp; Hold-to-Confirm clear</td>
-    <td><img src="docs/screenshots/notebook-light.png" alt="Notebook Light" /></td>
-    <td><img src="docs/screenshots/notebook-dark.png" alt="Notebook Dark" /></td>
+    <td><strong>9. Investigation Board</strong><br/>Infinite pan/zoom canvas for pinned queries, pipelines, and notes with draggable cards, labelled SVG connectors, minimap, Keyboard List fallback, MD/JSON/PNG export, and Undo-toast clear.</td>
+    <td><img src="docs/screenshots/board-paper.png" alt="Investigation Board Paper" /></td>
+    <td><img src="docs/screenshots/board-slate.png" alt="Investigation Board Slate" /></td>
   </tr>
   <tr>
-    <td><strong>10. About / Method</strong><br/>Pre-registered rules, <code>ranx</code> parity proof, licences &amp; citations</td>
-    <td><img src="docs/screenshots/about-light.png" alt="About Light" /></td>
-    <td><img src="docs/screenshots/about-dark.png" alt="About Dark" /></td>
+    <td><strong>10. Methodology</strong><br/>Pre-registered selection rules, <code>ranx</code> and <code>rank-bm25</code> parity checks, metric definitions, dataset licences, and verified citations.</td>
+    <td><img src="docs/screenshots/about-paper.png" alt="Methodology Paper" /></td>
+    <td><img src="docs/screenshots/about-slate.png" alt="Methodology Slate" /></td>
   </tr>
 </table>
 
@@ -137,29 +136,72 @@ Every screen works out-of-the-box in self-contained **Demo Pack mode** (`artifac
 
 <table>
   <tr>
-    <th>Head-to-Head In-Place Compare</th>
-    <th>Stage-the-Focus Failure Inspection</th>
-    <th>Mobile Overview (Dark)</th>
-    <th>Mobile Arena (Light)</th>
+    <th>Scrollytelling Step (Overview)</th>
+    <th>Theme Dimmer at 52% Mid Slate</th>
+    <th>Command Palette (<code>Ctrl+K</code>)</th>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/arena-compare-dark.png" alt="Arena Compare" /></td>
-    <td><img src="docs/screenshots/inspector-stage-focus-dark.png" alt="Stage the Focus" /></td>
-    <td><img src="docs/screenshots/mobile-overview-dark.png" alt="Mobile Overview" width="190" /></td>
-    <td><img src="docs/screenshots/mobile-arena-light.png" alt="Mobile Arena" width="190" /></td>
+    <td><img src="docs/screenshots/state-scrollytelling-step.png" alt="Overview Scrollytelling Step" /></td>
+    <td><img src="docs/screenshots/state-mid-dimmer.png" alt="Theme Dimmer at 52% Mid Slate" /></td>
+    <td><img src="docs/screenshots/state-command-palette.png" alt="Command Palette Open" /></td>
+  </tr>
+  <tr>
+    <th>Chunking Scrub (Qasper CC BY 4.0)</th>
+    <th>Quality Landscape Probe (Trade-Offs)</th>
+    <th>Pipeline Constellation MDS (Arena)</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/state-chunking-scrub.png" alt="Chunking Scrub" /></td>
+    <td><img src="docs/screenshots/state-quality-landscape.png" alt="Quality Landscape with Probe" /></td>
+    <td><img src="docs/screenshots/state-constellation.png" alt="Pipeline Constellation MDS" /></td>
+  </tr>
+  <tr>
+    <th>Rank River Dropped Evidence (HotpotQA)</th>
+    <th>Loupe Compare Divider (HotpotQA)</th>
+    <th>Latency Flame View</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/state-rank-river-dropped.png" alt="Rank River Dropped Gold Evidence" /></td>
+    <td><img src="docs/screenshots/state-loupe-compare.png" alt="Loupe Compare" /></td>
+    <td><img src="docs/screenshots/state-latency-flame.png" alt="Latency Flame View" /></td>
+  </tr>
+  <tr>
+    <th>Investigation Board (Connectors &amp; Minimap)</th>
+    <th>Mobile Overview (Slate, 390×844)</th>
+    <th>Mobile Arena (Paper, 390×844)</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/state-investigation-board.png" alt="Investigation Board Canvas" /></td>
+    <td><img src="docs/screenshots/mobile-overview-slate.png" alt="Mobile Overview Slate" width="210" /></td>
+    <td><img src="docs/screenshots/mobile-arena-paper.png" alt="Mobile Arena Paper" width="210" /></td>
   </tr>
 </table>
 
 ---
 
-## Design Concept & UX Craft
+## Interface Controls, Keyboard Shortcuts & Accessibility
 
-RAG Arena is designed as an **observability instrument**, not a notebook:
-- **OKLCH Strategy Palette**: Each strategy family owns a perceptually distinct OKLCH hue paired with a unique `1.75`-stroke icon (`Lexical` amber-search, `Dense` cobalt-cpu, `Hybrid` emerald-merge, `Reranked` violet-layers, `Fine-Tuned` crimson-flame, `Routed` cyan-compass).
-- **Colour-Blind-Safe Evidence**: Found evidence is bright/solid with a check icon; missed/split evidence pairs a diagonal CSS hatch (`.evidence-missed-hatch`) with a cross icon.
-- **Trust Heat Scale**: Faithfulness scores interpolate `in oklch` from crimson (`<0.5`) through amber to emerald (`>=0.8`).
-- **Mandatory Dark Mode Wipe**: Clicking the top-bar theme toggle invokes `document.startViewTransition()` with a circular `clip-path` expanding from the toggle center to the farthest viewport corner (`650 ms`), with zero-FOUC boot in `web/index.html` and a `150 ms` fade fallback for reduced motion.
-- Full technique-to-component mapping and Fitts/Hick/Doherty audit: [`docs/ux_decisions.md`](docs/ux_decisions.md).
+### Key Controls
+- **Scrubbable numbers (`<Scrub />`)**: Drag horizontally across any dotted numeric value (chunk size, overlap, rerank depth `M`, latency cap, router penalty `λ`) to step through evaluated configurations, or press `ArrowLeft`/`ArrowRight` (`Shift+Arrow` for larger steps) or double-click/`Enter` to type an exact value.
+- **Continuous Theme Dimmer**: The top-bar slider interpolates surface and ink OKLCH tokens continuously between Paper (`0%`) and Slate (`100%`), clamping the polarity crossover around `50%` so body and secondary text remain at or above WCAG AA (`4.5:1`) contrast at every stop (verified across all 51 stops in `web/src/lib/__tests__/dimmer.test.ts`). Clicking the Sun or Moon icon jumps to either endpoint.
+- **Uncertainty typography**: Metric numerals use the variable font `Roboto Flex` so narrower 95% confidence intervals render slightly heavier/tighter and wider intervals render lighter/more open, paired with a CI whisker and exact numeric bounds in text and `aria-label`.
+- **Global Crossfilter (`ScopeStrip`)**: Clicking strategy chips or adjusting the Trade-Offs latency cap filters the Arena, Trade-Offs, and Router views simultaneously and shows removable constraint chips plus the count of queries in scope.
+- **Stop Motion & static fallbacks**: The top-bar **Stop motion** button (also activated automatically when `prefers-reduced-motion: reduce` is set) halts transitions, ghost trails, and Rank River playback. Every chart and canvas view provides a `[Plot | Table]` toggle, and the Investigation Board includes a full **Keyboard List** view.
+
+### Keyboard Shortcuts
+
+| Shortcut | Scope | Action |
+|---|---|---|
+| `Ctrl+K` or `/` | Global | Open the Command Palette (fuzzy search + commands such as `compare bm25 hybrid on fiqa`, `set metric ndcg@10`, `export notebook`) |
+| `?` | Global | Open or close the Keyboard Shortcut reference sheet |
+| `j` / `k` | Arena & Query Inspector | Move focus down / up through rows |
+| `Space` | Arena & Query Inspector | Toggle the anchored Peek panel for the focused row |
+| `1` – `9` | Arena Leaderboard | Pair up to two pipelines for side-by-side comparison |
+| `ArrowLeft` / `ArrowRight` | `<Scrub />`, Theme Dimmer, Loupe divider, Landscape probe | Step parameter or move divider/probe (`Shift+Arrow` for larger step) |
+| `Enter` / Double-click | `<Scrub />` | Switch inline number to direct numeric input |
+| `Escape` | Modals, Palette, Peek panel | Dismiss active overlay |
+
+Full feature-to-fallback table and QA audit: [`docs/ux_decisions.md`](docs/ux_decisions.md) and [`docs/design_direction.md`](docs/design_direction.md).
 
 ---
 
@@ -175,16 +217,16 @@ flowchart LR
   Rerank --> Router["Learned Query Router\nRidge · LightGBM · MLP"]
   Rerank --> Reader["Reader & Validated Judge\nRoBERTa-SQuAD2 / Gemini + SummaC-ZS NLI"]
   Reader --> Eval["From-Scratch Eval Library\nranx Parity + Bootstrap CIs + ANOVA + Failure Atlas"]
-  Eval --> Art["Demo Pack (4.18 MB)\nartifacts/ (CC-text only)"]
-  Art --> API["FastAPI Backend\n17 Typed Endpoints + Live Router/Retrieve"]
-  API --> UI["React + Tailwind v4 UI\n10 Screens · OKLCH · Dark Mode Wipe"]
+  Eval --> Art["Demo Pack (4.29 MB)\nexport_artifacts.py + export_ui_v2_artifacts.py"]
+  Art --> API["FastAPI Backend (23 Endpoints)\nCore + /story /landscape /constellation /rail-grid /rank-flow /latency"]
+  API --> UI["React + TypeScript UI\n10 Screens · Scrub · Palette · Rank River · Landscape · Board"]
 ```
 
 ---
 
 ## Datasets, Licences & Folder Tree
 
-Raw corpora are **never committed** to Git (`data/raw/` is git-ignored). Run `.\.venv\Scripts\python.exe scripts\download_data.py` to fetch all five official public datasets automatically:
+Raw corpora are **never committed** to Git (`data/raw/` is git-ignored). Run `.\.venv\Scripts\python.exe scripts\download_data.py` to download all five official public datasets:
 
 | Dataset | Docs | Test Q | Source | Licence | Demo Pack Text |
 |---|---:|---:|---|---|---|
@@ -226,18 +268,18 @@ npm install
 Set-Location ..
 ```
 
-### 2. Run the Web App Immediately (Demo Pack Mode — No Raw Data Required!)
+### 2. Run the Web App Immediately (Demo Pack Mode — No Raw Data Required)
 
-Because `artifacts/` (`4.18 MB`) is committed, the entire 10-screen UI + live `POST /router/predict` works immediately:
+Because `artifacts/` (`4.29 MB`) is committed, all 10 screens, the 23 API endpoints, and live `POST /router/predict` run immediately without downloading raw corpora:
 
 ```powershell
 .\scripts\dev.ps1
 ```
-Then open **http://localhost:5173** (API docs at **http://127.0.0.1:8000/docs**).
+Open **http://localhost:5173** (interactive OpenAPI docs at **http://127.0.0.1:8000/docs**; hidden design specimen at **http://localhost:5173/design**).
 
 ### 3. Optional Gemini API Key (Local Offline Fallback Built In)
 
-Every retrieval, chunking, fine-tuning, routing, extractive QA (`deepset/roberta-base-squad2`), and validated NLI faithfulness (`cross-encoder/nli-deberta-v3-small`) experiment runs **100% offline**. To enable the optional cached Gemini generative reader & LLM judge:
+Every retrieval, chunking, fine-tuning, routing, extractive QA (`deepset/roberta-base-squad2`), and validated NLI faithfulness (`cross-encoder/nli-deberta-v3-small`) experiment runs offline. To enable the optional cached Gemini generative reader and LLM judge:
 
 ```powershell
 $env:GEMINI_API_KEY = "<your-google-ai-studio-key>"
@@ -246,13 +288,13 @@ setx GEMINI_API_KEY "<your-google-ai-studio-key>"
 ```
 Every LLM call is disk-cached (`llm_cache/`, git-ignored) with rate limiting, retries, and call caps documented in [`docs/decisions.md`](docs/decisions.md).
 
-### 4. Testing & Full Reproduction
+### 4. Testing & Reproduction
 
 ```powershell
-# Fast smoke test (ruff + all 44 pytest tests + frontend lint & build)
+# Fast smoke test (ruff + 46 pytest tests + 7 Vitest tests + ESLint + Vite build)
 .\scripts\reproduce_all.ps1 -Quick
 
-# Full end-to-end reproduction of Phases 1-11 (downloads raw data, runs all experiments & exports artifacts)
+# Full end-to-end reproduction (downloads raw data, runs all experiments & exports v1 + v2 artifacts)
 .\scripts\reproduce_all.ps1
 ```
 
@@ -262,29 +304,30 @@ Every LLM call is disk-cached (`llm_cache/`, git-ignored) with rate limiting, re
 
 ```text
 RAGArena/
-├── api/                  # Typed FastAPI backend (17 endpoints, live router & retrieval)
-├── artifacts/            # Self-contained 4.18 MB licence-compliant demo pack + 248 KB router
+├── api/                  # Typed FastAPI backend (23 endpoints: 17 core + 6 UI v2 endpoints)
+├── artifacts/            # Self-contained 4.29 MB demo pack (metrics, queries, story, landscape, constellation, latency, rail_grid, 248 KB router)
 ├── configs/              # YAML experiment configs & versioned reader/judge prompts
 ├── data/                 # data/README.md (raw & processed git-ignored)
-├── docs/                 # PROGRESS.md, decisions.md, metrics_explained.md, ux_decisions.md, screenshots/
-├── reports/              # REPORT.md (research paper), MODEL_CARD.md, model_selection.md, error_analysis.md
+├── docs/                 # PROGRESS.md, decisions.md, design_direction.md, metrics_explained.md, ux_decisions.md, screenshots/
+├── reports/              # REPORT.md, MODEL_CARD.md, model_selection.md, error_analysis.md
 ├── results/              # Committed CSV/JSON metrics & matplotlib figures for all phases
-├── scripts/              # Reproducible phase scripts, export_artifacts.py, dev.ps1, reproduce_all.ps1, QA/screenshot scripts
-├── src/ragarena/         # Modular Python library (data, chunking, retrieval, fusion, rerank, generation, evaluation, finetune, router, tuning, analysis, llm, utils)
-├── tests/                # 44 pytest tests (ranx & BM25 parity, leakage guards, API, licence checks)
-└── web/                  # Vite + React 19 + TypeScript + Tailwind v4 OKLCH frontend
+├── scripts/              # Experiment scripts, export_artifacts.py, export_ui_v2_artifacts.py, dev.ps1, reproduce_all.ps1, qa_verify.mjs, capture_screenshots.mjs
+├── src/ragarena/         # Python library (data, chunking, retrieval, fusion, rerank, generation, evaluation, finetune, router, tuning, analysis, llm, utils)
+├── tests/                # 46 pytest tests (ranx & BM25 parity, leakage guards, API, licence checks, UI v2 results parity)
+└── web/                  # Vite + React 19 + TypeScript + Tailwind v4 frontend + 7 Vitest tests
 ```
 
 ---
 
 ## Documentation & Reports
 
-- **Research-Style Paper**: [`reports/REPORT.md`](reports/REPORT.md)
+- **Research Report**: [`reports/REPORT.md`](reports/REPORT.md)
 - **Model Card**: [`reports/MODEL_CARD.md`](reports/MODEL_CARD.md)
 - **Pre-Registered Selection Report**: [`reports/model_selection.md`](reports/model_selection.md)
 - **Failure Taxonomy & Error Analysis**: [`reports/error_analysis.md`](reports/error_analysis.md)
 - **Plain-Language Metrics & `ranx` Parity**: [`docs/metrics_explained.md`](docs/metrics_explained.md)
-- **UX/UI Craft & Laws Audit**: [`docs/ux_decisions.md`](docs/ux_decisions.md)
+- **UI v2 Art Direction & Research Notes**: [`docs/design_direction.md`](docs/design_direction.md)
+- **UI v2 Feature & Accessibility Matrix**: [`docs/ux_decisions.md`](docs/ux_decisions.md)
 - **Pre-Registered Decisions Log**: [`docs/decisions.md`](docs/decisions.md)
 
 ---
@@ -292,7 +335,7 @@ RAGArena/
 ## Limitations & Roadmap
 
 - **Limitations**: Headline generation metrics use the offline `roberta-base-squad2` reader (optional Gemini provider is ready when `GEMINI_API_KEY` is set); fine-tuning focused on FiQA `train` to isolate in-domain vs. cross-domain transfer; zero-shot LODO routing degrades on unseen long-document corpora (`-0.0477` on Qasper).
-- **Roadmap**: Multi-domain joint fine-tuning, late-interaction ColBERTv2/PLAID comparison, multi-hop iterative retrieval (IRCoT) to close HotpotQA's 22.3% partial-support failure mode, and corpus-length-aware query routing.
+- **Roadmap**: Multi-domain joint fine-tuning, late-interaction ColBERTv2/PLAID comparison, multi-hop iterative retrieval (IRCoT) to reduce HotpotQA's 22.3% partial-support failure mode, and corpus-length-aware query routing.
 
 ---
 
@@ -313,4 +356,4 @@ RAGArena/
 
 ## License & Author
 
-Released under the [MIT License](LICENSE). Built by **Baranikumar** as an evaluation-first AI/ML portfolio study.
+Released under the [MIT License](LICENSE). Built by **Baranikumar**.

@@ -20,7 +20,7 @@ export interface RankRiverCanvasProps {
 
 const CANVAS_W = 680;
 const CANVAS_H = 260;
-const CANVAS_PAD = { top: 34, right: 44, bottom: 26, left: 44 };
+const CANVAS_PAD = { top: 34, right: 72, bottom: 26, left: 52 };
 
 function yForRank(rank: number | null): number {
   if (rank === null) return CANVAS_H - 20;

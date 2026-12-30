@@ -31,9 +31,9 @@
 | R1 | Design system overhaul & dimmer | Done | `085d141` | Paper/slate tokens, OFL fonts + variable `Roboto Flex`, Phosphor icons (`framer-motion` & `lucide-react` removed), hairline primitives, AA-verified Theme Dimmer (F5), Stop-Motion toggle, UndoToast, `/design` route |
 | R2 | Interaction infrastructure | Done | `0d72348` | `<Scrub />` (F1), Command Palette & keyboard nav (`Ctrl+K`, `/`, `?`, structured parser) (F2), Crossfilter store & Scope Strip (F13), schematic `ChartKit`, 7 Vitest unit tests |
 | R3 | Data artefacts & FastAPI endpoints | Done | `9593718` | `scripts/export_ui_v2_artifacts.py` (`story`, `landscape`, `constellation` MDS on 3,643q, `latency_breakdown`, `rail_grid`; `4.29 MB` total), 6 additive FastAPI endpoints, results-parity tests (`46/46` pytest) |
-| R4 | Screens, Part 1 | Done | *(this commit)* | Scrollytelling Overview (F6 + inline `<Scrub />` F1 + F7), Arena (`j/k` + `Space` peek + `1-9` + Crossfilter + Constellation MDS F9 + Rail Builder F10), Chunking Lab (`<Scrub />` ghost trail + `d3-contour` Quality Landscape F4) |
-| R5 | Screens, Part 2 | In Progress | — | Query Inspector (Rank River F3, Loupe F11, Flame F12), Trade-offs (F4, F13), Router/Failure/Faithfulness/About, Investigation Board (F8) |
-| R6 | QA, accessibility & performance | Pending | — | Playwright QA across 360/768/1280px, Paper/Mid/Slate dimmer, Stop-motion/reduced-motion, keyboard-only flows, `docs/ux_decisions.md` |
+| R4 | Screens, Part 1 | Done | `a191373` | Scrollytelling Overview (F6 + inline `<Scrub />` F1 + F7), Arena (`j/k` + `Space` peek + `1-9` + Crossfilter + Constellation MDS F9 + Rail Builder F10), Chunking Lab (`<Scrub />` ghost trail + `d3-contour` Quality Landscape F4) |
+| R5 | Screens, Part 2 | Done | *(this commit)* | Query Inspector (Canvas Rank River F3 + static table, Loupe Compare F11, Latency Flame F12, `j/k` + `Space`), Trade-offs (`d3-contour` F4 + Crossfilter F13), rebuilt Router / Failure / Faithfulness / About, infinite pan/zoom Investigation Board (F8) with minimap, connectors, List View & Undo-toast clear |
+| R6 | QA, accessibility & performance | In Progress | — | Playwright QA across 360/768/1280px, Paper/Mid/Slate dimmer, Stop-motion/reduced-motion, keyboard-only flows, `docs/ux_decisions.md` |
 | R7 | Screenshots, README & `v1.1.0` | Pending | — | Remove stale v1 images, capture new PNGs/GIFs, factual README rewrite, merge to `main`, tag `v1.1.0` |
 
 ## Latest Key Results
@@ -93,4 +93,4 @@
 - None.
 
 ## Next Step
-- Phase R5 (Screens, Part 2): Build Query Inspector (Canvas Rank River F3 + static table fallback, Loupe Compare F11, Latency Flame View F12, `j/k` + `Space` peek), Trade-offs (F4 `d3-contour` Quality Landscape + Pareto ridge + F13 Crossfilter + ANOVA), rebuilt Router Lab / Failure Atlas / Faithfulness Lab / About in Figure+Sidenote layout, and infinite pan/zoom Investigation Board (F8) with minimap, connectors, List View alternative, export (MD/JSON/PNG), and Undo-toast clear.
+- Phase R6 (QA, Accessibility & Performance): Run Playwright end-to-end smoke tests (`scripts/qa_v2.mjs`) across 360px/768px/1280px+, Paper/Mid/Slate dimmer, Stop-Motion and `prefers-reduced-motion`, keyboard-only operation of palette/scrub/board list/rank river table/loupe, 0 console errors; rewrite `docs/ux_decisions.md` as a factual table (`Feature | Where Used | Purpose | Fallback`).

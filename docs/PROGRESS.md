@@ -29,9 +29,9 @@
 |---|---|---|---|---|
 | R0 | Audit, research & direction | Done | `be60bf5` | Baseline checks green (44/44 pytest, ruff, eslint, vite build); browser research of 5 references; `docs/design_direction.md`, `docs/decisions.md` §7, `ui-v2` branch |
 | R1 | Design system overhaul & dimmer | Done | `085d141` | Paper/slate tokens, OFL fonts + variable `Roboto Flex`, Phosphor icons (`framer-motion` & `lucide-react` removed), hairline primitives, AA-verified Theme Dimmer (F5), Stop-Motion toggle, UndoToast, `/design` route |
-| R2 | Interaction infrastructure | Done | *(this commit)* | `<Scrub />` (F1), Command Palette & keyboard nav (`Ctrl+K`, `/`, `?`, structured parser) (F2), Crossfilter store & Scope Strip (F13), schematic `ChartKit`, 7 Vitest unit tests |
-| R3 | Data artefacts & FastAPI endpoints | In Progress | — | `/story`, `/landscape`, `/constellation`, `/rank-flow`, `/latency`, `/rail-grid` + results-parity tests |
-| R4 | Screens, Part 1 | Pending | — | Scrollytelling Overview (F6), Arena + Constellation (F9) + Rail (F10), Chunking Lab (F1, F4) |
+| R2 | Interaction infrastructure | Done | `0d72348` | `<Scrub />` (F1), Command Palette & keyboard nav (`Ctrl+K`, `/`, `?`, structured parser) (F2), Crossfilter store & Scope Strip (F13), schematic `ChartKit`, 7 Vitest unit tests |
+| R3 | Data artefacts & FastAPI endpoints | Done | *(this commit)* | `scripts/export_ui_v2_artifacts.py` (`story`, `landscape`, `constellation` MDS on 3,643q, `latency_breakdown`, `rail_grid`; `4.29 MB` total), 6 additive FastAPI endpoints, results-parity tests (`46/46` pytest) |
+| R4 | Screens, Part 1 | In Progress | — | Scrollytelling Overview (F6), Arena + Constellation (F9) + Rail (F10), Chunking Lab (F1, F4) |
 | R5 | Screens, Part 2 | Pending | — | Query Inspector (Rank River F3, Loupe F11, Flame F12), Trade-offs (F4, F13), Router/Failure/Faithfulness/About, Investigation Board (F8) |
 | R6 | QA, accessibility & performance | Pending | — | Playwright QA across 360/768/1280px, Paper/Mid/Slate dimmer, Stop-motion/reduced-motion, keyboard-only flows, `docs/ux_decisions.md` |
 | R7 | Screenshots, README & `v1.1.0` | Pending | — | Remove stale v1 images, capture new PNGs/GIFs, factual README rewrite, merge to `main`, tag `v1.1.0` |
@@ -93,4 +93,4 @@
 - None.
 
 ## Next Step
-- Phase R3 (Data Artefacts & FastAPI Endpoints): Write `scripts/export_ui_v2_artifacts.py` generating `story.json`, `landscape.json`, `constellation.json`, `latency_breakdown.json`, and `rail_grid.json` strictly from `results/` and `data/processed/runs/`; add typed endpoints `/story`, `/landscape`, `/constellation`, `/rank-flow/{dataset}/{query_id}`, `/latency/{dataset}/{query_id}`, and `/rail-grid` with exact results-parity unit tests.
+- Phase R4 (Screens, Part 1): Rebuild Overview as a 7-step sticky-chart Scrollytelling narrative (F6 + F1 + F7), Arena with schematic leaderboard (`j/k`, `Space` peek, `1-9`, F7, F13) + Pipeline Constellation (F9) + Pipeline Rail Builder (F10), and Chunking Lab with `<Scrub />` (F1) + `d3-contour` Quality Landscape (F4).

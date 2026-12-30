@@ -1,0 +1,521 @@
+{
+  "hardware": "NVIDIA GeForce RTX 4050 Laptop GPU (6 GB VRAM, batch=1, median p50 ms)",
+  "datasets": {
+    "scifact": {
+      "bm25_default": {
+        "total_ms": 1.33,
+        "stages": [
+          {
+            "stage": "search",
+            "label": "BM25 Inverted Search",
+            "start_ms": 0.0,
+            "duration_ms": 1.33,
+            "end_ms": 1.33
+          }
+        ]
+      },
+      "dense_bge_small": {
+        "total_ms": 33.04,
+        "stages": [
+          {
+            "stage": "encode",
+            "label": "BGE Query Encode",
+            "start_ms": 0.0,
+            "duration_ms": 23.79,
+            "end_ms": 23.79
+          },
+          {
+            "stage": "search",
+            "label": "Exact Cosine Search",
+            "start_ms": 23.79,
+            "duration_ms": 9.25,
+            "end_ms": 33.04
+          }
+        ]
+      },
+      "hybrid_zscore_bge": {
+        "total_ms": 52.13,
+        "stages": [
+          {
+            "stage": "encode",
+            "label": "BGE Query Encode",
+            "start_ms": 0.0,
+            "duration_ms": 23.79,
+            "end_ms": 23.79
+          },
+          {
+            "stage": "search",
+            "label": "BM25 + Dense Search",
+            "start_ms": 23.79,
+            "duration_ms": 10.58,
+            "end_ms": 34.37
+          },
+          {
+            "stage": "fuse",
+            "label": "Z-Score Fusion",
+            "start_ms": 34.37,
+            "duration_ms": 17.76,
+            "end_ms": 52.13
+          }
+        ]
+      },
+      "hybrid_rrf_bge_rerank": {
+        "total_ms": 66.6,
+        "stages": [
+          {
+            "stage": "encode",
+            "label": "BGE Query Encode",
+            "start_ms": 0.0,
+            "duration_ms": 23.79,
+            "end_ms": 23.79
+          },
+          {
+            "stage": "search",
+            "label": "BM25 + Dense Search",
+            "start_ms": 23.79,
+            "duration_ms": 10.58,
+            "end_ms": 34.37
+          },
+          {
+            "stage": "fuse",
+            "label": "RRF Candidate Merge",
+            "start_ms": 34.37,
+            "duration_ms": 0.6,
+            "end_ms": 34.97
+          },
+          {
+            "stage": "rerank",
+            "label": "Cross-Encoder Rerank (M=20)",
+            "start_ms": 34.97,
+            "duration_ms": 31.63,
+            "end_ms": 66.6
+          }
+        ]
+      }
+    },
+    "fiqa": {
+      "bm25_default": {
+        "total_ms": 7.61,
+        "stages": [
+          {
+            "stage": "search",
+            "label": "BM25 Inverted Search",
+            "start_ms": 0.0,
+            "duration_ms": 7.61,
+            "end_ms": 7.61
+          }
+        ]
+      },
+      "dense_bge_small": {
+        "total_ms": 44.87,
+        "stages": [
+          {
+            "stage": "encode",
+            "label": "BGE Query Encode",
+            "start_ms": 0.0,
+            "duration_ms": 32.31,
+            "end_ms": 32.31
+          },
+          {
+            "stage": "search",
+            "label": "Exact Cosine Search",
+            "start_ms": 32.31,
+            "duration_ms": 12.56,
+            "end_ms": 44.87
+          }
+        ]
+      },
+      "hybrid_zscore_bge": {
+        "total_ms": 78.84,
+        "stages": [
+          {
+            "stage": "encode",
+            "label": "BGE Query Encode",
+            "start_ms": 0.0,
+            "duration_ms": 32.31,
+            "end_ms": 32.31
+          },
+          {
+            "stage": "search",
+            "label": "BM25 + Dense Search",
+            "start_ms": 32.31,
+            "duration_ms": 20.17,
+            "end_ms": 52.48
+          },
+          {
+            "stage": "fuse",
+            "label": "Z-Score Fusion",
+            "start_ms": 52.48,
+            "duration_ms": 26.36,
+            "end_ms": 78.84
+          }
+        ]
+      },
+      "hybrid_rrf_bge_rerank": {
+        "total_ms": 80.83,
+        "stages": [
+          {
+            "stage": "encode",
+            "label": "BGE Query Encode",
+            "start_ms": 0.0,
+            "duration_ms": 32.31,
+            "end_ms": 32.31
+          },
+          {
+            "stage": "search",
+            "label": "BM25 + Dense Search",
+            "start_ms": 32.31,
+            "duration_ms": 20.17,
+            "end_ms": 52.48
+          },
+          {
+            "stage": "fuse",
+            "label": "RRF Candidate Merge",
+            "start_ms": 52.48,
+            "duration_ms": 0.6,
+            "end_ms": 53.08
+          },
+          {
+            "stage": "rerank",
+            "label": "Cross-Encoder Rerank (M=20)",
+            "start_ms": 53.08,
+            "duration_ms": 27.75,
+            "end_ms": 80.83
+          }
+        ]
+      }
+    },
+    "nfcorpus": {
+      "bm25_default": {
+        "total_ms": 0.28,
+        "stages": [
+          {
+            "stage": "search",
+            "label": "BM25 Inverted Search",
+            "start_ms": 0.0,
+            "duration_ms": 0.28,
+            "end_ms": 0.28
+          }
+        ]
+      },
+      "dense_bge_small": {
+        "total_ms": 20.47,
+        "stages": [
+          {
+            "stage": "encode",
+            "label": "BGE Query Encode",
+            "start_ms": 0.0,
+            "duration_ms": 14.74,
+            "end_ms": 14.74
+          },
+          {
+            "stage": "search",
+            "label": "Exact Cosine Search",
+            "start_ms": 14.74,
+            "duration_ms": 5.73,
+            "end_ms": 20.47
+          }
+        ]
+      },
+      "hybrid_zscore_bge": {
+        "total_ms": 31.25,
+        "stages": [
+          {
+            "stage": "encode",
+            "label": "BGE Query Encode",
+            "start_ms": 0.0,
+            "duration_ms": 14.74,
+            "end_ms": 14.74
+          },
+          {
+            "stage": "search",
+            "label": "BM25 + Dense Search",
+            "start_ms": 14.74,
+            "duration_ms": 6.01,
+            "end_ms": 20.75
+          },
+          {
+            "stage": "fuse",
+            "label": "Z-Score Fusion",
+            "start_ms": 20.75,
+            "duration_ms": 10.5,
+            "end_ms": 31.25
+          }
+        ]
+      },
+      "hybrid_rrf_bge_rerank": {
+        "total_ms": 53.92,
+        "stages": [
+          {
+            "stage": "encode",
+            "label": "BGE Query Encode",
+            "start_ms": 0.0,
+            "duration_ms": 14.74,
+            "end_ms": 14.74
+          },
+          {
+            "stage": "search",
+            "label": "BM25 + Dense Search",
+            "start_ms": 14.74,
+            "duration_ms": 6.01,
+            "end_ms": 20.75
+          },
+          {
+            "stage": "fuse",
+            "label": "RRF Candidate Merge",
+            "start_ms": 20.75,
+            "duration_ms": 0.6,
+            "end_ms": 21.35
+          },
+          {
+            "stage": "rerank",
+            "label": "Cross-Encoder Rerank (M=20)",
+            "start_ms": 21.35,
+            "duration_ms": 32.57,
+            "end_ms": 53.92
+          }
+        ]
+      }
+    },
+    "hotpotqa": {
+      "bm25_default": {
+        "total_ms": 31.56,
+        "stages": [
+          {
+            "stage": "search",
+            "label": "BM25 Inverted Search",
+            "start_ms": 0.0,
+            "duration_ms": 8.0,
+            "end_ms": 8.0
+          },
+          {
+            "stage": "read",
+            "label": "Extractive Reader",
+            "start_ms": 8.0,
+            "duration_ms": 23.56,
+            "end_ms": 31.56
+          }
+        ]
+      },
+      "dense_bge_small": {
+        "total_ms": 68.35,
+        "stages": [
+          {
+            "stage": "encode",
+            "label": "BGE Query Encode",
+            "start_ms": 0.0,
+            "duration_ms": 32.25,
+            "end_ms": 32.25
+          },
+          {
+            "stage": "search",
+            "label": "Exact Cosine Search",
+            "start_ms": 32.25,
+            "duration_ms": 12.54,
+            "end_ms": 44.79
+          },
+          {
+            "stage": "read",
+            "label": "Extractive Reader",
+            "start_ms": 44.79,
+            "duration_ms": 23.56,
+            "end_ms": 68.35
+          }
+        ]
+      },
+      "hybrid_zscore_bge": {
+        "total_ms": 102.89,
+        "stages": [
+          {
+            "stage": "encode",
+            "label": "BGE Query Encode",
+            "start_ms": 0.0,
+            "duration_ms": 32.25,
+            "end_ms": 32.25
+          },
+          {
+            "stage": "search",
+            "label": "BM25 + Dense Search",
+            "start_ms": 32.25,
+            "duration_ms": 20.54,
+            "end_ms": 52.79
+          },
+          {
+            "stage": "fuse",
+            "label": "Z-Score Fusion",
+            "start_ms": 52.79,
+            "duration_ms": 26.54,
+            "end_ms": 79.33
+          },
+          {
+            "stage": "read",
+            "label": "Extractive Reader",
+            "start_ms": 79.33,
+            "duration_ms": 23.56,
+            "end_ms": 102.89
+          }
+        ]
+      },
+      "hybrid_rrf_bge_rerank": {
+        "total_ms": 92.07,
+        "stages": [
+          {
+            "stage": "encode",
+            "label": "BGE Query Encode",
+            "start_ms": 0.0,
+            "duration_ms": 32.25,
+            "end_ms": 32.25
+          },
+          {
+            "stage": "search",
+            "label": "BM25 + Dense Search",
+            "start_ms": 32.25,
+            "duration_ms": 20.54,
+            "end_ms": 52.79
+          },
+          {
+            "stage": "fuse",
+            "label": "RRF Candidate Merge",
+            "start_ms": 52.79,
+            "duration_ms": 0.6,
+            "end_ms": 53.39
+          },
+          {
+            "stage": "rerank",
+            "label": "Cross-Encoder Rerank (M=20)",
+            "start_ms": 53.39,
+            "duration_ms": 15.12,
+            "end_ms": 68.51
+          },
+          {
+            "stage": "read",
+            "label": "Extractive Reader",
+            "start_ms": 68.51,
+            "duration_ms": 23.56,
+            "end_ms": 92.07
+          }
+        ]
+      }
+    },
+    "qasper": {
+      "bm25_default": {
+        "total_ms": 31.65,
+        "stages": [
+          {
+            "stage": "search",
+            "label": "BM25 Inverted Search",
+            "start_ms": 0.0,
+            "duration_ms": 0.65,
+            "end_ms": 0.65
+          },
+          {
+            "stage": "read",
+            "label": "Extractive Reader",
+            "start_ms": 0.65,
+            "duration_ms": 31.0,
+            "end_ms": 31.65
+          }
+        ]
+      },
+      "dense_bge_small": {
+        "total_ms": 71.84,
+        "stages": [
+          {
+            "stage": "encode",
+            "label": "BGE Query Encode",
+            "start_ms": 0.0,
+            "duration_ms": 29.41,
+            "end_ms": 29.41
+          },
+          {
+            "stage": "search",
+            "label": "Exact Cosine Search",
+            "start_ms": 29.41,
+            "duration_ms": 11.43,
+            "end_ms": 40.84
+          },
+          {
+            "stage": "read",
+            "label": "Extractive Reader",
+            "start_ms": 40.84,
+            "duration_ms": 31.0,
+            "end_ms": 71.84
+          }
+        ]
+      },
+      "hybrid_zscore_bge": {
+        "total_ms": 93.37,
+        "stages": [
+          {
+            "stage": "encode",
+            "label": "BGE Query Encode",
+            "start_ms": 0.0,
+            "duration_ms": 29.41,
+            "end_ms": 29.41
+          },
+          {
+            "stage": "search",
+            "label": "BM25 + Dense Search",
+            "start_ms": 29.41,
+            "duration_ms": 12.08,
+            "end_ms": 41.49
+          },
+          {
+            "stage": "fuse",
+            "label": "Z-Score Fusion",
+            "start_ms": 41.49,
+            "duration_ms": 20.88,
+            "end_ms": 62.37
+          },
+          {
+            "stage": "read",
+            "label": "Extractive Reader",
+            "start_ms": 62.37,
+            "duration_ms": 31.0,
+            "end_ms": 93.37
+          }
+        ]
+      },
+      "hybrid_rrf_bge_rerank": {
+        "total_ms": 238.26,
+        "stages": [
+          {
+            "stage": "encode",
+            "label": "BGE Query Encode",
+            "start_ms": 0.0,
+            "duration_ms": 29.41,
+            "end_ms": 29.41
+          },
+          {
+            "stage": "search",
+            "label": "BM25 + Dense Search",
+            "start_ms": 29.41,
+            "duration_ms": 12.08,
+            "end_ms": 41.49
+          },
+          {
+            "stage": "fuse",
+            "label": "RRF Candidate Merge",
+            "start_ms": 41.49,
+            "duration_ms": 0.6,
+            "end_ms": 42.09
+          },
+          {
+            "stage": "rerank",
+            "label": "Cross-Encoder Rerank (M=20)",
+            "start_ms": 42.09,
+            "duration_ms": 165.17,
+            "end_ms": 207.26
+          },
+          {
+            "stage": "read",
+            "label": "Extractive Reader",
+            "start_ms": 207.26,
+            "duration_ms": 31.0,
+            "end_ms": 238.26
+          }
+        ]
+      }
+    }
+  }
+}

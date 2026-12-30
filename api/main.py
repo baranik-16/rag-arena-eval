@@ -286,3 +286,86 @@ def live_retrieve(
         top_k=req.top_k,
     )
     return LiveRetrieveResponse(**res)
+
+
+# ============================================================================
+# UI v2 Additive Endpoints (Phases R3-R5) — zero breaking changes to v1 API
+# ============================================================================
+
+
+@app.get("/story")
+def get_story(store: StoreDep) -> dict[str, Any]:
+    return store.load_json("story.json")
+
+
+@app.get("/landscape")
+def get_landscape(store: StoreDep) -> dict[str, Any]:
+    return store.load_json("landscape.json")
+
+
+@app.get("/constellation")
+def get_constellation(store: StoreDep) -> dict[str, Any]:
+    return store.load_json("constellation.json")
+
+
+@app.get("/rail-grid")
+def get_rail_grid(store: StoreDep) -> dict[str, Any]:
+    return store.load_json("rail_grid.json")
+
+
+@app.get("/rank-flow/{dataset}/{query_id}")
+def get_rank_flow(dataset: str, query_id: str, store: StoreDep) -> dict[str, Any]:
+    if dataset not in VALID_DATASETS:
+        raise HTTPException(status_code=404, detail=f"Unknown dataset '{dataset}'.")
+    payload = store.load_json(f"queries/{dataset}.json")
+    target = next((q for q in payload["queries"] if q["query_id"] == query_id), None)
+    if target is None:
+        raise HTTPException(status_code=404, detail=f"Query '{query_id}' not found in '{dataset}'.")
+
+    stages = ["bm25_default", "dense_bge_small", "hybrid_zscore_bge", "hybrid_rrf_bge_rerank"]
+    stage_labels = ["BM25", "BGE Dense", "Z-Score Fusion", "Cross-Encoder Rerank"]
+
+    # Build enriched strand trajectories with explicit "dropped_at" stage where a gold doc falls past top-10
+    strands = []
+    for rf in target["rank_flow"]:
+        ranks = [rf["bm25_rank"], rf["dense_rank"], rf["fused_rank"], rf["rerank_rank"]]
+        dropped_stage: str | None = None
+        if rf["is_gold"]:
+            for idx, r in enumerate(ranks):
+                if r is None or r > 10:
+                    dropped_stage = stage_labels[idx]
+                    break
+        strands.append(
+            {
+                "doc_id": rf["doc_id"],
+                "is_gold": rf["is_gold"],
+                "ranks": ranks,
+                "dropped_at": dropped_stage,
+            }
+        )
+
+    return {
+        "dataset": dataset,
+        "query_id": query_id,
+        "query_label": target["query_label"],
+        "text_redistributable": target["text_redistributable"],
+        "stages": stages,
+        "stage_labels": stage_labels,
+        "strands": strands,
+    }
+
+
+@app.get("/latency/{dataset}/{query_id}")
+def get_query_latency(dataset: str, query_id: str, store: StoreDep) -> dict[str, Any]:
+    if dataset not in VALID_DATASETS:
+        raise HTTPException(status_code=404, detail=f"Unknown dataset '{dataset}'.")
+    lat_data = store.load_json("latency_breakdown.json")
+    ds_entry = lat_data["datasets"].get(dataset)
+    if ds_entry is None:
+        raise HTTPException(status_code=404, detail=f"No latency breakdown for '{dataset}'.")
+    return {
+        "dataset": dataset,
+        "query_id": query_id,
+        "hardware": lat_data["hardware"],
+        "pipelines": ds_entry,
+    }

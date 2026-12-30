@@ -226,4 +226,16 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(body),
     }),
+  story: () => fetchJson<Record<string, unknown>>('/story'),
+  landscape: () => fetchJson<Record<string, unknown>>('/landscape'),
+  constellation: () => fetchJson<Record<string, unknown>>('/constellation'),
+  railGrid: () => fetchJson<Record<string, unknown>>('/rail-grid'),
+  rankFlow: (dataset: string, queryId: string) =>
+    fetchJson<Record<string, unknown>>(
+      `/rank-flow/${encodeURIComponent(dataset)}/${encodeURIComponent(queryId)}`,
+    ),
+  queryLatency: (dataset: string, queryId: string) =>
+    fetchJson<Record<string, unknown>>(
+      `/latency/${encodeURIComponent(dataset)}/${encodeURIComponent(queryId)}`,
+    ),
 };

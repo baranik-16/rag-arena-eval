@@ -1,0 +1,1267 @@
+{
+  "method": "Classical MDS (Torgerson) on 3,643-dimensional per-query Test nDCG@10 vectors",
+  "axes_note": "Axes carry no intrinsic meaning; closer pipelines succeed and fail on the same test queries.",
+  "n_queries": 3643,
+  "points": [
+    {
+      "pipeline": "hybrid_zscore_bge",
+      "family": "hybrid",
+      "ndcg@10": 0.52932,
+      "latency_p95_ms": 57.86,
+      "is_pareto": true,
+      "x": -0.04663,
+      "y": 0.04518,
+      "neighbors": [
+        {
+          "pipeline": "hybrid_minmax_bge",
+          "distance": 4.1181
+        },
+        {
+          "pipeline": "hybrid_rrf_bge",
+          "distance": 8.6548
+        },
+        {
+          "pipeline": "optuna_best_hybrid",
+          "distance": 9.1026
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5ab9188c5542991b5579f0f5",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5ab6f0c25542995eadef00ea",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a8c62f5554299585d9e367b",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5add92885542990dbb2f7e72",
+          "delta": -0.7351,
+          "score": 0.1846
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5abde0655542991f6610608b",
+          "delta": -0.6731,
+          "score": 0.1772
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1905.07894__98aa86ee948096d6fe16c02c1e49920da00e32d4",
+          "delta": -0.6438,
+          "score": 0.3562
+        }
+      ]
+    },
+    {
+      "pipeline": "hybrid_minmax_bge",
+      "family": "hybrid",
+      "ndcg@10": 0.52705,
+      "latency_p95_ms": 57.77,
+      "is_pareto": true,
+      "x": -0.13088,
+      "y": 0.05325,
+      "neighbors": [
+        {
+          "pipeline": "hybrid_zscore_bge",
+          "distance": 4.1181
+        },
+        {
+          "pipeline": "hybrid_rrf_bge",
+          "distance": 9.2887
+        },
+        {
+          "pipeline": "hybrid_rrf_gte",
+          "distance": 10.2121
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5ab6f0c25542995eadef00ea",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a8c62f5554299585d9e367b",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5ae5e8c85542996de7b71a69",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5add92885542990dbb2f7e72",
+          "delta": -0.9197,
+          "score": 0.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5abde0655542991f6610608b",
+          "delta": -0.8503,
+          "score": 0.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a8c7703554299585d9e36b9",
+          "delta": -0.6131,
+          "score": 0.3869
+        }
+      ]
+    },
+    {
+      "pipeline": "hybrid_rrf_gte_rerank",
+      "family": "reranked",
+      "ndcg@10": 0.5265,
+      "latency_p95_ms": 115.22,
+      "is_pareto": false,
+      "x": 0.17405,
+      "y": -0.84859,
+      "neighbors": [
+        {
+          "pipeline": "hybrid_rrf_bge_rerank",
+          "distance": 4.2274
+        },
+        {
+          "pipeline": "hybrid_rrf_e5_rerank",
+          "distance": 5.3957
+        },
+        {
+          "pipeline": "bm25_rerank",
+          "distance": 8.6908
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "2003.04707__b9e0b1940805a5056f71c66d176cc87829e314d4",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a8a764555429930ff3c0de1",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1804.07445__511e46b5aa8e1ee9e7dc890f47fa15ef94d4a0af",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "2004.04498__cf82251a6a5a77e29627560eb7c05c3eddc20825",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "2001.11316__9d04fc997689f44e5c9a551b8571a60b621d35c2",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1911.00461__3cc9a820c4a2cd2ff61da920c41ed09f3c0135be",
+          "delta": -1.0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "pipeline": "hybrid_rrf_bge_rerank",
+      "family": "reranked",
+      "ndcg@10": 0.52605,
+      "latency_p95_ms": 119.03,
+      "is_pareto": false,
+      "x": 0.20069,
+      "y": -0.87131,
+      "neighbors": [
+        {
+          "pipeline": "hybrid_rrf_gte_rerank",
+          "distance": 4.2274
+        },
+        {
+          "pipeline": "hybrid_rrf_e5_rerank",
+          "distance": 5.2005
+        },
+        {
+          "pipeline": "bm25_rerank",
+          "distance": 8.8249
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "1902.08830__0dc9050c832a6091bc9db3f7fa7be72139f51177",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1810.02268__cfdd583d01abaca923f5c466bb20e1d4b8c749ff",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1811.01183__47b7bc232af7bf93338bd3926345e23e9e80c0c1",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "2004.04498__cf82251a6a5a77e29627560eb7c05c3eddc20825",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "2001.11316__9d04fc997689f44e5c9a551b8571a60b621d35c2",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1910.10762__119c404da6e42d4879eee10edeab4b2851162659",
+          "delta": -1.0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "pipeline": "hybrid_rrf_e5_rerank",
+      "family": "reranked",
+      "ndcg@10": 0.52575,
+      "latency_p95_ms": 149.57,
+      "is_pareto": false,
+      "x": 0.18692,
+      "y": -0.8676,
+      "neighbors": [
+        {
+          "pipeline": "hybrid_rrf_bge_rerank",
+          "distance": 5.2005
+        },
+        {
+          "pipeline": "hybrid_rrf_gte_rerank",
+          "distance": 5.3957
+        },
+        {
+          "pipeline": "bm25_rerank",
+          "distance": 8.9935
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "1603.00957__1d9d7c96c5e826ac06741eb40e89fca6b4b022bd",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "2004.02334__1f2952cd1dc0c891232fa678b6c219f6b4d31958",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1602.07563__4683812cba21c92319be68c03260b5a8175bbb6e",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "1910.10762__119c404da6e42d4879eee10edeab4b2851162659",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1910.02677__311f9971d61b91c7d76bba1ad6f038390977a8be",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1910.03177__2c4db4398ecff7e4c1c335a2cb3864bfdc31df1a",
+          "delta": -1.0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "pipeline": "optuna_best_hybrid",
+      "family": "hybrid",
+      "ndcg@10": 0.52005,
+      "latency_p95_ms": 57.76,
+      "is_pareto": true,
+      "x": 0.35206,
+      "y": 0.13303,
+      "neighbors": [
+        {
+          "pipeline": "hybrid_rrf_bge",
+          "distance": 7.1135
+        },
+        {
+          "pipeline": "hybrid_zscore_bge",
+          "distance": 9.1026
+        },
+        {
+          "pipeline": "hybrid_rrf_gte",
+          "distance": 9.1292
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5ae5e8c85542996de7b71a69",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a8c62f5554299585d9e367b",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1911.01248__a222dc5d804a7b453a0f7fbc1d6c1b165a3ccdd6",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "1911.11899__9f1e60ee86a5c46abe75b67ef369bf92a5090568",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1909.03553__72dbdd11b655b25b2b254e39689a7d912f334b71",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1908.11664__1c2d4dc1e842b962c6407d6436f3dc73dd44ce55",
+          "delta": -1.0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "pipeline": "dense_bge_rerank",
+      "family": "reranked",
+      "ndcg@10": 0.51417,
+      "latency_p95_ms": 141.97,
+      "is_pareto": false,
+      "x": 0.5696,
+      "y": -0.44158,
+      "neighbors": [
+        {
+          "pipeline": "hybrid_rrf_bge_rerank",
+          "distance": 10.3757
+        },
+        {
+          "pipeline": "hybrid_rrf_gte_rerank",
+          "distance": 11.0073
+        },
+        {
+          "pipeline": "hybrid_rrf_e5_rerank",
+          "distance": 11.1254
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5ab9188c5542991b5579f0f5",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5ab6f0c25542995eadef00ea",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1911.09241__8f6b11413a19fe4639b3fba88fc6b3678286fa0c",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "2004.04498__cf82251a6a5a77e29627560eb7c05c3eddc20825",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1910.10762__119c404da6e42d4879eee10edeab4b2851162659",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1812.05813__b8b79a6123716cb9fabf751b31dff424235a2ee2",
+          "delta": -1.0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "pipeline": "hybrid_rrf_e5",
+      "family": "hybrid",
+      "ndcg@10": 0.50848,
+      "latency_p95_ms": 59.18,
+      "is_pareto": false,
+      "x": -0.10965,
+      "y": 0.05132,
+      "neighbors": [
+        {
+          "pipeline": "hybrid_rrf_bge",
+          "distance": 8.9363
+        },
+        {
+          "pipeline": "hybrid_rrf_gte",
+          "distance": 9.4213
+        },
+        {
+          "pipeline": "hybrid_rrf_minilm",
+          "distance": 10.3895
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "2004.04124__f6346828c2f44529dc307abf04dd246bfeb4a9b2",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1912.00239__058b6e3fdbb607fa7dbfc688628b3e13e130c35a",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5ab6f0c25542995eadef00ea",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "1910.07973__3a33512d253005ac280ee9ca4f9dfa69aa38d48f",
+          "delta": -0.699,
+          "score": 0.301
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1911.11025__a9ff35f77615b3a4e7fd7b3a53d0b288a46f06ce",
+          "delta": -0.6845,
+          "score": 0.3155
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1910.03177__2c4db4398ecff7e4c1c335a2cb3864bfdc31df1a",
+          "delta": -0.6438,
+          "score": 0.3562
+        }
+      ]
+    },
+    {
+      "pipeline": "hybrid_rrf_bge",
+      "family": "hybrid",
+      "ndcg@10": 0.50718,
+      "latency_p95_ms": 57.75,
+      "is_pareto": true,
+      "x": -0.00407,
+      "y": 0.1459,
+      "neighbors": [
+        {
+          "pipeline": "hybrid_rrf_gte",
+          "distance": 6.6984
+        },
+        {
+          "pipeline": "optuna_best_hybrid",
+          "distance": 7.1135
+        },
+        {
+          "pipeline": "hybrid_zscore_bge",
+          "distance": 8.6548
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5ab6f0c25542995eadef00ea",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1908.09590__1c3a20dceec2a86fb61e70fab97a9fb549b5c54c",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1901.10619__d4cb704e93086a2246a8caa5c1035e8297b8f4c0",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "1910.07973__3a33512d253005ac280ee9ca4f9dfa69aa38d48f",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1601.03313__e6204daf4efeb752fdbd5c26e179efcb8ddd2807",
+          "delta": -0.6667,
+          "score": 0.3333
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1910.03177__2c4db4398ecff7e4c1c335a2cb3864bfdc31df1a",
+          "delta": -0.6667,
+          "score": 0.3333
+        }
+      ]
+    },
+    {
+      "pipeline": "hybrid_rrf_gte",
+      "family": "hybrid",
+      "ndcg@10": 0.50378,
+      "latency_p95_ms": 49.72,
+      "is_pareto": true,
+      "x": -0.07437,
+      "y": 0.1828,
+      "neighbors": [
+        {
+          "pipeline": "hybrid_rrf_bge",
+          "distance": 6.6984
+        },
+        {
+          "pipeline": "hybrid_rrf_minilm",
+          "distance": 9.094
+        },
+        {
+          "pipeline": "optuna_best_hybrid",
+          "distance": 9.1292
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a710bb15542994082a3e50d",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5ab6f0c25542995eadef00ea",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1911.03090__7c398615141ca416a32c9f72dbb785d3a6986a0f",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "1908.06893__3216dfc233be68206bd342407e2ba7da3843b31d",
+          "delta": -0.6667,
+          "score": 0.3333
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1605.05156__415014a5bcd83df52c9307ad16fab1f03d80f705",
+          "delta": -0.6667,
+          "score": 0.3333
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1601.03313__e6204daf4efeb752fdbd5c26e179efcb8ddd2807",
+          "delta": -0.6438,
+          "score": 0.3562
+        }
+      ]
+    },
+    {
+      "pipeline": "bm25_rerank",
+      "family": "reranked",
+      "ndcg@10": 0.49451,
+      "latency_p95_ms": 70.67,
+      "is_pareto": false,
+      "x": -0.1605,
+      "y": -0.74483,
+      "neighbors": [
+        {
+          "pipeline": "hybrid_rrf_gte_rerank",
+          "distance": 8.6908
+        },
+        {
+          "pipeline": "hybrid_rrf_bge_rerank",
+          "distance": 8.8249
+        },
+        {
+          "pipeline": "hybrid_rrf_e5_rerank",
+          "distance": 8.9935
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a710bb15542994082a3e50d",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1912.00239__058b6e3fdbb607fa7dbfc688628b3e13e130c35a",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1611.04234__fcdbaa08cccda9968f3fd433c99338cc60f596a7",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "2004.04498__cf82251a6a5a77e29627560eb7c05c3eddc20825",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "2001.11316__9d04fc997689f44e5c9a551b8571a60b621d35c2",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1911.09709__fcf9377fc3fce529d4bab1258db3f46b15ae5872",
+          "delta": -1.0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "pipeline": "dense_bge_small",
+      "family": "dense",
+      "ndcg@10": 0.49174,
+      "latency_p95_ms": 48.33,
+      "is_pareto": true,
+      "x": 0.83722,
+      "y": 0.47854,
+      "neighbors": [
+        {
+          "pipeline": "dense_gte_small",
+          "distance": 9.0112
+        },
+        {
+          "pipeline": "optuna_best_hybrid",
+          "distance": 10.6002
+        },
+        {
+          "pipeline": "dense_e5_small",
+          "distance": 12.1158
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "1909.09070__42a4ab4607a9eec42c427a817b7e898230d26444",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1909.11980__5181527e6a61a9a192db5f8064e56ec263c42661",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1911.01248__a222dc5d804a7b453a0f7fbc1d6c1b165a3ccdd6",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "2003.09244__31cba86bc45970337ba035ecf36d8954a9a5206a",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "2003.00864__330fe3815f74037a9be93a4c16610c736a2a27b3",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "2003.00864__184382af8f58031c6e357dbee32c90ec95288cb3",
+          "delta": -1.0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "pipeline": "hybrid_rrf_minilm",
+      "family": "hybrid",
+      "ndcg@10": 0.48787,
+      "latency_p95_ms": 41.65,
+      "is_pareto": true,
+      "x": -0.12845,
+      "y": 0.23276,
+      "neighbors": [
+        {
+          "pipeline": "hybrid_rrf_gte",
+          "distance": 9.094
+        },
+        {
+          "pipeline": "hybrid_rrf_bge",
+          "distance": 9.6907
+        },
+        {
+          "pipeline": "hybrid_rrf_e5",
+          "distance": 10.3895
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "1706.02427__8dfdd1ed805bb23c774fbb032ef1d97c6802e07c",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1602.07563__4683812cba21c92319be68c03260b5a8175bbb6e",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "2002.03056__ca595151735444b5b30a003ee7f3a7eb36917208",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "1910.07973__3a33512d253005ac280ee9ca4f9dfa69aa38d48f",
+          "delta": -0.7109,
+          "score": 0.2891
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1811.00127__f93bad406e004014618dd64f6c604b1a9ee6a371",
+          "delta": -0.6845,
+          "score": 0.3155
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1911.00461__3cc9a820c4a2cd2ff61da920c41ed09f3c0135be",
+          "delta": -0.6667,
+          "score": 0.3333
+        }
+      ]
+    },
+    {
+      "pipeline": "dense_gte_small",
+      "family": "dense",
+      "ndcg@10": 0.48552,
+      "latency_p95_ms": 40.28,
+      "is_pareto": true,
+      "x": 0.80463,
+      "y": 0.51914,
+      "neighbors": [
+        {
+          "pipeline": "dense_bge_small",
+          "distance": 9.0112
+        },
+        {
+          "pipeline": "optuna_best_hybrid",
+          "distance": 12.386
+        },
+        {
+          "pipeline": "hybrid_rrf_gte",
+          "distance": 12.8544
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a710bb15542994082a3e50d",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5ab6f0c25542995eadef00ea",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a8c62f5554299585d9e367b",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "2004.04124__935873b97872820b7b6100d6a785fba286b94900",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "2004.04498__cf82251a6a5a77e29627560eb7c05c3eddc20825",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "2003.03728__b160bfb341f24ae42a268aa18641237a4b3a6457",
+          "delta": -1.0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "pipeline": "dense_e5_small",
+      "family": "dense",
+      "ndcg@10": 0.48069,
+      "latency_p95_ms": 49.74,
+      "is_pareto": false,
+      "x": 0.71086,
+      "y": 0.34674,
+      "neighbors": [
+        {
+          "pipeline": "dense_bge_small",
+          "distance": 12.1158
+        },
+        {
+          "pipeline": "hybrid_rrf_e5",
+          "distance": 12.7946
+        },
+        {
+          "pipeline": "dense_gte_small",
+          "distance": 12.9001
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a710bb15542994082a3e50d",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1911.00202__521a3e7300567f6e8e4c531f223dbc9fc306c393",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1911.01940__26e32f24fe0c31ef25de78935daa479534b9dd58",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "2004.04498__2749fb1725a2c4bdba5848e2fc424a43e7c4be51",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1909.09070__91336f12ab94a844b66b607f8621eb8bbd209f32",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1912.10162__6cad6f074b0486210ffa4982c8d1632f5aa91d91",
+          "delta": -1.0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "pipeline": "bm25_rm3",
+      "family": "lexical",
+      "ndcg@10": 0.44311,
+      "latency_p95_ms": 10.48,
+      "is_pareto": true,
+      "x": -0.96752,
+      "y": 0.30432,
+      "neighbors": [
+        {
+          "pipeline": "bm25_default",
+          "distance": 7.5458
+        },
+        {
+          "pipeline": "bm25_tuned",
+          "distance": 8.5279
+        },
+        {
+          "pipeline": "tfidf",
+          "distance": 12.8135
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "2002.06851__a3ba21341f0cb79d068d24de33b23c36fa646752",
+          "delta": 0.6309,
+          "score": 0.6309
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1909.00091__a3e7d7389228a197c8c44e0c504a791b60f2c80d",
+          "delta": 0.5,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1604.02201__d0dc6729b689561370b6700b892c9de8871bb44d",
+          "delta": 0.5,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "1712.00733__1a2b69dfa81dfeadd67b133229476086f2cc74a8",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1601.03313__e6204daf4efeb752fdbd5c26e179efcb8ddd2807",
+          "delta": -0.6845,
+          "score": 0.3155
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1907.08540__7a8b24062a5bb63a8b4c729f6247a7fd2fec7f07",
+          "delta": -0.6309,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "pipeline": "bm25_tuned",
+      "family": "lexical",
+      "ndcg@10": 0.44228,
+      "latency_p95_ms": 10.21,
+      "is_pareto": true,
+      "x": -0.96354,
+      "y": 0.16341,
+      "neighbors": [
+        {
+          "pipeline": "bm25_default",
+          "distance": 4.9196
+        },
+        {
+          "pipeline": "bm25_rm3",
+          "distance": 8.5279
+        },
+        {
+          "pipeline": "tfidf",
+          "distance": 11.3734
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "1909.00091__a3e7d7389228a197c8c44e0c504a791b60f2c80d",
+          "delta": 0.5,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1802.06053__a464052fd11af1d2d99e407c11791269533d43d1",
+          "delta": 0.5,
+          "score": 1.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5aba89d555429901930fa816",
+          "delta": 0.4838,
+          "score": 0.7904
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "1809.08899__7da138ec43a88ea75374c40e8491f7975db29480",
+          "delta": -0.5,
+          "score": 0.5
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "2002.03056__a2edd0454026811223b8f31512bdae91159677be",
+          "delta": -0.3691,
+          "score": 0.6309
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1911.10401__ee8a77cddbe492c686f5af3923ad09d401a741b5",
+          "delta": -0.3691,
+          "score": 0.6309
+        }
+      ]
+    },
+    {
+      "pipeline": "bm25_default",
+      "family": "lexical",
+      "ndcg@10": 0.43993,
+      "latency_p95_ms": 9.32,
+      "is_pareto": true,
+      "x": -1.0,
+      "y": 0.21843,
+      "neighbors": [
+        {
+          "pipeline": "bm25_tuned",
+          "distance": 4.9196
+        },
+        {
+          "pipeline": "bm25_rm3",
+          "distance": 7.5458
+        },
+        {
+          "pipeline": "tfidf",
+          "distance": 11.0468
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a70f1685542994082a3e40f",
+          "delta": 0.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a70f4695542994082a3e435",
+          "delta": 0.0,
+          "score": 0.9197
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a710bb15542994082a3e50d",
+          "delta": 0.0,
+          "score": 0.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a70f1685542994082a3e40f",
+          "delta": 0.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a70f4695542994082a3e435",
+          "delta": 0.0,
+          "score": 0.9197
+        },
+        {
+          "dataset": "hotpotqa",
+          "query_id": "5a710bb15542994082a3e50d",
+          "delta": 0.0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "pipeline": "dense_minilm",
+      "family": "dense",
+      "ndcg@10": 0.43738,
+      "latency_p95_ms": 32.23,
+      "is_pareto": false,
+      "x": 0.65176,
+      "y": 0.67266,
+      "neighbors": [
+        {
+          "pipeline": "dense_gte_small",
+          "distance": 13.3307
+        },
+        {
+          "pipeline": "hybrid_rrf_minilm",
+          "distance": 13.703
+        },
+        {
+          "pipeline": "dense_bge_small",
+          "distance": 14.244
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "1911.03090__7c398615141ca416a32c9f72dbb785d3a6986a0f",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1912.02866__fff1ed2435ba622d884ecde377ff2de127167638",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1911.01248__a222dc5d804a7b453a0f7fbc1d6c1b165a3ccdd6",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "2004.04498__2749fb1725a2c4bdba5848e2fc424a43e7c4be51",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "2004.04478__468eb961215a554ace8088fa9097a7ad239f2d71",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1912.04979__5f25b57a1765682331e90a46c592a4cea9e3a336",
+          "delta": -1.0,
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "pipeline": "tfidf",
+      "family": "lexical",
+      "ndcg@10": 0.41552,
+      "latency_p95_ms": 26.1,
+      "is_pareto": false,
+      "x": -0.90218,
+      "y": 0.22643,
+      "neighbors": [
+        {
+          "pipeline": "bm25_default",
+          "distance": 11.0468
+        },
+        {
+          "pipeline": "bm25_tuned",
+          "distance": 11.3734
+        },
+        {
+          "pipeline": "bm25_rm3",
+          "distance": 12.8135
+        }
+      ],
+      "top_wins_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "1607.07514__0ba8f04c3fd64ee543b9b4c022310310bc5d3c23",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1607.00167__813a8156f9ed8ead53dda60ef54601f6ca8076e9",
+          "delta": 1.0,
+          "score": 1.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1612.05202__d5c393df758dec6ea6827ae5b887eb6c303a4f4d",
+          "delta": 1.0,
+          "score": 1.0
+        }
+      ],
+      "top_losses_vs_bm25": [
+        {
+          "dataset": "qasper",
+          "query_id": "2002.03056__a2edd0454026811223b8f31512bdae91159677be",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1911.11899__9f1e60ee86a5c46abe75b67ef369bf92a5090568",
+          "delta": -1.0,
+          "score": 0.0
+        },
+        {
+          "dataset": "qasper",
+          "query_id": "1902.06734__6883767bbdf14e124c61df4f76335d3e91bfcb03",
+          "delta": -1.0,
+          "score": 0.0
+        }
+      ]
+    }
+  ]
+}

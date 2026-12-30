@@ -28,9 +28,9 @@
 | Phase | Title | Status | Commit | Key Output / Notes |
 |---|---|---|---|---|
 | R0 | Audit, research & direction | Done | `be60bf5` | Baseline checks green (44/44 pytest, ruff, eslint, vite build); browser research of 5 references; `docs/design_direction.md`, `docs/decisions.md` §7, `ui-v2` branch |
-| R1 | Design system overhaul & dimmer | Done | *(this commit)* | Paper/slate tokens, OFL fonts + variable `Roboto Flex`, Phosphor icons (`framer-motion` & `lucide-react` removed), hairline primitives, AA-verified Theme Dimmer (F5), Stop-Motion toggle, UndoToast, `/design` route |
-| R2 | Interaction infrastructure | In Progress | — | `<Scrub />` (F1), Command palette & keyboard nav (F2), Crossfilter store & scope strip (F13), chart kit, Vitest unit tests |
-| R3 | Data artefacts & FastAPI endpoints | Pending | — | `/story`, `/landscape`, `/constellation`, `/rank-flow`, `/latency`, `/rail-grid` + results-parity tests |
+| R1 | Design system overhaul & dimmer | Done | `085d141` | Paper/slate tokens, OFL fonts + variable `Roboto Flex`, Phosphor icons (`framer-motion` & `lucide-react` removed), hairline primitives, AA-verified Theme Dimmer (F5), Stop-Motion toggle, UndoToast, `/design` route |
+| R2 | Interaction infrastructure | Done | *(this commit)* | `<Scrub />` (F1), Command Palette & keyboard nav (`Ctrl+K`, `/`, `?`, structured parser) (F2), Crossfilter store & Scope Strip (F13), schematic `ChartKit`, 7 Vitest unit tests |
+| R3 | Data artefacts & FastAPI endpoints | In Progress | — | `/story`, `/landscape`, `/constellation`, `/rank-flow`, `/latency`, `/rail-grid` + results-parity tests |
 | R4 | Screens, Part 1 | Pending | — | Scrollytelling Overview (F6), Arena + Constellation (F9) + Rail (F10), Chunking Lab (F1, F4) |
 | R5 | Screens, Part 2 | Pending | — | Query Inspector (Rank River F3, Loupe F11, Flame F12), Trade-offs (F4, F13), Router/Failure/Faithfulness/About, Investigation Board (F8) |
 | R6 | QA, accessibility & performance | Pending | — | Playwright QA across 360/768/1280px, Paper/Mid/Slate dimmer, Stop-motion/reduced-motion, keyboard-only flows, `docs/ux_decisions.md` |
@@ -93,4 +93,4 @@
 - None.
 
 ## Next Step
-- Phase R2 (Interaction Infrastructure): Build `<Scrub />` (F1), Command Palette + keyboard shortcuts (`Ctrl+K`, `/`, `j/k`, `Space` peek, `1-9`, `?`) (F2), Crossfilter store & top Scope Strip (F13), shared schematic chart kit (tick axes, estimate styling, static table toggle), and Vitest unit tests.
+- Phase R3 (Data Artefacts & FastAPI Endpoints): Write `scripts/export_ui_v2_artifacts.py` generating `story.json`, `landscape.json`, `constellation.json`, `latency_breakdown.json`, and `rail_grid.json` strictly from `results/` and `data/processed/runs/`; add typed endpoints `/story`, `/landscape`, `/constellation`, `/rank-flow/{dataset}/{query_id}`, `/latency/{dataset}/{query_id}`, and `/rail-grid` with exact results-parity unit tests.

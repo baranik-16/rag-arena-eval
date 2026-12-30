@@ -1,6 +1,9 @@
 import React, { useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SchematicShell } from './components/layout/SchematicShell';
+import { CommandPalette } from './components/schematic/CommandPalette';
+import { ScopeStrip } from './components/schematic/ScopeStrip';
+import { ShortcutSheet } from './components/schematic/ShortcutSheet';
 import { UndoToastViewport } from './components/schematic/UndoToastViewport';
 import { AboutScreen } from './screens/AboutScreen';
 import { ArenaScreen } from './screens/ArenaScreen';
@@ -84,9 +87,11 @@ const ScreenRouter: React.FC = () => {
 
 export const App: React.FC = () => (
   <QueryClientProvider client={queryClient}>
-    <SchematicShell>
+    <SchematicShell topSlot={<ScopeStrip />}>
       <ScreenRouter />
     </SchematicShell>
+    <CommandPalette />
+    <ShortcutSheet />
     <UndoToastViewport />
   </QueryClientProvider>
 );

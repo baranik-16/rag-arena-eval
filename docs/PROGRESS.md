@@ -21,7 +21,20 @@
 | 12 | Frontend design system & Dark Mode Wipe | Done | `e5a39ab` | Vite + React + TS + Tailwind v4 OKLCH tokens, alpha borders, `<Icon />` (1.75), `<SwapIcon />`, all motion primitives, View Transitions circular Dark Mode Wipe (zero FOUC), `/design` route |
 | 13 | All 10 Frontend screens | Done | `563a450` | Overview, Arena (hero), Query Inspector (virtualized + swipe + D3 flow + Stage-the-Focus), Chunking Lab (rubber slider + Qasper spans), Trade-offs, Router Lab (live predict + UMAP), Failure Atlas, Faithfulness Lab, Notebook (hold-to-clear), About |
 | 14 | Motion polish, UX laws audit, a11y & QA | Done | `cb807b6` | Code-split Vite bundle, skip-link & ARIA fixes, Add-note swipe action, `docs/ux_decisions.md`, automated Playwright QA (`scripts/qa_verify.mjs`): 0 console errors across all 11 screens & 360/768/1440px |
-| 15 | Screenshots, README, Report & v1.0.0 | Done | *(this commit)* | 25 light/dark/mobile PNGs + 2 animated GIFs (`dark-mode-wipe.gif`, `arena-resort.gif`), flagship `README.md`, `reports/REPORT.md`, `reports/MODEL_CARD.md`, `scripts/reproduce_all.ps1`, tagged `v1.0.0` |
+| 15 | Screenshots, README, Report & v1.0.0 | Done | `94c5505` | 25 light/dark/mobile PNGs + 2 animated GIFs (`dark-mode-wipe.gif`, `arena-resort.gif`), `README.md`, `reports/REPORT.md`, `reports/MODEL_CARD.md`, `scripts/reproduce_all.ps1`, tagged `v1.0.0` |
+
+## UI v2 Redesign Checklist (Branch `ui-v2` -> `v1.1.0`)
+
+| Phase | Title | Status | Commit | Key Output / Notes |
+|---|---|---|---|---|
+| R0 | Audit, research & direction | Done | *(this commit)* | Baseline checks green (44/44 pytest, ruff, eslint, vite build); browser research of 5 references; `docs/design_direction.md`, `docs/decisions.md` §7, `ui-v2` branch |
+| R1 | Design system overhaul & dimmer | In Progress | — | Paper/slate tokens, OFL fonts + variable `Roboto Flex`, Phosphor icons, hairline primitives, Theme Dimmer (F5), Stop-motion control, `/design` route |
+| R2 | Interaction infrastructure | Pending | — | `<Scrub />` (F1), Command palette & keyboard nav (F2), Crossfilter store & scope strip (F13), chart kit, Vitest unit tests |
+| R3 | Data artefacts & FastAPI endpoints | Pending | — | `/story`, `/landscape`, `/constellation`, `/rank-flow`, `/latency`, `/rail-grid` + results-parity tests |
+| R4 | Screens, Part 1 | Pending | — | Scrollytelling Overview (F6), Arena + Constellation (F9) + Rail (F10), Chunking Lab (F1, F4) |
+| R5 | Screens, Part 2 | Pending | — | Query Inspector (Rank River F3, Loupe F11, Flame F12), Trade-offs (F4, F13), Router/Failure/Faithfulness/About, Investigation Board (F8) |
+| R6 | QA, accessibility & performance | Pending | — | Playwright QA across 360/768/1280px, Paper/Mid/Slate dimmer, Stop-motion/reduced-motion, keyboard-only flows, `docs/ux_decisions.md` |
+| R7 | Screenshots, README & `v1.1.0` | Pending | — | Remove stale v1 images, capture new PNGs/GIFs, factual README rewrite, merge to `main`, tag `v1.1.0` |
 
 ## Latest Key Results
 - **Phase 11 Demo Pack & FastAPI (`artifacts/`, `api/`, `tests/test_api.py`)**:
@@ -80,4 +93,4 @@
 - None.
 
 ## Next Step
-- Release `v1.0.0` complete! Optional future extensions: ColBERTv2 late-interaction retriever or multi-domain joint fine-tuning.
+- Phase R1 (Design System Overhaul on `ui-v2`): Install `@phosphor-icons/react`, `d3-contour`, `@types/d3-contour`, and `vitest`; remove `framer-motion` and `lucide-react`; load `Bricolage Grotesque`, `Public Sans`, `IBM Plex Mono`, and variable `Roboto Flex`; implement paper/slate hairline tokens, continuous AA-clamped Theme Dimmer (F5), Stop-Motion control, Uncertainty Typography (`MetricValue`, F7), schematic layout primitives, and rebuilt `/design` route.

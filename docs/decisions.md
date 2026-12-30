@@ -55,3 +55,13 @@ Evaluated on the held-out `test` splits across all 5 datasets **after** all hype
 ## 6. Licensing & Demo Pack Policy
 - Raw datasets (`data/raw/`) and processed indexes (`data/processed/`) are git-ignored and never committed.
 - `artifacts/` (committed demo pack, kept strictly < 50 MB) stores passage text **only** for datasets whose verified licence permits redistribution with attribution. For any dataset with restrictive or unclear redistribution terms, `artifacts/` stores document IDs, ranks, scores, and evidence flags only, and text is hydrated locally when `data/raw/` is present.
+
+---
+
+## 7. UI v2 Redesign Decisions (Branch `ui-v2`)
+- **Visual System**: Laboratory-instrument / schematic layout with warm drafting paper (`dimmer=0`) and deep slate (`dimmer=1`), solid 1px hairline rules, flat fills, figure numbers (`Fig. N`), and margin sidenotes. All 17 retired v1 decorative/motion patterns are removed from the bundle.
+- **Typography & Icons**: SIL OFL fonts (`Bricolage Grotesque`, `Public Sans`, `IBM Plex Mono`, variable `Roboto Flex` for uncertainty numerals via `wght`/`wdth` axes) and `@phosphor-icons/react` (replacing `lucide-react` and `framer-motion` animations).
+- **Theme Dimmer Contrast Clamping**: Continuous `dimmer` value in `[0, 1]` interpolates surface lightness while clamping the mid-band (`0.38–0.62`) so ink flips polarity across a contrast-safe step, preserving WCAG AA (`>= 4.5:1` text, `>= 3:1` UI elements) at every slider position.
+- **Honest Estimation Rule**: `<Scrub />` snaps to evaluated grid points by default; any interpolated surface between evaluated dots in the Quality Landscape (`d3-contour`) renders with dashed strokes and an explicit `"estimated"` label.
+- **Destructive Confirmation**: Clearing the Investigation Board replaces hold-to-confirm with an immediate clear paired with a 6-second **Undo toast** countdown restoring the full board snapshot.
+- **Additional Precomputed Artefacts**: `artifacts/{story,landscape,constellation,latency_breakdown}.json` generated directly from `results/` and cached runs in `data/processed/runs/` by `scripts/export_ui_v2_artifacts.py`, verified by automated parity tests against `results/` and served via `/story`, `/landscape`, `/constellation`, `/rank-flow/{dataset}/{query_id}`, and `/latency/{dataset}/{query_id}` without breaking any existing v1 endpoint.

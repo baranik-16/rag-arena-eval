@@ -1,0 +1,92 @@
+{
+  "n_cases": 400,
+  "judges": [
+    {
+      "judge": "nli_deberta_v3_small",
+      "n_cases": 400,
+      "threshold": 0.5,
+      "roc_auc": 1.0,
+      "avg_precision": 1.0,
+      "f1": 0.995,
+      "accuracy": 0.995,
+      "tpr_faithful": 1.0,
+      "fpr_unfaithful": 0.01,
+      "mean_score_faithful": 0.9683,
+      "mean_score_unfaithful": 0.0203,
+      "validated": true,
+      "per_perturbation": {
+        "entity_number_swap": {
+          "n_unfaithful": 50,
+          "roc_auc": 1.0,
+          "mean_score_unfaithful": 0.0478,
+          "false_accept_rate": 0.02
+        },
+        "contradiction": {
+          "n_unfaithful": 50,
+          "roc_auc": 1.0,
+          "mean_score_unfaithful": 0.0122,
+          "false_accept_rate": 0.0
+        },
+        "unsupported_claim": {
+          "n_unfaithful": 50,
+          "roc_auc": 1.0,
+          "mean_score_unfaithful": 0.0002,
+          "false_accept_rate": 0.0
+        },
+        "wrong_passage": {
+          "n_unfaithful": 50,
+          "roc_auc": 1.0,
+          "mean_score_unfaithful": 0.021,
+          "false_accept_rate": 0.02
+        }
+      }
+    },
+    {
+      "judge": "lexical_overlap_baseline",
+      "n_cases": 400,
+      "threshold": 0.5,
+      "roc_auc": 0.9875,
+      "avg_precision": 0.9756,
+      "f1": 0.7366,
+      "accuracy": 0.6425,
+      "tpr_faithful": 1.0,
+      "fpr_unfaithful": 0.715,
+      "mean_score_faithful": 1.0,
+      "mean_score_unfaithful": 0.6219,
+      "validated": false,
+      "per_perturbation": {
+        "entity_number_swap": {
+          "n_unfaithful": 50,
+          "roc_auc": 0.99,
+          "mean_score_unfaithful": 0.9175,
+          "false_accept_rate": 1.0
+        },
+        "contradiction": {
+          "n_unfaithful": 50,
+          "roc_auc": 0.96,
+          "mean_score_unfaithful": 0.9423,
+          "false_accept_rate": 1.0
+        },
+        "unsupported_claim": {
+          "n_unfaithful": 50,
+          "roc_auc": 1.0,
+          "mean_score_unfaithful": 0.5967,
+          "false_accept_rate": 0.86
+        },
+        "wrong_passage": {
+          "n_unfaithful": 50,
+          "roc_auc": 1.0,
+          "mean_score_unfaithful": 0.0309,
+          "false_accept_rate": 0.0
+        }
+      }
+    }
+  ],
+  "inter_judge_agreement": {
+    "nli_vs_lexical": {
+      "cohens_kappa": 0.2799,
+      "spearman_rho": 0.752
+    }
+  },
+  "gemini_enabled": false
+}

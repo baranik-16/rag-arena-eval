@@ -1,0 +1,13 @@
+dataset,pipeline,family,reader,n_queries,context_precision@5,context_recall@5,exact_match,token_f1,token_f1_ci_low,token_f1_ci_high,citation_f1,faithfulness,faithfulness_ci_low,faithfulness_ci_high,supported_claim_rate,rag_composite_hm,reader_latency_ms,llm_cost_usd
+hotpotqa,bm25_default,lexical,roberta_squad2,250,0.79477,0.7,0.208,0.31943,0.27134,0.37178,0.49867,0.96548,0.95121,0.97588,0.98733,0.48004,22.86,0.0
+hotpotqa,dense_bge_small,dense,roberta_squad2,250,0.896,0.816,0.204,0.31831,0.26988,0.37123,0.52,0.95989,0.94427,0.97282,0.98,0.47808,23.1,0.0
+hotpotqa,hybrid_zscore_bge,hybrid,roberta_squad2,250,0.91033,0.83,0.2,0.31035,0.26059,0.36172,0.51467,0.96169,0.94624,0.9738,0.982,0.46927,23.56,0.0
+hotpotqa,hybrid_rrf_bge_rerank,reranked,roberta_squad2,250,0.89907,0.818,0.212,0.32297,0.27229,0.37713,0.50667,0.96329,0.94725,0.97582,0.984,0.48375,23.69,0.0
+hotpotqa,finetuned_hybrid_ce,finetuned,roberta_squad2,250,0.90853,0.802,0.208,0.32162,0.27372,0.37311,0.50667,0.9542,0.93519,0.97065,0.976,0.48109,24.61,0.0
+hotpotqa,oracle_gold_context,oracle,roberta_squad2,250,1.0,1.0,0.328,0.44696,0.39142,0.50554,0.66667,0.96026,0.94455,0.97345,0.982,0.61,8.57,0.0
+qasper,bm25_default,lexical,roberta_squad2,150,0.27622,0.34667,0.02,0.05193,0.02993,0.08057,0.17333,0.97675,0.97317,0.98011,1.0,0.09861,31.97,0.0
+qasper,dense_bge_small,dense,roberta_squad2,150,0.18278,0.22667,0.02,0.04904,0.02736,0.07781,0.1,0.96464,0.94722,0.97754,0.98444,0.09333,30.6,0.0
+qasper,hybrid_zscore_bge,hybrid,roberta_squad2,150,0.29122,0.35333,0.02667,0.06383,0.03706,0.09807,0.2,0.97491,0.96986,0.97905,1.0,0.11982,31.0,0.0
+qasper,bm25_rerank,reranked,roberta_squad2,150,0.30044,0.37333,0.02667,0.05931,0.03407,0.09117,0.16667,0.96625,0.94992,0.97807,0.98667,0.11176,31.6,0.0
+qasper,chunked_recursive_256_hybrid,chunked,roberta_squad2,150,0.248,0.34,0.03333,0.06692,0.039,0.10336,0.16,0.97504,0.97143,0.97841,1.0,0.12524,30.28,0.0
+qasper,oracle_gold_context,oracle,roberta_squad2,150,1.0,1.0,0.1,0.28727,0.22801,0.34847,1.0,0.97297,0.96959,0.97618,1.0,0.44357,5.95,0.0

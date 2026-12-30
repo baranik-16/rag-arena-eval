@@ -12,9 +12,9 @@
 | 3 | Retrieval baselines | Done | `71bfcc8` | Own BM25 (exact `rank-bm25` parity), TF-IDF, 4 dense bi-encoders on all 5 datasets + FiQA FAISS HNSW ablation |
 | 4 | Fusion, reranking & query transform | Done | `dc7fc8b` | RRF, min-max/z-score fusion, RM3 expansion, cross-encoder reranking & depth ablation (`M=20,50,100`) across all 5 datasets |
 | 5 | Chunking study | Done | `146e783` | 10 chunking strategies × 3 retrievers on Qasper + FiQA long-doc slice; evidence-split rate (`39.2%` -> `0.02%`), 12 Qasper UI previews exported |
-| 6 | Fine-tuning bi- & cross-encoder | Done | *(this commit)* | 3-seed fine-tuned MiniLM-L6 (`+0.0211` in-domain FiQA) & listwise CE (`+0.0101` FiQA, `0.8534` HotpotQA) + BM25-neg collapse ablation + 3 zero-leakage tests |
-| 7 | Generation, faithfulness & judge validation | In Progress | — | Extractive + optional Gemini, NLI judge perturbation AUC |
-| 8 | Optuna tuning, grid, trade-offs & selection | Pending | — | Pareto frontier, ANOVA config importance, selection report |
+| 6 | Fine-tuning bi- & cross-encoder | Done | `1130050` | 3-seed fine-tuned MiniLM-L6 (`+0.0211` in-domain FiQA) & listwise CE (`+0.0101` FiQA, `0.8534` HotpotQA) + BM25-neg collapse ablation + 3 zero-leakage tests |
+| 7 | Generation, faithfulness & judge validation | Done | *(this commit)* | SummaC-ZS NLI judge validated (`AUC=1.000, F1=0.995, FPR=1%`, lexical rejected at `71.5% FPR`); end-to-end RAG eval on 250 HotpotQA + 150 Qasper queries |
+| 8 | Optuna tuning, grid, trade-offs & selection | In Progress | — | Pareto frontier, ANOVA config importance, selection report |
 | 9 | Learned query router | Pending | — | LR / LightGBM / MLP vs best single vs oracle + UMAP |
 | 10 | Failure analysis | Pending | — | 6-category failure atlas & error analysis report |
 | 11 | Demo pack & FastAPI | Pending | — | `<50 MB` artifacts + full typed REST API + live endpoint |
@@ -24,6 +24,11 @@
 | 15 | Screenshots, README, Report & v1.0.0 | Pending | — | Playwright captures + GIFs, README, REPORT, MODEL_CARD, tag |
 
 ## Latest Key Results
+- **Phase 7 Generation, Faithfulness & Judge Validation (`results/judges/judge_validation.json`, `results/generation/rag_eval.csv`)**:
+  - **Judge validation (400 real perturbation cases)**: SummaC-ZS `nli_deberta_v3_small` passed all gates (**AUC = `1.000`, F1 = `0.995`, FPR = `1.0%`**; paragraph-level NLI previously failed at `20.5% TPR`, confirming Laban et al. 2022). Lexical overlap baseline was **rejected** (`FPR = 71.5%`, 100% false-accept on contradictions/entity swaps).
+  - **End-to-end RAG (`deepset/roberta-base-squad2`, offline local)**:
+    - HotpotQA (250q): `hybrid_rrf_bge_rerank` leads non-oracle (`EM=0.212`, `F1=0.3230`, `Faith=0.9633`, `HM=0.4838`), vs `oracle_gold_context` (`EM=0.328`, `F1=0.4470`) — exposing a **+38% distractor-error gap** even at `83%` top-5 context recall.
+    - Qasper (150q): `chunked_recursive_256_hybrid` leads non-oracle (`F1=0.0669`, `HM=0.1252`), vs `oracle_gold_context` (`F1=0.2873`) — exposing full-paper evidence localization as the dominant bottleneck.
 - **Phase 6 Fine-Tuning (`results/finetune.csv`, `finetune_bm25_neg_ablation.csv`)**:
   - **Bi-Encoder (`all-MiniLM-L6-v2`, 3 seeds, dense-mined hard negs + InfoNCE)**: In-domain FiQA `0.3686` → **`0.3897 ± 0.0028`** (`+0.0211`, R@10 `0.4413 → 0.4660`); cross-domain forgetting: SciFact `-0.0037`, NFCorpus `-0.0082`, HotpotQA `-0.0113`.
   - **Cross-Encoder (`ms-marco-MiniLM-L-6-v2`, 3 seeds, listwise InfoNCE)**: In-domain FiQA `0.3901` → **`0.4002 ± 0.0035`** (`+0.0101`, R@10 `0.4677 → 0.4796`); cross-domain positive transfer on HotpotQA `0.8492` → **`0.8534`** (new best!), mild drift on SciFact (`-0.0150`) and NFCorpus (`-0.0067`).
@@ -56,4 +61,4 @@
 - None.
 
 ## Next Step
-- Phase 7: Build extractive QA reader (`deepset/roberta-base-squad2`), optional cached Gemini generative reader (check `GEMINI_API_KEY`), NLI faithfulness judge (`cross-encoder/nli-deberta-v3-small`), and the 400-example perturbation judge-validation suite (AUC & bias per perturbation type). Evaluate top pipelines on fixed HotpotQA + Qasper samples.
+- Phase 8: Run seeded Optuna dev studies (40 trials, TPE + MedianPruner, SQLite storage) + full factorial grid (`retriever × fusion × reranker × top-k`), compute master leaderboard with CIs & Holm tests, Pareto frontier, Type-II ANOVA configuration importance ($\eta^2$), and write `reports/model_selection.md`.

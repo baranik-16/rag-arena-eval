@@ -20,8 +20,8 @@
 | 11 | Demo pack & FastAPI | Done | `b44959e` | `4.18 MB` licence-compliant gzipped demo pack in `artifacts/` + 17 typed FastAPI endpoints + live router/retrieve + 6 API tests + `scripts/dev.ps1` |
 | 12 | Frontend design system & Dark Mode Wipe | Done | `e5a39ab` | Vite + React + TS + Tailwind v4 OKLCH tokens, alpha borders, `<Icon />` (1.75), `<SwapIcon />`, all motion primitives, View Transitions circular Dark Mode Wipe (zero FOUC), `/design` route |
 | 13 | All 10 Frontend screens | Done | `563a450` | Overview, Arena (hero), Query Inspector (virtualized + swipe + D3 flow + Stage-the-Focus), Chunking Lab (rubber slider + Qasper spans), Trade-offs, Router Lab (live predict + UMAP), Failure Atlas, Faithfulness Lab, Notebook (hold-to-clear), About |
-| 14 | Motion polish, UX laws audit, a11y & QA | Done | *(this commit)* | Code-split Vite bundle, skip-link & ARIA fixes, Add-note swipe action, `docs/ux_decisions.md`, automated Playwright QA (`scripts/qa_verify.mjs`): 0 console errors across all 11 screens & 360/768/1440px |
-| 15 | Screenshots, README, Report & v1.0.0 | In Progress | — | Playwright captures + GIFs, README, REPORT, MODEL_CARD, reproduce_all.ps1, tag `v1.0.0` |
+| 14 | Motion polish, UX laws audit, a11y & QA | Done | `cb807b6` | Code-split Vite bundle, skip-link & ARIA fixes, Add-note swipe action, `docs/ux_decisions.md`, automated Playwright QA (`scripts/qa_verify.mjs`): 0 console errors across all 11 screens & 360/768/1440px |
+| 15 | Screenshots, README, Report & v1.0.0 | Done | *(this commit)* | 25 light/dark/mobile PNGs + 2 animated GIFs (`dark-mode-wipe.gif`, `arena-resort.gif`), flagship `README.md`, `reports/REPORT.md`, `reports/MODEL_CARD.md`, `scripts/reproduce_all.ps1`, tagged `v1.0.0` |
 
 ## Latest Key Results
 - **Phase 11 Demo Pack & FastAPI (`artifacts/`, `api/`, `tests/test_api.py`)**:
@@ -80,4 +80,4 @@
 - None.
 
 ## Next Step
-- Phase 15: Capture full light/dark desktop & mobile screenshots + animated GIFs (Dark Mode Wipe & Arena re-sort) into `docs/screenshots/`, write the comprehensive `README.md`, `reports/REPORT.md`, `reports/MODEL_CARD.md`, and `scripts/reproduce_all.ps1`, run final checks, commit, push, and tag `v1.0.0`.
+- Release `v1.0.0` complete! Optional future extensions: ColBERTv2 late-interaction retriever or multi-domain joint fine-tuning.

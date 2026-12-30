@@ -1,0 +1,6 @@
+held_out_dataset,best_single_strategy,best_single_ndcg@10,lodo_router_ndcg@10,delta_vs_best_single,oracle_ndcg@10,mean_latency_ms
+scifact,hybrid_zscore_bge,0.73518,0.73311,-0.00206,0.80778,68.8
+fiqa,hybrid_zscore_bge,0.4107,0.39615,-0.01455,0.47236,78.27
+nfcorpus,hybrid_rrf_bge_rerank,0.3677,0.34863,-0.01907,0.41432,59.63
+hotpotqa,hybrid_rrf_bge_rerank,0.84518,0.83704,-0.00814,0.89236,64.14
+qasper,hybrid_rrf_bge_rerank,0.33999,0.29228,-0.04771,0.40561,74.99

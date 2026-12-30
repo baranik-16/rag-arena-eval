@@ -1,0 +1,190 @@
+[
+  {
+    "feature": "dense_std",
+    "importance": 0.04792
+  },
+  {
+    "feature": "emb_pca_1",
+    "importance": 0.04568
+  },
+  {
+    "feature": "bm25_ratio_1_5",
+    "importance": 0.04494
+  },
+  {
+    "feature": "dense_gap_1_10",
+    "importance": 0.04479
+  },
+  {
+    "feature": "n_chars",
+    "importance": 0.04018
+  },
+  {
+    "feature": "bm25_top1",
+    "importance": 0.03527
+  },
+  {
+    "feature": "emb_pca_2",
+    "importance": 0.03482
+  },
+  {
+    "feature": "bm25_dense_jaccard_10",
+    "importance": 0.03393
+  },
+  {
+    "feature": "bm25_gap_1_10",
+    "importance": 0.03214
+  },
+  {
+    "feature": "emb_pca_8",
+    "importance": 0.03185
+  },
+  {
+    "feature": "dense_top1",
+    "importance": 0.03051
+  },
+  {
+    "feature": "emb_pca_0",
+    "importance": 0.03021
+  },
+  {
+    "feature": "emb_pca_17",
+    "importance": 0.02798
+  },
+  {
+    "feature": "bm25_std",
+    "importance": 0.02589
+  },
+  {
+    "feature": "emb_pca_5",
+    "importance": 0.02574
+  },
+  {
+    "feature": "emb_pca_16",
+    "importance": 0.0244
+  },
+  {
+    "feature": "emb_pca_7",
+    "importance": 0.02426
+  },
+  {
+    "feature": "emb_pca_3",
+    "importance": 0.02321
+  },
+  {
+    "feature": "bm25_gap_1_2",
+    "importance": 0.02262
+  },
+  {
+    "feature": "dense_gap_1_2",
+    "importance": 0.02187
+  },
+  {
+    "feature": "emb_pca_12",
+    "importance": 0.02083
+  },
+  {
+    "feature": "emb_pca_20",
+    "importance": 0.02083
+  },
+  {
+    "feature": "emb_pca_14",
+    "importance": 0.01979
+  },
+  {
+    "feature": "emb_pca_22",
+    "importance": 0.01949
+  },
+  {
+    "feature": "avg_word_len",
+    "importance": 0.01935
+  },
+  {
+    "feature": "emb_pca_11",
+    "importance": 0.01935
+  },
+  {
+    "feature": "emb_pca_19",
+    "importance": 0.01935
+  },
+  {
+    "feature": "emb_pca_6",
+    "importance": 0.0192
+  },
+  {
+    "feature": "emb_pca_10",
+    "importance": 0.01845
+  },
+  {
+    "feature": "emb_pca_13",
+    "importance": 0.01845
+  },
+  {
+    "feature": "upper_ratio",
+    "importance": 0.01741
+  },
+  {
+    "feature": "emb_pca_15",
+    "importance": 0.01741
+  },
+  {
+    "feature": "bm25_dense_top1_agree",
+    "importance": 0.01696
+  },
+  {
+    "feature": "n_tokens",
+    "importance": 0.01607
+  },
+  {
+    "feature": "emb_pca_21",
+    "importance": 0.01429
+  },
+  {
+    "feature": "emb_pca_23",
+    "importance": 0.0128
+  },
+  {
+    "feature": "emb_pca_4",
+    "importance": 0.01235
+  },
+  {
+    "feature": "emb_pca_18",
+    "importance": 0.01235
+  },
+  {
+    "feature": "emb_pca_9",
+    "importance": 0.01131
+  },
+  {
+    "feature": "starts_with_wh",
+    "importance": 0.00759
+  },
+  {
+    "feature": "is_wh_question",
+    "importance": 0.0067
+  },
+  {
+    "feature": "cap_entity_count",
+    "importance": 0.00461
+  },
+  {
+    "feature": "unique_token_ratio",
+    "importance": 0.00313
+  },
+  {
+    "feature": "has_hyphen_or_acronym",
+    "importance": 0.00193
+  },
+  {
+    "feature": "has_qmark",
+    "importance": 0.00104
+  },
+  {
+    "feature": "has_comparison_cue",
+    "importance": 0.0006
+  },
+  {
+    "feature": "has_digits",
+    "importance": 0.00015
+  }
+]

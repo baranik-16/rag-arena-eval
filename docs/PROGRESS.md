@@ -14,9 +14,9 @@
 | 5 | Chunking study | Done | `146e783` | 10 chunking strategies × 3 retrievers on Qasper + FiQA long-doc slice; evidence-split rate (`39.2%` -> `0.02%`), 12 Qasper UI previews exported |
 | 6 | Fine-tuning bi- & cross-encoder | Done | `1130050` | 3-seed fine-tuned MiniLM-L6 (`+0.0211` in-domain FiQA) & listwise CE (`+0.0101` FiQA, `0.8534` HotpotQA) + BM25-neg collapse ablation + 3 zero-leakage tests |
 | 7 | Generation, faithfulness & judge validation | Done | `0b68e6a` | SummaC-ZS NLI judge validated (`AUC=1.000, F1=0.995, FPR=1%`, lexical rejected at `71.5% FPR`); end-to-end RAG eval on 250 HotpotQA + 150 Qasper queries |
-| 8 | Optuna tuning, grid, trade-offs & selection | Done | *(this commit)* | 40-trial Optuna dev studies, master leaderboard (`20` pipelines), Pareto frontier, Type-II ANOVA importance (`retriever 15.9% > fusion 9.3% > reranker 6.1%`), `reports/model_selection.md` |
-| 9 | Learned query router | In Progress | — | LR / LightGBM / MLP vs best single vs oracle + UMAP |
-| 10 | Failure analysis | Pending | — | 6-category failure atlas & error analysis report |
+| 8 | Optuna tuning, grid, trade-offs & selection | Done | `3540a2c` | 40-trial Optuna dev studies, master leaderboard (`20` pipelines), Pareto frontier, Type-II ANOVA importance (`retriever 15.9% > fusion 9.3% > reranker 6.1%`), `reports/model_selection.md` |
+| 9 | Learned query router | Done | *(this commit)* | Ridge / LightGBM / PyTorch MLP utility routers on 3,643 pooled test queries: Ridge beats best single (`0.5282` vs `0.5179`, `p=0.001`) at `-37.7%` latency; LODO cross-dataset eval + 2D UMAP + `248 KB` router artifact |
+| 10 | Failure analysis | In Progress | — | 6-category failure atlas & error analysis report |
 | 11 | Demo pack & FastAPI | Pending | — | `<50 MB` artifacts + full typed REST API + live endpoint |
 | 12 | Frontend design system & Dark Mode Wipe | Pending | — | OKLCH tokens, primitives, View Transitions circular wipe |
 | 13 | All 10 Frontend screens | Pending | — | Arena, Query Inspector, Chunking, Trade-offs, Router, etc. |
@@ -24,6 +24,13 @@
 | 15 | Screenshots, README, Report & v1.0.0 | Pending | — | Playwright captures + GIFs, README, REPORT, MODEL_CARD, tag |
 
 ## Latest Key Results
+- **Phase 9 Learned Query Router (`results/router/router_results.json`, `artifacts/router_model.joblib`)**:
+  - **Pooled test evaluation (3,643 queries across 5 datasets; Best Single = `hybrid_rrf_bge_rerank` `0.5179` @ `119.0 ms`; Per-Query Oracle = `0.5850`)**:
+    - **`ridge (λ=0.015)`**: **`0.5282`** (`95% CI [0.5150, 0.5421]`, **Δ = +0.0103**, paired bootstrap **`p = 0.0010`**), closing **15.4%** of the Oracle gap at **`74.1 ms`** mean latency (**37.7% latency savings** vs always reranking).
+    - **`ridge (λ=0.0)`**: **`0.5280`** (**Δ = +0.0101**, **`p = 0.0005`**), `81.1 ms` (**31.9% faster**).
+    - **`lightgbm (λ=0.0 / 0.015)`**: `0.5170` (`72.6 ms`, `-39.0%` lat) / `0.5162` (`66.9 ms`, `-43.8%` lat); **`mlp (λ=0.0)`**: `0.5169` (`73.7 ms`); **`lightgbm_text_only`**: `0.5142` (`81.8 ms`). Strong L2 regularization (Ridge) beats tree/MLP models on noisy per-query nDCG targets.
+  - **Top features**: Stage-1 score geometry (`dense_std`, `bm25_ratio_1_5`, `dense_gap_1_10`, `bm25_dense_jaccard_10`) + query PCA coordinates (`emb_pca_1/2`) + `n_chars`.
+  - **Leave-One-Dataset-Out (LODO) cross-dataset generalization**: Near parity with best single on SciFact (`-0.0021`), HotpotQA (`-0.0081`), FiQA (`-0.0146`), NFCorpus (`-0.0191`) at 35–50% lower latency, but drops `-0.0477` on held-out Qasper because short-passage training sets cannot teach long-document dense truncation.
 - **Phase 8 Optuna Tuning, Trade-Offs & Model Selection (`results/leaderboard.csv`, `reports/model_selection.md`)**:
   - **Pre-registered winners**: Best Overall (≤150 ms) & Best Quality = **`hybrid_zscore_bge`** (`0.5293` macro nDCG@10, `57.9 ms` p95, `$0.080/10k q`, Pareto-optimal); Best Cheap (≤20 ms) = **`bm25_rm3`** (`0.4431`, `10.5 ms` p95, `$0.0023/10k q`, 35× cheaper).
   - **Optuna dev study (40 trials, TPE)**: Selected `dense_bge_small + zscore (alpha=0.385)` (`0.5255` dev → `0.5201` test, Pareto-optimal).
@@ -65,4 +72,4 @@
 - None.
 
 ## Next Step
-- Phase 9: Build Learned Query Router (Logistic Regression, LightGBM, PyTorch MLP) selecting among `{bm25_default, dense_bge_small, hybrid_zscore_bge, hybrid_rrf_bge_rerank}` using cheap query + first-stage score-gap/agreement features + embeddings. Evaluate in-domain AND leave-one-dataset-out cross-dataset generalization vs Best Single & Per-Query Oracle, plus 2D UMAP projection and compact `artifacts/router_model.joblib`.
+- Phase 10: Failure Analysis — classify every test query across top pipelines into the 6 failure categories (retrieval miss, ranking miss, chunk-boundary split, multi-hop partial retrieval, distractor-induced answer error, unfaithful generation), compute feature predictors of failure, collect licence-compliant examples, and write `reports/error_analysis.md`.

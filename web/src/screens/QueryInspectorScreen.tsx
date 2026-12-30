@@ -13,6 +13,7 @@ import {
   EyeOff,
   MoreHorizontal,
   Search,
+  StickyNote,
   Trash2,
 } from 'lucide-react';
 import { api, type QueryDetail, type QueryListItem } from '../lib/api';
@@ -181,16 +182,21 @@ const SwipeQueryRow: React.FC<{
   bookmarked: boolean;
   onSelect: () => void;
   onBookmark: () => void;
+  onAddNote: () => void;
   onDismiss: () => void;
-}> = ({ item, selected, bookmarked, onSelect, onBookmark, onDismiss }) => {
+}> = ({ item, selected, bookmarked, onSelect, onBookmark, onAddNote, onDismiss }) => {
   const [pulseKey, setPulseKey] = useState(0);
+  const [leftActionsOpen, setLeftActionsOpen] = useState(false);
 
   const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     if (info.offset.x > 64) {
+      setLeftActionsOpen(false);
       onBookmark();
       setPulseKey((k) => k + 1);
     } else if (info.offset.x < -64) {
-      onDismiss();
+      setLeftActionsOpen(true);
+    } else {
+      setLeftActionsOpen(false);
     }
   };
 
@@ -201,49 +207,74 @@ const SwipeQueryRow: React.FC<{
       {/* Background swipe cues */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-between px-4 text-xs font-semibold">
         <span className="text-[var(--ev-found)]">Bookmark</span>
-        <span className="text-[var(--ev-missed)]">Dismiss</span>
+        <span className="text-[var(--ev-missed)]">Add note · Dismiss</span>
       </div>
 
       <motion.div
         drag="x"
-        dragConstraints={{ left: 0, right: 0 }}
+        dragConstraints={{ left: -120, right: 0 }}
         dragElastic={0.35}
         onDragEnd={handleDragEnd}
-        onClick={onSelect}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onSelect();
-          }
-        }}
-        className={`relative flex items-start justify-between gap-2 rounded-xl p-3 text-left transition-colors cursor-pointer ${
+        className={`relative flex items-start justify-between gap-2 rounded-xl p-3 text-left transition-colors ${
           selected
             ? 'bg-[var(--bg-elevated)] border border-[var(--accent)] shadow-[var(--shadow-sm)]'
             : 'bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-2)] alpha-border-subtle'
         }`}
       >
         <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 text-xs font-medium text-[var(--ink-1)]">{item.query_label}</p>
-          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px]">
-            <span className="rounded-md bg-[var(--bg-surface-2)] px-1.5 py-0.5 font-mono-code tabular-nums text-[var(--ink-2)]">
-              nDCG {hz ? hz['ndcg@10'].toFixed(2) : '—'}
-            </span>
-            <span
-              className="rounded-md px-1.5 py-0.5 font-medium"
-              style={{
-                backgroundColor:
-                  item.primary_failure === 'success' ? 'var(--ev-found-bg)' : 'var(--ev-missed-bg)',
-                color: item.primary_failure === 'success' ? 'var(--ev-found)' : 'var(--ev-missed)',
-              }}
-            >
-              {item.primary_failure.replace(/_/g, ' ')}
-            </span>
-          </div>
+          <button
+            type="button"
+            onClick={onSelect}
+            className="w-full text-left cursor-pointer"
+          >
+            <p className="line-clamp-2 text-xs font-medium text-[var(--ink-1)]">{item.query_label}</p>
+            <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px]">
+              <span className="rounded-md bg-[var(--bg-surface-2)] px-1.5 py-0.5 font-mono-code tabular-nums text-[var(--ink-2)]">
+                nDCG {hz ? hz['ndcg@10'].toFixed(2) : '—'}
+              </span>
+              <span
+                className="rounded-md px-1.5 py-0.5 font-medium"
+                style={{
+                  backgroundColor:
+                    item.primary_failure === 'success' ? 'var(--ev-found-bg)' : 'var(--ev-missed-bg)',
+                  color: item.primary_failure === 'success' ? 'var(--ev-found)' : 'var(--ev-missed)',
+                }}
+              >
+                {item.primary_failure.replace(/_/g, ' ')}
+              </span>
+            </div>
+          </button>
+          {leftActionsOpen && (
+            <div className="mt-2 flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onAddNote();
+                  setLeftActionsOpen(false);
+                }}
+                className="rounded-lg bg-[var(--accent-soft)] px-2.5 py-1 text-[11px] font-medium text-[var(--accent)] cursor-pointer"
+              >
+                Add note
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onDismiss();
+                }}
+                className="rounded-lg bg-[var(--ev-missed-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--ev-missed)] cursor-pointer"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1">
+        <div
+          className="flex shrink-0 items-center gap-0.5"
+          onPointerDown={(e) => e.stopPropagation()}
+        >
           <PulseConfirm pulseKey={pulseKey}>
             <button
               type="button"
@@ -263,6 +294,17 @@ const SwipeQueryRow: React.FC<{
               />
             </button>
           </PulseConfirm>
+          <button
+            type="button"
+            aria-label="Add note to notebook"
+            onClick={(e) => {
+              e.stopPropagation();
+              onAddNote();
+            }}
+            className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-[var(--bg-surface-2)] text-[var(--ink-3)] hover:text-[var(--ink-1)] cursor-pointer"
+          >
+            <Icon icon={StickyNote} size={16} />
+          </button>
           <button
             type="button"
             aria-label="Dismiss query from list"
@@ -408,7 +450,7 @@ export const QueryInspectorScreen: React.FC = () => {
         {/* Left Virtualized Query List */}
         <Card
           padding="sm"
-          className={`flex flex-col gap-3 lg:col-span-4 transition-all duration-300 ${
+          className={`flex min-w-0 flex-col gap-3 lg:col-span-4 transition-all duration-300 ${
             stageFocusActive ? 'opacity-25 blur-[3px] pointer-events-none' : ''
           }`}
         >
@@ -506,6 +548,18 @@ export const QueryInspectorScreen: React.FC = () => {
                           });
                           pushToast(added ? 'Saved to Notebook' : 'Removed from Notebook', 'success');
                         }}
+                        onAddNote={() => {
+                          if (!isSaved) {
+                            toggleBookmark({
+                              dataset: item.dataset,
+                              query_id: item.query_id,
+                              query_label: item.query_label,
+                              primary_failure: item.primary_failure,
+                              note: `Investigating ${item.primary_failure.replace(/_/g, ' ')} on ${item.dataset}`,
+                            });
+                          }
+                          pushToast('Saved query with note — view in Notebook', 'success');
+                        }}
                         onDismiss={() => {
                           dismissQuery(id);
                           pushToast('Query dismissed from session view');
@@ -520,7 +574,7 @@ export const QueryInspectorScreen: React.FC = () => {
         </Card>
 
         {/* Right Forensic Detail Panel */}
-        <div className="space-y-4 lg:col-span-8">
+        <div className="min-w-0 space-y-4 lg:col-span-8">
           {detailLoading || !detail ? (
             <Card className="space-y-4">
               <Skeleton className="h-8 w-2/3" />

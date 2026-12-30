@@ -42,14 +42,13 @@ export const TradeoffsScreen: React.FC = () => {
   );
 
   const anovaRows = useMemo(() => {
-    const raw = (importance?.main_grid_anova as Array<Record<string, unknown>> | undefined) ?? [];
-    return raw
-      .filter((r) => String(r.factor) !== 'dataset' && String(r.factor) !== 'residual')
-      .map((r) => ({
-        factor: String(r.factor),
-        pct: Number((Number(r.within_dataset_eta_sq ?? r.eta_sq ?? 0) * 100).toFixed(1)),
-        p: Number(r.p_value ?? 1),
-      }));
+    const anovaObj = importance?.main_grid_anova as { factors?: Array<Record<string, unknown>> } | undefined;
+    const raw = anovaObj?.factors ?? [];
+    return raw.map((r) => ({
+      factor: String(r.knob ?? r.factor),
+      pct: Number((Number(r.eta_sq_within_dataset ?? r.eta_sq_total ?? 0) * 100).toFixed(1)),
+      p: Number(r.p_value ?? 1),
+    }));
   }, [importance]);
 
   if (isLoading) {
@@ -61,8 +60,10 @@ export const TradeoffsScreen: React.FC = () => {
     );
   }
 
-  const faissRows = ((tradeoffs?.faiss_ablation as Record<string, unknown>)?.results as Array<Record<string, unknown>>) ?? [];
-  const rerankRows = ((tradeoffs?.rerank_depth_ablation as Record<string, unknown>)?.rows as Array<Record<string, unknown>>) ?? [];
+  const faissRows = ((tradeoffs?.faiss_ablation as Record<string, unknown>)?.comparisons as Array<Record<string, unknown>>) ?? [];
+  const rerankRows = (Array.isArray(tradeoffs?.rerank_depth_ablation)
+    ? (tradeoffs?.rerank_depth_ablation as Array<Record<string, unknown>>)
+    : []) ?? [];
   const ftCollapse = (tradeoffs?.finetune_bm25_neg_ablation as Array<Record<string, unknown>>) ?? [];
   const ftSummary = (tradeoffs?.finetune_summary as Array<Record<string, unknown>>) ?? [];
 

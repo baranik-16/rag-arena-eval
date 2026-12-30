@@ -142,6 +142,7 @@ export interface ProgressButtonProps {
   status: 'idle' | 'running' | 'done';
   onClick: () => void;
   className?: string;
+  'data-testid'?: string;
 }
 
 export const ProgressButton: React.FC<ProgressButtonProps> = ({
@@ -152,11 +153,13 @@ export const ProgressButton: React.FC<ProgressButtonProps> = ({
   status,
   onClick,
   className = '',
+  'data-testid': testId,
 }) => {
   const pct = Math.max(0, Math.min(100, Math.round(progress * 100)));
   return (
     <button
       type="button"
+      data-testid={testId}
       onClick={onClick}
       disabled={status === 'running'}
       className={`relative min-h-[44px] min-w-[180px] overflow-hidden rounded-xl px-4 text-sm font-medium alpha-border shadow-[var(--shadow-sm)] transition-transform active:scale-[0.97] cursor-pointer ${
@@ -194,6 +197,7 @@ export interface HoldButtonProps {
   onConfirm: () => void;
   disabled?: boolean;
   className?: string;
+  'data-testid'?: string;
 }
 
 export const HoldButton: React.FC<HoldButtonProps> = ({
@@ -203,6 +207,7 @@ export const HoldButton: React.FC<HoldButtonProps> = ({
   onConfirm,
   disabled = false,
   className = '',
+  'data-testid': testId,
 }) => {
   const [holding, setHolding] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -238,6 +243,7 @@ export const HoldButton: React.FC<HoldButtonProps> = ({
   return (
     <button
       type="button"
+      data-testid={testId}
       disabled={disabled}
       onPointerDown={start}
       onPointerUp={stop}

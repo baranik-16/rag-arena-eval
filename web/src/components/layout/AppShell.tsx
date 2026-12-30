@@ -56,7 +56,13 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-1)] pb-20 md:pb-8">
+    <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-1)] pb-20 md:pb-8">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--accent-ink)]"
+      >
+        Skip to main content
+      </a>
       {/* Top Global Bar */}
       <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[color-mix(in_oklch,var(--bg-canvas)_86%,transparent)] backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-3 px-4 md:px-6">
@@ -175,7 +181,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-[1380px] px-4 pt-6 md:px-6">{children}</main>
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1380px] px-4 pt-6 outline-none md:px-6">
+        {children}
+      </main>
 
       {/* Mobile Bottom Tab Bar (Fitts's Law thumb-reach, >= 44px targets) */}
       <nav

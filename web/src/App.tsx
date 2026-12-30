@@ -2,7 +2,17 @@ import React, { useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AppShell } from './components/layout/AppShell';
 import { ToastViewport } from './components/ui/Primitives';
+import { AboutScreen } from './screens/AboutScreen';
+import { ArenaScreen } from './screens/ArenaScreen';
+import { ChunkingLabScreen } from './screens/ChunkingLabScreen';
 import { DesignSystemScreen } from './screens/DesignSystemScreen';
+import { FailureAtlasScreen } from './screens/FailureAtlasScreen';
+import { FaithfulnessLabScreen } from './screens/FaithfulnessLabScreen';
+import { NotebookScreen } from './screens/NotebookScreen';
+import { OverviewScreen } from './screens/OverviewScreen';
+import { QueryInspectorScreen } from './screens/QueryInspectorScreen';
+import { RouterLabScreen } from './screens/RouterLabScreen';
+import { TradeoffsScreen } from './screens/TradeoffsScreen';
 import { useArenaStore, type ScreenId } from './store/useArenaStore';
 
 const queryClient = new QueryClient({
@@ -40,8 +50,31 @@ const ScreenRouter: React.FC = () => {
     return () => window.removeEventListener('popstate', onPop);
   }, [setScreen]);
 
-  if (screen === 'design') return <DesignSystemScreen />;
-  return <DesignSystemScreen />;
+  switch (screen) {
+    case 'arena':
+      return <ArenaScreen />;
+    case 'inspector':
+      return <QueryInspectorScreen />;
+    case 'chunking':
+      return <ChunkingLabScreen />;
+    case 'tradeoffs':
+      return <TradeoffsScreen />;
+    case 'router':
+      return <RouterLabScreen />;
+    case 'failures':
+      return <FailureAtlasScreen />;
+    case 'faithfulness':
+      return <FaithfulnessLabScreen />;
+    case 'notebook':
+      return <NotebookScreen />;
+    case 'about':
+      return <AboutScreen />;
+    case 'design':
+      return <DesignSystemScreen />;
+    case 'overview':
+    default:
+      return <OverviewScreen />;
+  }
 };
 
 export const App: React.FC = () => (

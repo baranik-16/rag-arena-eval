@@ -18,9 +18,9 @@
 | 9 | Learned query router | Done | `4843d0a` | Ridge / LightGBM / PyTorch MLP utility routers on 3,643 pooled test queries: Ridge beats best single (`0.5282` vs `0.5179`, `p=0.001`) at `-37.7%` latency; LODO cross-dataset eval + 2D UMAP + `248 KB` router artifact |
 | 10 | Failure analysis | Done | `9f8e15a` | 6-category failure atlas on 3,643 test queries + 400-query QA/NLI subset; `0.8387` CV ROC-AUC failure predictor; `reports/error_analysis.md` |
 | 11 | Demo pack & FastAPI | Done | `b44959e` | `4.18 MB` licence-compliant gzipped demo pack in `artifacts/` + 17 typed FastAPI endpoints + live router/retrieve + 6 API tests + `scripts/dev.ps1` |
-| 12 | Frontend design system & Dark Mode Wipe | Done | *(this commit)* | Vite + React + TS + Tailwind v4 OKLCH tokens, alpha borders, `<Icon />` (1.75), `<SwapIcon />`, all motion primitives, View Transitions circular Dark Mode Wipe (zero FOUC), `/design` route |
-| 13 | All 10 Frontend screens | In Progress | — | Arena, Query Inspector, Chunking, Trade-offs, Router, etc. |
-| 14 | Motion polish, UX laws audit, a11y & QA | Pending | — | Fitts/Hick/Doherty, keyboard, AA contrast, Playwright QA |
+| 12 | Frontend design system & Dark Mode Wipe | Done | `e5a39ab` | Vite + React + TS + Tailwind v4 OKLCH tokens, alpha borders, `<Icon />` (1.75), `<SwapIcon />`, all motion primitives, View Transitions circular Dark Mode Wipe (zero FOUC), `/design` route |
+| 13 | All 10 Frontend screens | Done | *(this commit)* | Overview, Arena (hero), Query Inspector (virtualized + swipe + D3 flow + Stage-the-Focus), Chunking Lab (rubber slider + Qasper spans), Trade-offs, Router Lab (live predict + UMAP), Failure Atlas, Faithfulness Lab, Notebook (hold-to-clear), About |
+| 14 | Motion polish, UX laws audit, a11y & QA | In Progress | — | Fitts/Hick/Doherty, keyboard, AA contrast, Playwright QA, `docs/ux_decisions.md` |
 | 15 | Screenshots, README, Report & v1.0.0 | Pending | — | Playwright captures + GIFs, README, REPORT, MODEL_CARD, tag |
 
 ## Latest Key Results
@@ -80,4 +80,4 @@
 - None.
 
 ## Next Step
-- Phase 13: Build all 10 interactive frontend screens in `/web/src/screens/` connected to the live FastAPI service with TanStack Query, skeletons, virtualized query list, D3 rank-flow diagram, Stage-the-Focus failure inspection, rubber-band Chunking Lab, Pareto Trade-offs, live Router Lab, Failure Atlas, Faithfulness Lab, persistent Notebook, and About/Method.
+- Phase 14: Motion polish, code-splitting, UX laws audit (Fitts/Hick/Doherty), keyboard/ARIA/contrast audit, end-to-end Playwright live verification across all 10 screens in light/dark & desktop/mobile viewports, and `docs/ux_decisions.md`.

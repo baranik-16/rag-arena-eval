@@ -15,15 +15,20 @@
 | 6 | Fine-tuning bi- & cross-encoder | Done | `1130050` | 3-seed fine-tuned MiniLM-L6 (`+0.0211` in-domain FiQA) & listwise CE (`+0.0101` FiQA, `0.8534` HotpotQA) + BM25-neg collapse ablation + 3 zero-leakage tests |
 | 7 | Generation, faithfulness & judge validation | Done | `0b68e6a` | SummaC-ZS NLI judge validated (`AUC=1.000, F1=0.995, FPR=1%`, lexical rejected at `71.5% FPR`); end-to-end RAG eval on 250 HotpotQA + 150 Qasper queries |
 | 8 | Optuna tuning, grid, trade-offs & selection | Done | `3540a2c` | 40-trial Optuna dev studies, master leaderboard (`20` pipelines), Pareto frontier, Type-II ANOVA importance (`retriever 15.9% > fusion 9.3% > reranker 6.1%`), `reports/model_selection.md` |
-| 9 | Learned query router | Done | *(this commit)* | Ridge / LightGBM / PyTorch MLP utility routers on 3,643 pooled test queries: Ridge beats best single (`0.5282` vs `0.5179`, `p=0.001`) at `-37.7%` latency; LODO cross-dataset eval + 2D UMAP + `248 KB` router artifact |
-| 10 | Failure analysis | In Progress | — | 6-category failure atlas & error analysis report |
-| 11 | Demo pack & FastAPI | Pending | — | `<50 MB` artifacts + full typed REST API + live endpoint |
+| 9 | Learned query router | Done | `4843d0a` | Ridge / LightGBM / PyTorch MLP utility routers on 3,643 pooled test queries: Ridge beats best single (`0.5282` vs `0.5179`, `p=0.001`) at `-37.7%` latency; LODO cross-dataset eval + 2D UMAP + `248 KB` router artifact |
+| 10 | Failure analysis | Done | *(this commit)* | 6-category failure atlas on 3,643 test queries + 400-query QA/NLI subset; `0.8387` CV ROC-AUC failure predictor; `reports/error_analysis.md` |
+| 11 | Demo pack & FastAPI | In Progress | — | `<50 MB` artifacts + full typed REST API + live endpoint |
 | 12 | Frontend design system & Dark Mode Wipe | Pending | — | OKLCH tokens, primitives, View Transitions circular wipe |
 | 13 | All 10 Frontend screens | Pending | — | Arena, Query Inspector, Chunking, Trade-offs, Router, etc. |
 | 14 | Motion polish, UX laws audit, a11y & QA | Pending | — | Fitts/Hick/Doherty, keyboard, AA contrast, Playwright QA |
 | 15 | Screenshots, README, Report & v1.0.0 | Pending | — | Playwright captures + GIFs, README, REPORT, MODEL_CARD, tag |
 
 ## Latest Key Results
+- **Phase 10 Failure Analysis & Error Atlas (`results/failures/`, `reports/error_analysis.md`)**:
+  - **Pooled 3,643 test queries**: `hybrid_rrf_bge_rerank` achieves **56.1%** success (`hybrid_zscore_bge` **55.6%**, `dense_bge_small` **49.8%**, `bm25_default` **46.3%**).
+  - **Signature failure modes by dataset (`hybrid_zscore_bge`)**: SciFact 87.7% success (9.0% ranking miss); FiQA 68.2% success (14.0% retrieval + 17.7% ranking miss); NFCorpus 72.8% success; HotpotQA 74.2% success (**22.3% multi-hop partial support**); Qasper 25.1% success (**41.8% retrieval miss**, 18.4% ranking miss, **12.4% chunk-boundary split** — 28.8% of all Qasper test queries have ≥1 gold evidence span split under `fixed_256_o20`).
+  - **QA sample (250 HotpotQA + 150 Qasper)**: Distractor-induced reader errors (`10.0%` HotpotQA / `20.7%` Qasper on `hybrid_zscore_bge`) dominate unfaithful generation (`2.8%` / `0.0%`).
+  - **Failure predictor (5-fold CV L2 Logistic Regression on `hybrid_zscore_bge`)**: **ROC-AUC = `0.8387 ± 0.0113`**, led by `bm25_top1` (`r=-0.413`), `dense_std` (`r=-0.388`), and `bm25_dense_jaccard_10` (`r=-0.380`).
 - **Phase 9 Learned Query Router (`results/router/router_results.json`, `artifacts/router_model.joblib`)**:
   - **Pooled test evaluation (3,643 queries across 5 datasets; Best Single = `hybrid_rrf_bge_rerank` `0.5179` @ `119.0 ms`; Per-Query Oracle = `0.5850`)**:
     - **`ridge (λ=0.015)`**: **`0.5282`** (`95% CI [0.5150, 0.5421]`, **Δ = +0.0103**, paired bootstrap **`p = 0.0010`**), closing **15.4%** of the Oracle gap at **`74.1 ms`** mean latency (**37.7% latency savings** vs always reranking).
@@ -72,4 +77,4 @@
 - None.
 
 ## Next Step
-- Phase 10: Failure Analysis — classify every test query across top pipelines into the 6 failure categories (retrieval miss, ranking miss, chunk-boundary split, multi-hop partial retrieval, distractor-induced answer error, unfaithful generation), compute feature predictors of failure, collect licence-compliant examples, and write `reports/error_analysis.md`.
+- Phase 11: Export compressed `< 50 MB` licence-compliant demo pack to `artifacts/` and build typed FastAPI backend (`api/main.py`, `api/schemas.py`, `api/store.py`) with all required endpoints, live retrieval & live router inference, `tests/test_api.py`, and `scripts/dev.ps1`.
